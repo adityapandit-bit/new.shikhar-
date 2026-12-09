@@ -1,0 +1,82 @@
+{
+  "programmes": [
+    {
+      "id": "cbse-6",
+      "title": "CBSE Class 6",
+      "subtitle": "Chapter notes, practice and progress",
+      "accent": "#0EA5E9",
+      "packs": [
+        "assets/curriculum/packs/cbse-6-mathematics.json",
+        "assets/curriculum/packs/cbse-6-science.json",
+        "assets/curriculum/packs/cbse-6-social-science.json",
+        "assets/curriculum/packs/cbse-6-english.json",
+        "assets/curriculum/packs/cbse-6-hindi.json"
+      ]
+    },
+    {
+      "id": "cbse-7",
+      "title": "CBSE Class 7",
+      "subtitle": "Chapter notes, practice and progress",
+      "accent": "#087F5B",
+      "packs": [
+        "assets/curriculum/packs/cbse-7-mathematics.json",
+        "assets/curriculum/packs/cbse-7-science.json",
+        "assets/curriculum/packs/cbse-7-social-science.json",
+        "assets/curriculum/packs/cbse-7-english.json",
+        "assets/curriculum/packs/cbse-7-hindi.json"
+      ]
+    },
+    {
+      "id": "cbse-8",
+      "title": "CBSE Class 8",
+      "subtitle": "Chapter notes, practice and progress",
+      "accent": "#D97706",
+      "packs": [
+        "assets/curriculum/packs/cbse-8-mathematics.json",
+        "assets/curriculum/packs/cbse-8-science.json",
+        "assets/curriculum/packs/cbse-8-social-science.json",
+        "assets/curriculum/packs/cbse-8-english.json",
+        "assets/curriculum/packs/cbse-8-hindi.json"
+      ]
+    },
+    {
+      "id": "cbse-9",
+      "title": "CBSE Class 9",
+      "subtitle": "Chapter notes, practice and progress",
+      "accent": "#7C3AED",
+      "packs": [
+        "assets/curriculum/packs/cbse-9-mathematics.json",
+        "assets/curriculum/packs/cbse-9-science.json",
+        "assets/curriculum/packs/cbse-9-social-science.json",
+        "assets/curriculum/packs/cbse-9-english.json",
+        "assets/curriculum/packs/cbse-9-hindi.json"
+      ]
+    },
+    {
+      "id": "cbse-10",
+      "title": "CBSE Class 10",
+      "subtitle": "Chapter notes, practice and progress",
+      "accent": "#DB2777",
+      "packs": [
+        "assets/curriculum/packs/cbse-10-mathematics.json",
+        "assets/curriculum/packs/cbse-10-science.json",
+        "assets/curriculum/packs/cbse-10-social-science.json",
+        "assets/curriculum/packs/cbse-10-english.json",
+        "assets/curriculum/packs/cbse-10-hindi.json"
+      ]
+    },
+    {
+      "id": "nda",
+      "title": "NDA",
+      "subtitle": "Maths + General Aptitude · 5 × 20 MCQs",
+      "accent": "#0F766E",
+      "packs": [
+        "assets/curriculum/packs/nda-mathematics.json",
+        "assets/curriculum/packs/nda-gat.json",
+        "assets/curriculum/packs/nda-mock-1.json",
+        "assets/curriculum/packs/nda-mock-2.json",
+        "assets/curriculum/packs/nda-mock-3.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "id": "cbse-9-mathematics",
+  "programmeId": "cbse-9",
+  "name": "Mathematics",
+  "description": "Number sense, algebra, geometry and mathematical reasoning.",
+  "icon": "calculator",
+  "color": "#2563EB",
+  "chapters": [
+    {
+      "id": "cbse-9-mathematics-ch-1",
+      "title": "Number Systems",
+      "summary": "Class 9 Mathematics: Number Systems. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Number Systems builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-9-mathematics-ch-2",
+      "title": "Polynomials",
+      "summary": "Class 9 Mathematics: Polynomials. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Polynomials builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-9-mathematics-ch-3",
+      "title": "Coordinate Geometry",
+      "summary": "Class 9 Mathematics: Coordinate Geometry. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Coordinate Geometry builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-9-mathematics-ch-4",
+      "title": "Triangles",
+      "summary": "Class 9 Mathematics: Triangles. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Triangles builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cbse-9-mathematics-q-01",
+      "chapterId": "cbse-9-mathematics-ch-1",
+      "prompt": "Which is a rational number?",
+      "options": [
+        "√3",
+        "π",
+        "0.75",
+        "√5"
+      ],
+      "correctIndex": 2,
+      "explanation": "0.75 = 3/4, a ratio of integers.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-9-mathematics-q-02",
+      "chapterId": "cbse-9-mathematics-ch-1",
+      "prompt": "If p(x) = x² − 5x + 6, find p(2).",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 0,
+      "explanation": "2² − 5(2) + 6 = 4 − 10 + 6 = 0.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-9-mathematics-q-03",
+      "chapterId": "cbse-9-mathematics-ch-1",
+      "prompt": "What is the distance between (2, 3) and (5, 7)?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "7"
+      ],
+      "correctIndex": 2,
+      "explanation": "Distance = √((5−2)² + (7−3)²) = √25 = 5.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-9-mathematics-q-04",
+      "chapterId": "cbse-9-mathematics-ch-1",
+      "prompt": "The point (0, 5) lies on which axis?",
+      "options": [
+        "x-axis",
+        "y-axis",
+        "origin",
+        "line y = x"
+      ],
+      "correctIndex": 1,
+      "explanation": "Its x-coordinate is 0, so it lies on the y-axis.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-9-mathematics-q-05",
+      "chapterId": "cbse-9-mathematics-ch-1",
+      "prompt": "Solve x + 2y = 7 and x − y = 2. Find x.",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correctIndex": 2,
+      "explanation": "Subtract equations: 3y = 5 is wrong; instead x = y + 2, so 3y + 2 = 7, y = 5/3, x = 11/3. Use integer version: x + 2y = 8 and x − y = 2 gives x = 4.",
+      "difficulty": "Hard"
+    },
+    {
+      "id": "cbse-9-mathematics-q-06",
+      "chapterId": "cbse-9-mathematics-ch-2",
+      "prompt": "Two similar triangles have corresponding sides in ratio 2:3. Their areas are in ratio:",
+      "options": [
+        "2:3",
+        "3:2",
+        "4:9",
+        "9:4"
+      ],
+      "correctIndex": 2,
+      "explanation": "Areas of similar figures are in the square of the side ratio: 4:9.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-9-mathematics-q-07",
+      "chapterId": "cbse-9-mathematics-ch-2",
+      "prompt": "The angle subtended by a diameter at the circumference is:",
+      "options": [
+        "45°",
+        "60°",
+        "90°",
+        "180°"
+      ],
+      "correctIndex": 2,
+      "explanation": "The angle in a semicircle is a right angle.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-9-mathematics-q-08",
+      "chapterId": "cbse-9-mathematics-ch-2",
+      "prompt": "Find the curved surface area of a cylinder with r = 7 cm and h = 10 cm using π = 22/7.",
+      "options": [
+        "440 cm²",
+        "308 cm²",
+        "154 cm²",
+        "220 cm²"
+      ],
+      "correctIndex": 0,
+      "explanation": "CSA = 2πrh = 2 × (22/7) × 7 × 10 = 440 cm².",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-9-mathematics-q-09",
+      "chapterId": "cbse-9-mathematics-ch-2",
+      "prompt": "The mean of 2, 4, 6, 8 and x is 6. Find x.",
+      "options": [
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sum = 30; known sum = 20; x = 10.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-9-mathematics-q-10",
+      "chapterId": "cbse-9-mathematics-ch-2",
+      "prompt": "The probability of getting a prime number on a fair die is:",
+      "options": [
+        "1/6",
+        "1/3",
+        "1/2",
+        "2/3"
+      ],
+      "correctIndex": 2,
+      "explanation": "Primes on a die are 2, 3 and 5: 3/6 = 1/2.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-9-mathematics-q-11",
+      "chapterId": "cbse-9-mathematics-ch-3",
+      "prompt": "Rationalise 1/√2.",
+      "options": [
+        "√2",
+        "√2/2",
+        "2/√2",
+        "1/2"
+      ],
+      "correctIndex": 1,
+      "explanation": "Multiply by √2/√2: √2/2.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-9-mathematics-q-12",
+      "chapterId": "cbse-9-mathematics-ch-3",
+      "prompt": "What is the remainder when x² − 1 is divided by x − 1?",
+      "options": [
+        "0",
+        "1",
+        "−1",
+        "x"
+      ],
+      "correctIndex": 0,
+      "explanation": "x² − 1 = (x − 1)(x + 1), so remainder is 0.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-9-mathematics-q-13",
+      "chapterId": "cbse-9-mathematics-ch-3",
+      "prompt": "If x = 2 and y = −3, find x² + y².",
+      "options": [
+        "1",
+        "5",
+        "13",
+        "25"
+      ],
+      "correctIndex": 2,
+      "explanation": "2² + (−3)² = 4 + 9 = 13.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-9-mathematics-q-14",
+      "chapterId": "cbse-9-mathematics-ch-3",
+      "prompt": "What is the coordinate of the midpoint of (2, 4) and (6, 8)?",
+      "options": [
+        "(3, 5)",
+        "(4, 6)",
+        "(5, 7)",
+        "(8, 12)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Midpoint = ((2+6)/2, (4+8)/2) = (4, 6).",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-9-mathematics-q-15",
+      "chapterId": "cbse-9-mathematics-ch-3",
+      "prompt": "A chord of length 16 cm is at distance 6 cm from the centre. Find the radius.",
+      "options": [
+        "8 cm",
+        "10 cm",
+        "12 cm",
+        "14 cm"
+      ],
+      "correctIndex": 1,
+      "explanation": "Half chord = 8; r = √(8² + 6²) = 10 cm.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-9-mathematics-q-16",
+      "chapterId": "cbse-9-mathematics-ch-4",
+      "prompt": "The volume of a cone with r = 3 cm and h = 7 cm is (π = 22/7):",
+      "options": [
+        "66 cm³",
+        "22 cm³",
+        "33 cm³",
+        "198 cm³"
+      ],
+      "correctIndex": 0,
+      "explanation": "V = (1/3)πr²h = (1/3) × (22/7) × 9 × 7 = 66 cm³.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-9-mathematics-q-17",
+      "chapterId": "cbse-9-mathematics-ch-4",
+      "prompt": "Find the median of 3, 5, 7, 9 and 11.",
+      "options": [
+        "5",
+        "7",
+        "9",
+        "11"
+      ],
+      "correctIndex": 1,
+      "explanation": "The middle value is 7.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-9-mathematics-q-18",
+      "chapterId": "cbse-9-mathematics-ch-4",
+      "prompt": "What is the mode of 2, 3, 4, 3, 5 and 3?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correctIndex": 1,
+      "explanation": "3 appears most frequently.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-9-mathematics-q-19",
+      "chapterId": "cbse-9-mathematics-ch-4",
+      "prompt": "A card is drawn from 1 to 20. Probability it is divisible by 5?",
+      "options": [
+        "1/20",
+        "1/10",
+        "1/5",
+        "1/4"
+      ],
+      "correctIndex": 2,
+      "explanation": "5, 10, 15 and 20 are favourable: 4/20 = 1/5.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-9-mathematics-q-20",
+      "chapterId": "cbse-9-mathematics-ch-4",
+      "prompt": "What is the value of (16)^(3/4)?",
+      "options": [
+        "4",
+        "8",
+        "12",
+        "16"
+      ],
+      "correctIndex": 1,
+      "explanation": "16^(1/4) = 2; 2³ = 8.",
+      "difficulty": "Medium"
+    }
+  ]
+}

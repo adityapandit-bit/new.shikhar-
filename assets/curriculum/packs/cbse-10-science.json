@@ -1,0 +1,368 @@
+{
+  "id": "cbse-10-science",
+  "programmeId": "cbse-10",
+  "name": "Science",
+  "description": "Everyday science, scientific thinking and practical concepts.",
+  "icon": "science",
+  "color": "#087F5B",
+  "chapters": [
+    {
+      "id": "cbse-10-science-ch-1",
+      "title": "Chemical Reactions and Equations",
+      "summary": "Class 10 Science: Chemical Reactions and Equations. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Chemical Reactions and Equations builds the core Science ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-10-science-ch-2",
+      "title": "Acids, Bases and Salts",
+      "summary": "Class 10 Science: Acids, Bases and Salts. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Acids, Bases and Salts builds the core Science ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-10-science-ch-3",
+      "title": "Life Processes",
+      "summary": "Class 10 Science: Life Processes. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Life Processes builds the core Science ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-10-science-ch-4",
+      "title": "Electricity",
+      "summary": "Class 10 Science: Electricity. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Electricity builds the core Science ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cbse-10-science-q-01",
+      "chapterId": "cbse-10-science-ch-1",
+      "prompt": "Which gas do plants absorb during photosynthesis?",
+      "options": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Nitrogen",
+        "Hydrogen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Plants use carbon dioxide and water to make glucose.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-science-q-02",
+      "chapterId": "cbse-10-science-ch-1",
+      "prompt": "What is the SI unit of force?",
+      "options": [
+        "Joule",
+        "Newton",
+        "Watt",
+        "Pascal"
+      ],
+      "correctIndex": 1,
+      "explanation": "Force is measured in newtons (N).",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-science-q-03",
+      "chapterId": "cbse-10-science-ch-1",
+      "prompt": "Which vitamin is produced in skin in sunlight?",
+      "options": [
+        "Vitamin A",
+        "Vitamin B",
+        "Vitamin C",
+        "Vitamin D"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sunlight helps skin synthesise vitamin D.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-science-q-04",
+      "chapterId": "cbse-10-science-ch-1",
+      "prompt": "What is the chemical formula of water?",
+      "options": [
+        "CO₂",
+        "H₂O",
+        "O₂",
+        "NaCl"
+      ],
+      "correctIndex": 1,
+      "explanation": "A water molecule has two hydrogen atoms and one oxygen atom.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-science-q-05",
+      "chapterId": "cbse-10-science-ch-1",
+      "prompt": "Which organ pumps blood around the human body?",
+      "options": [
+        "Lungs",
+        "Liver",
+        "Heart",
+        "Kidney"
+      ],
+      "correctIndex": 2,
+      "explanation": "The heart is a muscular pump.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-science-q-06",
+      "chapterId": "cbse-10-science-ch-2",
+      "prompt": "What is the pH of a neutral solution at 25°C?",
+      "options": [
+        "0",
+        "7",
+        "10",
+        "14"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pure water is neutral with pH 7.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-science-q-07",
+      "chapterId": "cbse-10-science-ch-2",
+      "prompt": "Which particle has a negative charge?",
+      "options": [
+        "Proton",
+        "Neutron",
+        "Electron",
+        "Nucleus"
+      ],
+      "correctIndex": 2,
+      "explanation": "Electrons carry negative charge.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-science-q-08",
+      "chapterId": "cbse-10-science-ch-2",
+      "prompt": "What is the main source of energy for Earth?",
+      "options": [
+        "Moon",
+        "Sun",
+        "Wind",
+        "Coal"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Sun provides most of Earth's energy.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-science-q-09",
+      "chapterId": "cbse-10-science-ch-2",
+      "prompt": "Which process changes liquid to gas?",
+      "options": [
+        "Condensation",
+        "Freezing",
+        "Evaporation",
+        "Deposition"
+      ],
+      "correctIndex": 2,
+      "explanation": "Evaporation is liquid changing to vapour.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-science-q-10",
+      "chapterId": "cbse-10-science-ch-2",
+      "prompt": "What is the unit of electric current?",
+      "options": [
+        "Volt",
+        "Ohm",
+        "Ampere",
+        "Coulomb"
+      ],
+      "correctIndex": 2,
+      "explanation": "Current is measured in amperes (A).",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-science-q-11",
+      "chapterId": "cbse-10-science-ch-3",
+      "prompt": "Which blood cells help fight infection?",
+      "options": [
+        "Red blood cells",
+        "White blood cells",
+        "Platelets",
+        "Plasma"
+      ],
+      "correctIndex": 1,
+      "explanation": "White blood cells are part of the immune system.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-science-q-12",
+      "chapterId": "cbse-10-science-ch-3",
+      "prompt": "What is the chemical symbol for iron?",
+      "options": [
+        "Fe",
+        "Ir",
+        "In",
+        "F"
+      ],
+      "correctIndex": 0,
+      "explanation": "Iron is represented by Fe.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-science-q-13",
+      "chapterId": "cbse-10-science-ch-3",
+      "prompt": "Which planet is known as the Red Planet?",
+      "options": [
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Mercury"
+      ],
+      "correctIndex": 1,
+      "explanation": "Iron oxides give Mars its reddish appearance.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-science-q-14",
+      "chapterId": "cbse-10-science-ch-3",
+      "prompt": "What type of energy does a moving object have?",
+      "options": [
+        "Chemical",
+        "Kinetic",
+        "Nuclear",
+        "Elastic"
+      ],
+      "correctIndex": 1,
+      "explanation": "Energy due to motion is kinetic energy.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-science-q-15",
+      "chapterId": "cbse-10-science-ch-3",
+      "prompt": "Which is a renewable resource?",
+      "options": [
+        "Coal",
+        "Petroleum",
+        "Solar energy",
+        "Natural gas"
+      ],
+      "correctIndex": 2,
+      "explanation": "Solar energy is naturally replenished.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-science-q-16",
+      "chapterId": "cbse-10-science-ch-4",
+      "prompt": "What is the function of roots in a plant?",
+      "options": [
+        "Photosynthesis",
+        "Absorption and anchorage",
+        "Pollination",
+        "Transpiration"
+      ],
+      "correctIndex": 1,
+      "explanation": "Roots absorb water and anchor the plant.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-science-q-17",
+      "chapterId": "cbse-10-science-ch-4",
+      "prompt": "Which gas is essential for combustion?",
+      "options": [
+        "Nitrogen",
+        "Carbon dioxide",
+        "Oxygen",
+        "Helium"
+      ],
+      "correctIndex": 2,
+      "explanation": "Most fuels need oxygen to burn.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-science-q-18",
+      "chapterId": "cbse-10-science-ch-4",
+      "prompt": "What is the speed of light in vacuum approximately?",
+      "options": [
+        "3 × 10⁸ m/s",
+        "3 × 10⁶ m/s",
+        "3 × 10⁵ m/s",
+        "3 × 10¹⁰ m/s"
+      ],
+      "correctIndex": 0,
+      "explanation": "The accepted value is about 299,792,458 m/s.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-science-q-19",
+      "chapterId": "cbse-10-science-ch-4",
+      "prompt": "Which organism is a decomposer?",
+      "options": [
+        "Grass",
+        "Mushroom",
+        "Tiger",
+        "Mango tree"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fungi such as mushrooms break down dead matter.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-science-q-20",
+      "chapterId": "cbse-10-science-ch-4",
+      "prompt": "What is the unit of resistance?",
+      "options": [
+        "Ampere",
+        "Volt",
+        "Ohm",
+        "Watt"
+      ],
+      "correctIndex": 2,
+      "explanation": "Electrical resistance is measured in ohms (Ω).",
+      "difficulty": "Medium"
+    }
+  ]
+}

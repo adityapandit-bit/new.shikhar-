@@ -1,0 +1,134 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shikhar/core/curriculum/curriculum_models.dart';
+
+void main() {
+  group('Bundled curriculum', () {
+    test('contains exactly 30 plain-JSON packs with 20 valid MCQs each', () {
+      final files = Directory('assets/curriculum/packs')
+          .listSync()
+          .whereType<File>()
+          .where((file) => file.path.endsWith('.json'))
+          .toList();
+      expect(files, hasLength(30));
+
+      for (final file in files) {
+        final json = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+        final subject = CurriculumSubject.fromJson(json);
+        expect(subject.questions, hasLength(20), reason: file.path);
+        expect(subject.questions.map((question) => question.id).toSet(), hasLength(20));
+        for (final question in subject.questions) {
+          expect(question.options, hasLength(4), reason: question.id);
+          expect(question.correctIndex, inInclusiveRange(0, 3), reason: question.id);
+          expect(question.prompt, isNotEmpty);
+          expect(question.explanation, isNotEmpty);
+        }
+      }
+    });
+
+    test('manifest points only to packs for the same programme', () {
+      final manifestJson = jsonDecode(File('assets/curriculum/index.json').readAsStringSync()) as Map<String, dynamic>;
+      final manifest = CurriculumManifest.fromJson(manifestJson);
+      expect(manifest.programmes, hasLength(6));
+      expect(manifest.programmes.map((programme) => programme.id), containsAll(['cbse-6', 'cbse-10', 'nda']));
+
+      for (final programme in manifest.programmes) {
+        expect(programme.packs, hasLength(5));
+        for (final path in programme.packs) {
+          final subject = CurriculumSubject.fromJson(jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>);
+          expect(subject.programmeId, programme.id, reason: path);
+        }
+      }
+    });
+
+    test('CBSE subject creates one five-question test per chapter', () {
+      final subject = CurriculumSubject.fromJson(
+        jsonDecode(File('assets/curriculum/packs/cbse-10-mathematics.json').readAsStringSync()) as Map<String, dynamic>,
+      );
+      expect(subject.chapters, hasLength(4));
+      expect(subject.tests, hasLength(4));
+      expect(subject.tests.every((test) => test.totalQuestions == 5), isTrue);
+      expect(subject.tests.every((test) => test.durationMinutes == 10), isTrue);
+    });
+
+    test('NDA contains five full 20-question sets', () {
+      final files = Directory('assets/curriculum/packs')
+          .listSync()
+          .whereType<File>()
+          .where((file) => file.path.contains('/nda-'))
+          .toList();
+      expect(files, hasLength(5));
+      for (final file in files) {
+        final subject = CurriculumSubject.fromJson(jsonDecode(file.readAsStringSync()) as Map<String, dynamic>);
+        expect(subject.programmeId, 'nda');
+        expect(subject.questions, hasLength(20));
+        expect(subject.tests, hasLength(1));
+        expect(subject.tests.single.totalQuestions, 20);
+      }
+    });
+  });
+
+  group('JSON round trips', () {
+    test('attempt preserves scoring and completion data', () {
+      final original = Attempt(
+        id: 'attempt-1',
+        testId: 'test-1',
+        testTitle: 'Algebra practice',
+        subjectId: 'cbse-10-mathematics',
+        subjectName: 'Mathematics',
+        programmeId: 'cbse-10',
+        score: 4,
+        total: 5,
+        durationSeconds: 185,
+        completedAt: DateTime.utc(2026, 12, 9, 10),
+      );
+      final restored = Attempt.fromJson(original.toJson());
+      expect(restored.id, original.id);
+      expect(restored.score, 4);
+      expect(restored.total, 5);
+      expect(restored.accuracy, 0.8);
+      expect(restored.completedAt, original.completedAt);
+    });
+
+    test('resource preserves programme visibility', () {
+      final original = ResourceItem(
+        id: 'resource-1',
+        programmeId: 'cbse-8',
+        subjectId: 'cbse-8-science',
+        title: 'Revision sheet',
+        description: 'Practice resource',
+        type: 'pdf',
+        url: 'https://example.com/revision.pdf',
+        createdAt: DateTime.utc(2026, 12, 9),
+      );
+      final restored = ResourceItem.fromJson(original.toJson());
+      expect(restored.programmeId, 'cbse-8');
+      expect(restored.type, 'pdf');
+      expect(restored.url, original.url);
+    });
+
+    test('whiteboard strokes and points round trip', () {
+      final original = WhiteboardDocument(
+        id: 'board-1',
+        title: 'Triangles',
+        programmeId: 'cbse-10',
+        strokes: const [
+          WhiteboardStroke(
+            color: 0xFF087F5B,
+            width: 4,
+            eraser: false,
+            points: [OffsetPoint(10, 20), OffsetPoint(30, 40)],
+          ),
+        ],
+        updatedAt: DateTime.utc(2026, 12, 9, 12),
+      );
+      final restored = WhiteboardDocument.fromJson(original.toJson());
+      expect(restored.title, 'Triangles');
+      expect(restored.strokes.single.points, hasLength(2));
+      expect(restored.strokes.single.points.last.x, 30);
+      expect(restored.strokes.single.color, 0xFF087F5B);
+    });
+  });
+}

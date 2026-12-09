@@ -1,0 +1,39 @@
+name: shikhar
+description: Programme-aligned learning for CBSE Classes 6–10 and NDA aspirants.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  crypto: ^3.0.6
+  intl: ^0.20.2
+  pdf: ^3.11.1
+  printing: ^5.13.4
+  provider: ^6.1.2
+  shared_preferences: ^2.3.3
+  url_launcher: ^6.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/curriculum/index.json
+    - assets/curriculum/packs/
+    - assets/fonts/NotoSansDevanagari.ttf
+    - assets/fonts/OFL.txt
+  fonts:
+    - family: NotoSansDevanagari
+      fonts:
+        - asset: assets/fonts/NotoSansDevanagari.ttf

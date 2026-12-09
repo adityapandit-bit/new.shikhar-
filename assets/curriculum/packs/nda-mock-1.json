@@ -1,0 +1,292 @@
+{
+  "id": "nda-mock-1",
+  "programmeId": "nda",
+  "name": "NDA Mock Test 1",
+  "description": "Full 20-question mixed practice set.",
+  "icon": "assignment",
+  "color": "#087F5B",
+  "isMock": true,
+  "chapters": [],
+  "questions": [
+    {
+      "id": "nda-mock-1-q-01",
+      "chapterId": "nda-full-paper",
+      "prompt": "A train covers 240 km in 4 hours. What is its average speed?",
+      "options": [
+        "40 km/h",
+        "50 km/h",
+        "60 km/h",
+        "80 km/h"
+      ],
+      "correctIndex": 2,
+      "explanation": "Speed = distance/time = 240/4 = 60 km/h.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-mock-1-q-02",
+      "chapterId": "nda-full-paper",
+      "prompt": "If 20% of a number is 48, what is the number?",
+      "options": [
+        "192",
+        "216",
+        "240",
+        "280"
+      ],
+      "correctIndex": 2,
+      "explanation": "Number = 48 × 100/20 = 240.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-mock-1-q-03",
+      "chapterId": "nda-full-paper",
+      "prompt": "The ratio of two numbers is 3:5 and their difference is 24. Find the larger number.",
+      "options": [
+        "36",
+        "48",
+        "60",
+        "72"
+      ],
+      "correctIndex": 2,
+      "explanation": "Difference in parts = 2; one part = 12; larger = 5×12 = 60.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-mock-1-q-04",
+      "chapterId": "nda-full-paper",
+      "prompt": "What is the simple interest on ₹8,000 at 6% per annum for 3 years?",
+      "options": [
+        "₹1,080",
+        "₹1,200",
+        "₹1,440",
+        "₹1,600"
+      ],
+      "correctIndex": 2,
+      "explanation": "SI = 8000×6×3/100 = ₹1,440.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-mock-1-q-05",
+      "chapterId": "nda-full-paper",
+      "prompt": "Solve 3x − 7 = 2x + 5.",
+      "options": [
+        "x = 10",
+        "x = 11",
+        "x = 12",
+        "x = 13"
+      ],
+      "correctIndex": 2,
+      "explanation": "3x − 2x = 5 + 7, so x = 12.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-mock-1-q-06",
+      "chapterId": "nda-full-paper",
+      "prompt": "The roots of x² − 5x + 6 = 0 are:",
+      "options": [
+        "1, 6",
+        "2, 3",
+        "−2, −3",
+        "−1, 6"
+      ],
+      "correctIndex": 1,
+      "explanation": "(x−2)(x−3)=0.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-mock-1-q-07",
+      "chapterId": "nda-full-paper",
+      "prompt": "Find the 12th term of 4, 9, 14, …",
+      "options": [
+        "54",
+        "59",
+        "64",
+        "69"
+      ],
+      "correctIndex": 1,
+      "explanation": "a=4, d=5; a₁₂ = 4 + 11×5 = 59.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-mock-1-q-08",
+      "chapterId": "nda-full-paper",
+      "prompt": "What is the area of an equilateral triangle of side 8 cm?",
+      "options": [
+        "16√3 cm²",
+        "24√3 cm²",
+        "32√3 cm²",
+        "64√3 cm²"
+      ],
+      "correctIndex": 0,
+      "explanation": "Area = (√3/4)×8² = 16√3 cm².",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-mock-1-q-09",
+      "chapterId": "nda-full-paper",
+      "prompt": "A circle has radius 7 cm. Find its circumference using π = 22/7.",
+      "options": [
+        "22 cm",
+        "44 cm",
+        "49 cm",
+        "154 cm"
+      ],
+      "correctIndex": 1,
+      "explanation": "Circumference = 2πr = 2×22/7×7 = 44 cm.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-mock-1-q-10",
+      "chapterId": "nda-full-paper",
+      "prompt": "If sin θ = 1/2 and θ is acute, find θ.",
+      "options": [
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "correctIndex": 0,
+      "explanation": "sin 30° = 1/2.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-mock-1-q-11",
+      "chapterId": "nda-full-paper",
+      "prompt": "Choose the correctly spelt word.",
+      "options": [
+        "accommodation",
+        "accomodation",
+        "acommodation",
+        "accomodatte"
+      ],
+      "correctIndex": 0,
+      "explanation": "Accommodation has double c and double m.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-mock-1-q-12",
+      "chapterId": "nda-full-paper",
+      "prompt": "Choose the synonym of 'abate'.",
+      "options": [
+        "increase",
+        "decrease",
+        "continue",
+        "support"
+      ],
+      "correctIndex": 1,
+      "explanation": "Abate means to lessen or decrease.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-mock-1-q-13",
+      "chapterId": "nda-full-paper",
+      "prompt": "Choose the antonym of 'scarce'.",
+      "options": [
+        "rare",
+        "limited",
+        "abundant",
+        "insufficient"
+      ],
+      "correctIndex": 2,
+      "explanation": "Abundant is the opposite of scarce.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-mock-1-q-14",
+      "chapterId": "nda-full-paper",
+      "prompt": "Choose the correct passive voice: 'The teacher praised the student.'",
+      "options": [
+        "The student is praised by the teacher.",
+        "The student was praised by the teacher.",
+        "The student has praised the teacher.",
+        "The teacher was praised by the student."
+      ],
+      "correctIndex": 1,
+      "explanation": "Simple past passive uses was/were + past participle.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-mock-1-q-15",
+      "chapterId": "nda-full-paper",
+      "prompt": "Choose the correct preposition: 'She is good ____ mathematics.'",
+      "options": [
+        "in",
+        "at",
+        "on",
+        "with"
+      ],
+      "correctIndex": 1,
+      "explanation": "The standard expression is good at.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-mock-1-q-16",
+      "chapterId": "nda-full-paper",
+      "prompt": "Find the next number: 3, 6, 11, 18, 29, …",
+      "options": [
+        "40",
+        "42",
+        "44",
+        "46"
+      ],
+      "correctIndex": 1,
+      "explanation": "Differences are 3, 5, 7, 11; next prime difference 13 gives 42.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-mock-1-q-17",
+      "chapterId": "nda-full-paper",
+      "prompt": "If CAT is coded as DBU, how is DOG coded?",
+      "options": [
+        "EPH",
+        "EPI",
+        "FPH",
+        "EPG"
+      ],
+      "correctIndex": 0,
+      "explanation": "Each letter moves one forward: D→E, O→P, G→H.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-mock-1-q-18",
+      "chapterId": "nda-full-paper",
+      "prompt": "Find the odd one out.",
+      "options": [
+        "Square",
+        "Triangle",
+        "Circle",
+        "Rectangle"
+      ],
+      "correctIndex": 2,
+      "explanation": "Circle has no straight sides or corners.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-mock-1-q-19",
+      "chapterId": "nda-full-paper",
+      "prompt": "A is B's brother. B is C's sister. How is A related to C?",
+      "options": [
+        "Father",
+        "Brother",
+        "Uncle",
+        "Cannot be determined"
+      ],
+      "correctIndex": 3,
+      "explanation": "C's gender and exact relation are not fully specified.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-mock-1-q-20",
+      "chapterId": "nda-full-paper",
+      "prompt": "Which article deals with the Right to Constitutional Remedies?",
+      "options": [
+        "Article 14",
+        "Article 19",
+        "Article 21",
+        "Article 32"
+      ],
+      "correctIndex": 3,
+      "explanation": "Article 32 provides constitutional remedies.",
+      "difficulty": "Medium"
+    }
+  ]
+}

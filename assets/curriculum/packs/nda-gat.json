@@ -1,0 +1,369 @@
+{
+  "id": "nda-gat",
+  "programmeId": "nda",
+  "name": "NDA General Aptitude",
+  "description": "20 MCQs covering English, reasoning, history, geography and general science.",
+  "icon": "public",
+  "color": "#D97706",
+  "isMock": false,
+  "chapters": [
+    {
+      "id": "nda-gat-ch-1",
+      "title": "English",
+      "summary": "NDA General Aptitude: English. Accuracy and speed matter—review the method after every set.",
+      "sections": [
+        {
+          "heading": "Strategy",
+          "body": "Start with familiar questions, keep a steady pace and return to difficult items only after completing the paper."
+        },
+        {
+          "heading": "Concept review",
+          "body": "Maintain a short formula or fact sheet. Revise it in spaced intervals rather than one long session."
+        },
+        {
+          "heading": "After the test",
+          "body": "Classify errors as conceptual, calculation or reading mistakes. Reattempt only the wrong questions after a day."
+        }
+      ]
+    },
+    {
+      "id": "nda-gat-ch-2",
+      "title": "Reasoning",
+      "summary": "NDA General Aptitude: Reasoning. Accuracy and speed matter—review the method after every set.",
+      "sections": [
+        {
+          "heading": "Strategy",
+          "body": "Start with familiar questions, keep a steady pace and return to difficult items only after completing the paper."
+        },
+        {
+          "heading": "Concept review",
+          "body": "Maintain a short formula or fact sheet. Revise it in spaced intervals rather than one long session."
+        },
+        {
+          "heading": "After the test",
+          "body": "Classify errors as conceptual, calculation or reading mistakes. Reattempt only the wrong questions after a day."
+        }
+      ]
+    },
+    {
+      "id": "nda-gat-ch-3",
+      "title": "History & Polity",
+      "summary": "NDA General Aptitude: History & Polity. Accuracy and speed matter—review the method after every set.",
+      "sections": [
+        {
+          "heading": "Strategy",
+          "body": "Start with familiar questions, keep a steady pace and return to difficult items only after completing the paper."
+        },
+        {
+          "heading": "Concept review",
+          "body": "Maintain a short formula or fact sheet. Revise it in spaced intervals rather than one long session."
+        },
+        {
+          "heading": "After the test",
+          "body": "Classify errors as conceptual, calculation or reading mistakes. Reattempt only the wrong questions after a day."
+        }
+      ]
+    },
+    {
+      "id": "nda-gat-ch-4",
+      "title": "Geography & Science",
+      "summary": "NDA General Aptitude: Geography & Science. Accuracy and speed matter—review the method after every set.",
+      "sections": [
+        {
+          "heading": "Strategy",
+          "body": "Start with familiar questions, keep a steady pace and return to difficult items only after completing the paper."
+        },
+        {
+          "heading": "Concept review",
+          "body": "Maintain a short formula or fact sheet. Revise it in spaced intervals rather than one long session."
+        },
+        {
+          "heading": "After the test",
+          "body": "Classify errors as conceptual, calculation or reading mistakes. Reattempt only the wrong questions after a day."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "nda-gat-q-01",
+      "chapterId": "nda-gat-ch-1",
+      "prompt": "Choose the correctly spelt word.",
+      "options": [
+        "accommodation",
+        "accomodation",
+        "acommodation",
+        "accomodatte"
+      ],
+      "correctIndex": 0,
+      "explanation": "Accommodation has double c and double m.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-gat-q-02",
+      "chapterId": "nda-gat-ch-1",
+      "prompt": "Choose the synonym of 'abate'.",
+      "options": [
+        "increase",
+        "decrease",
+        "continue",
+        "support"
+      ],
+      "correctIndex": 1,
+      "explanation": "Abate means to lessen or decrease.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-gat-q-03",
+      "chapterId": "nda-gat-ch-1",
+      "prompt": "Choose the antonym of 'scarce'.",
+      "options": [
+        "rare",
+        "limited",
+        "abundant",
+        "insufficient"
+      ],
+      "correctIndex": 2,
+      "explanation": "Abundant is the opposite of scarce.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-gat-q-04",
+      "chapterId": "nda-gat-ch-1",
+      "prompt": "Choose the correct passive voice: 'The teacher praised the student.'",
+      "options": [
+        "The student is praised by the teacher.",
+        "The student was praised by the teacher.",
+        "The student has praised the teacher.",
+        "The teacher was praised by the student."
+      ],
+      "correctIndex": 1,
+      "explanation": "Simple past passive uses was/were + past participle.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-gat-q-05",
+      "chapterId": "nda-gat-ch-1",
+      "prompt": "Choose the correct preposition: 'She is good ____ mathematics.'",
+      "options": [
+        "in",
+        "at",
+        "on",
+        "with"
+      ],
+      "correctIndex": 1,
+      "explanation": "The standard expression is good at.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-gat-q-06",
+      "chapterId": "nda-gat-ch-1",
+      "prompt": "Find the next number: 3, 6, 11, 18, 29, …",
+      "options": [
+        "40",
+        "42",
+        "44",
+        "46"
+      ],
+      "correctIndex": 1,
+      "explanation": "Differences are 3, 5, 7, 11; next prime difference 13 gives 42.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-gat-q-07",
+      "chapterId": "nda-gat-ch-1",
+      "prompt": "If CAT is coded as DBU, how is DOG coded?",
+      "options": [
+        "EPH",
+        "EPI",
+        "FPH",
+        "EPG"
+      ],
+      "correctIndex": 0,
+      "explanation": "Each letter moves one forward: D→E, O→P, G→H.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-gat-q-08",
+      "chapterId": "nda-gat-ch-1",
+      "prompt": "Find the odd one out.",
+      "options": [
+        "Square",
+        "Triangle",
+        "Circle",
+        "Rectangle"
+      ],
+      "correctIndex": 2,
+      "explanation": "Circle has no straight sides or corners.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-gat-q-09",
+      "chapterId": "nda-gat-ch-1",
+      "prompt": "A is B's brother. B is C's sister. How is A related to C?",
+      "options": [
+        "Father",
+        "Brother",
+        "Uncle",
+        "Cannot be determined"
+      ],
+      "correctIndex": 3,
+      "explanation": "C's gender and exact relation are not fully specified.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-gat-q-10",
+      "chapterId": "nda-gat-ch-1",
+      "prompt": "Which article deals with the Right to Constitutional Remedies?",
+      "options": [
+        "Article 14",
+        "Article 19",
+        "Article 21",
+        "Article 32"
+      ],
+      "correctIndex": 3,
+      "explanation": "Article 32 provides constitutional remedies.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-gat-q-11",
+      "chapterId": "nda-gat-ch-1",
+      "prompt": "Who was the first Indian to go into space?",
+      "options": [
+        "Rakesh Sharma",
+        "Kalpana Chawla",
+        "Sunita Williams",
+        "Vikram Sarabhai"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rakesh Sharma flew in 1984.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-gat-q-12",
+      "chapterId": "nda-gat-ch-1",
+      "prompt": "Which is the largest gland in the human body?",
+      "options": [
+        "Pancreas",
+        "Liver",
+        "Thyroid",
+        "Pituitary"
+      ],
+      "correctIndex": 1,
+      "explanation": "The liver is the largest gland.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-gat-q-13",
+      "chapterId": "nda-gat-ch-1",
+      "prompt": "Which planet has the shortest day in the solar system?",
+      "options": [
+        "Mercury",
+        "Mars",
+        "Jupiter",
+        "Venus"
+      ],
+      "correctIndex": 2,
+      "explanation": "Jupiter rotates fastest, with a day of about 10 hours.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-gat-q-14",
+      "chapterId": "nda-gat-ch-1",
+      "prompt": "The Tropic of Cancer does not pass through which state?",
+      "options": [
+        "Rajasthan",
+        "Gujarat",
+        "Punjab",
+        "Mizoram"
+      ],
+      "correctIndex": 2,
+      "explanation": "It does not pass through Punjab.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-gat-q-15",
+      "chapterId": "nda-gat-ch-1",
+      "prompt": "Which layer of the atmosphere contains the ozone layer?",
+      "options": [
+        "Troposphere",
+        "Stratosphere",
+        "Mesosphere",
+        "Thermosphere"
+      ],
+      "correctIndex": 1,
+      "explanation": "Most ozone is in the stratosphere.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-gat-q-16",
+      "chapterId": "nda-gat-ch-1",
+      "prompt": "What is the SI unit of electrical resistance?",
+      "options": [
+        "Ampere",
+        "Volt",
+        "Ohm",
+        "Watt"
+      ],
+      "correctIndex": 2,
+      "explanation": "Resistance is measured in ohms.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-gat-q-17",
+      "chapterId": "nda-gat-ch-1",
+      "prompt": "Which vitamin is deficient in the disease scurvy?",
+      "options": [
+        "Vitamin A",
+        "Vitamin B",
+        "Vitamin C",
+        "Vitamin K"
+      ],
+      "correctIndex": 2,
+      "explanation": "Scurvy is caused by vitamin C deficiency.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-gat-q-18",
+      "chapterId": "nda-gat-ch-1",
+      "prompt": "The Constituent Assembly adopted the Constitution on:",
+      "options": [
+        "26 November 1949",
+        "15 August 1947",
+        "26 January 1950",
+        "9 December 1946"
+      ],
+      "correctIndex": 0,
+      "explanation": "It was adopted on 26 November 1949.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-gat-q-19",
+      "chapterId": "nda-gat-ch-1",
+      "prompt": "Which is a tributary of the Ganga?",
+      "options": [
+        "Godavari",
+        "Yamuna",
+        "Narmada",
+        "Krishna"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Yamuna joins the Ganga at Prayagraj.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "nda-gat-q-20",
+      "chapterId": "nda-gat-ch-1",
+      "prompt": "What does GDP stand for?",
+      "options": [
+        "Gross Domestic Product",
+        "General Development Plan",
+        "Gross Development Programme",
+        "Global Domestic Production"
+      ],
+      "correctIndex": 0,
+      "explanation": "GDP means Gross Domestic Product.",
+      "difficulty": "Medium"
+    }
+  ]
+}

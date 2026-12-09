@@ -1,0 +1,368 @@
+{
+  "id": "cbse-10-mathematics",
+  "programmeId": "cbse-10",
+  "name": "Mathematics",
+  "description": "Number sense, algebra, geometry and mathematical reasoning.",
+  "icon": "calculator",
+  "color": "#2563EB",
+  "chapters": [
+    {
+      "id": "cbse-10-mathematics-ch-1",
+      "title": "Real Numbers",
+      "summary": "Class 10 Mathematics: Real Numbers. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Real Numbers builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-10-mathematics-ch-2",
+      "title": "Polynomials",
+      "summary": "Class 10 Mathematics: Polynomials. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Polynomials builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-10-mathematics-ch-3",
+      "title": "Pair of Linear Equations",
+      "summary": "Class 10 Mathematics: Pair of Linear Equations. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Pair of Linear Equations builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-10-mathematics-ch-4",
+      "title": "Quadratic Equations",
+      "summary": "Class 10 Mathematics: Quadratic Equations. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Quadratic Equations builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cbse-10-mathematics-q-01",
+      "chapterId": "cbse-10-mathematics-ch-1",
+      "prompt": "What is the HCF of 96 and 404?",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "12"
+      ],
+      "correctIndex": 1,
+      "explanation": "404 = 4 × 96 + 20; 96 = 4 × 20 + 16; 20 = 1 × 16 + 4; HCF = 4.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-mathematics-q-02",
+      "chapterId": "cbse-10-mathematics-ch-1",
+      "prompt": "If one root of x² + kx + 12 = 0 is 3, find k.",
+      "options": [
+        "−5",
+        "−7",
+        "7",
+        "5"
+      ],
+      "correctIndex": 1,
+      "explanation": "Substitute x=3: 9 + 3k + 12 = 0, so 3k = −21 and k = −7.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-mathematics-q-03",
+      "chapterId": "cbse-10-mathematics-ch-1",
+      "prompt": "Find the distance between (1, 2) and (4, 6).",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "7"
+      ],
+      "correctIndex": 2,
+      "explanation": "Distance = √(3² + 4²) = 5.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-mathematics-q-04",
+      "chapterId": "cbse-10-mathematics-ch-1",
+      "prompt": "Solve 2x + 3y = 12 and x − y = 1. Find x.",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correctIndex": 2,
+      "explanation": "x = y + 1. Then 2y + 2 + 3y = 12, y = 2 and x = 3.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-mathematics-q-05",
+      "chapterId": "cbse-10-mathematics-ch-1",
+      "prompt": "The roots of x² − 7x + 12 = 0 are:",
+      "options": [
+        "2 and 5",
+        "3 and 4",
+        "−3 and −4",
+        "1 and 12"
+      ],
+      "correctIndex": 1,
+      "explanation": "(x − 3)(x − 4) = 0.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-mathematics-q-06",
+      "chapterId": "cbse-10-mathematics-ch-2",
+      "prompt": "Find the 10th term of 3, 7, 11, …",
+      "options": [
+        "35",
+        "37",
+        "39",
+        "43"
+      ],
+      "correctIndex": 2,
+      "explanation": "a = 3, d = 4; a₁₀ = 3 + 9×4 = 39.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-mathematics-q-07",
+      "chapterId": "cbse-10-mathematics-ch-2",
+      "prompt": "A tangent to a circle is ______ to the radius at the point of contact.",
+      "options": [
+        "parallel",
+        "perpendicular",
+        "equal",
+        "inclined at 45°"
+      ],
+      "correctIndex": 1,
+      "explanation": "The tangent is perpendicular to the radius.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-mathematics-q-08",
+      "chapterId": "cbse-10-mathematics-ch-2",
+      "prompt": "If sin θ = 3/5 and θ is acute, find cos θ.",
+      "options": [
+        "3/4",
+        "4/5",
+        "5/4",
+        "4/3"
+      ],
+      "correctIndex": 1,
+      "explanation": "cos θ = √(1 − 9/25) = 4/5.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-mathematics-q-09",
+      "chapterId": "cbse-10-mathematics-ch-2",
+      "prompt": "What is tan 45°?",
+      "options": [
+        "0",
+        "1",
+        "√3",
+        "1/√3"
+      ],
+      "correctIndex": 1,
+      "explanation": "tan 45° = 1.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-mathematics-q-10",
+      "chapterId": "cbse-10-mathematics-ch-2",
+      "prompt": "The mean of 10 observations is 20. If one observation 30 is replaced by 50, find the new mean.",
+      "options": [
+        "20",
+        "21",
+        "22",
+        "24"
+      ],
+      "correctIndex": 2,
+      "explanation": "Total increases by 20; new total = 220; mean = 22.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-mathematics-q-11",
+      "chapterId": "cbse-10-mathematics-ch-3",
+      "prompt": "The probability of getting exactly one head in two tosses of a fair coin is:",
+      "options": [
+        "1/4",
+        "1/3",
+        "1/2",
+        "3/4"
+      ],
+      "correctIndex": 2,
+      "explanation": "HT and TH are favourable out of 4 outcomes: 2/4 = 1/2.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-mathematics-q-12",
+      "chapterId": "cbse-10-mathematics-ch-3",
+      "prompt": "Find the area of a sector of radius 7 cm and angle 60° using π = 22/7.",
+      "options": [
+        "44/6 cm²",
+        "77/3 cm²",
+        "154/3 cm²",
+        "49/6 cm²"
+      ],
+      "correctIndex": 1,
+      "explanation": "Area = (60/360) × (22/7) × 49 = 77/3 cm².",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-mathematics-q-13",
+      "chapterId": "cbse-10-mathematics-ch-3",
+      "prompt": "What is the discriminant of x² − 4x + 4 = 0?",
+      "options": [
+        "−4",
+        "0",
+        "4",
+        "16"
+      ],
+      "correctIndex": 1,
+      "explanation": "D = b² − 4ac = 16 − 16 = 0.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-mathematics-q-14",
+      "chapterId": "cbse-10-mathematics-ch-3",
+      "prompt": "How many terms are in 5, 9, 13, …, 77?",
+      "options": [
+        "17",
+        "18",
+        "19",
+        "20"
+      ],
+      "correctIndex": 2,
+      "explanation": "aₙ = 5 + (n−1)4 = 77; n−1 = 18; n = 19.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-mathematics-q-15",
+      "chapterId": "cbse-10-mathematics-ch-3",
+      "prompt": "The volume of a sphere of radius 3 cm is (π = 22/7):",
+      "options": [
+        "36π cm³",
+        "27π cm³",
+        "113.14 cm³",
+        "84 cm³"
+      ],
+      "correctIndex": 0,
+      "explanation": "V = (4/3)πr³ = (4/3)π×27 = 36π cm³.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-mathematics-q-16",
+      "chapterId": "cbse-10-mathematics-ch-4",
+      "prompt": "Two circles of radii 5 cm and 3 cm touch externally. Find the distance between centres.",
+      "options": [
+        "2 cm",
+        "8 cm",
+        "10 cm",
+        "15 cm"
+      ],
+      "correctIndex": 1,
+      "explanation": "For external tangency, distance = sum of radii = 8 cm.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-mathematics-q-17",
+      "chapterId": "cbse-10-mathematics-ch-4",
+      "prompt": "What is the median of 6, 8, 9, 10, 12 and 14?",
+      "options": [
+        "8.5",
+        "9",
+        "9.5",
+        "10"
+      ],
+      "correctIndex": 2,
+      "explanation": "Median = (9 + 10)/2 = 9.5.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-mathematics-q-18",
+      "chapterId": "cbse-10-mathematics-ch-4",
+      "prompt": "The mode of 2, 3, 4, 3, 5 and 3 is:",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correctIndex": 1,
+      "explanation": "3 occurs three times.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-mathematics-q-19",
+      "chapterId": "cbse-10-mathematics-ch-4",
+      "prompt": "A bag has 4 red and 6 blue balls. Probability of a red ball?",
+      "options": [
+        "1/4",
+        "2/5",
+        "3/5",
+        "4/10"
+      ],
+      "correctIndex": 1,
+      "explanation": "4 red out of 10 total = 2/5.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-10-mathematics-q-20",
+      "chapterId": "cbse-10-mathematics-ch-4",
+      "prompt": "What is the value of cos² 30° − sin² 30°?",
+      "options": [
+        "0",
+        "1/2",
+        "√3/2",
+        "1"
+      ],
+      "correctIndex": 1,
+      "explanation": "cos²30 = 3/4 and sin²30 = 1/4; difference = 1/2.",
+      "difficulty": "Medium"
+    }
+  ]
+}

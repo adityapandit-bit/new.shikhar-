@@ -1,0 +1,368 @@
+{
+  "id": "cbse-7-social-science",
+  "programmeId": "cbse-7",
+  "name": "Social Science",
+  "description": "History, geography, civics and the world around us.",
+  "icon": "public",
+  "color": "#D97706",
+  "chapters": [
+    {
+      "id": "cbse-7-social-science-ch-1",
+      "title": "Tracing Changes Through a Thousand Years",
+      "summary": "Class 7 Social Science: Tracing Changes Through a Thousand Years. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Tracing Changes Through a Thousand Years builds the core Social Science ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-7-social-science-ch-2",
+      "title": "New Kings and Kingdoms",
+      "summary": "Class 7 Social Science: New Kings and Kingdoms. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "New Kings and Kingdoms builds the core Social Science ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-7-social-science-ch-3",
+      "title": "Our Environment",
+      "summary": "Class 7 Social Science: Our Environment. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Our Environment builds the core Social Science ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-7-social-science-ch-4",
+      "title": "Inside Our Earth",
+      "summary": "Class 7 Social Science: Inside Our Earth. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Inside Our Earth builds the core Social Science ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cbse-7-social-science-q-01",
+      "chapterId": "cbse-7-social-science-ch-1",
+      "prompt": "Who was the first President of India?",
+      "options": [
+        "Jawaharlal Nehru",
+        "Dr Rajendra Prasad",
+        "Sardar Patel",
+        "Dr S Radhakrishnan"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dr Rajendra Prasad served from 1950 to 1962.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-social-science-q-02",
+      "chapterId": "cbse-7-social-science-ch-1",
+      "prompt": "Which is the longest river in India by length within the country?",
+      "options": [
+        "Ganga",
+        "Godavari",
+        "Ganga",
+        "Yamuna"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Ganga is generally cited as India's longest river.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-social-science-q-03",
+      "chapterId": "cbse-7-social-science-ch-1",
+      "prompt": "The Tropic of Cancer passes through how many Indian states?",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "correctIndex": 2,
+      "explanation": "It passes through eight states.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-social-science-q-04",
+      "chapterId": "cbse-7-social-science-ch-1",
+      "prompt": "Which article of the Indian Constitution deals with equality before law?",
+      "options": [
+        "Article 14",
+        "Article 19",
+        "Article 21",
+        "Article 32"
+      ],
+      "correctIndex": 0,
+      "explanation": "Article 14 guarantees equality before the law.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-social-science-q-05",
+      "chapterId": "cbse-7-social-science-ch-1",
+      "prompt": "The French Revolution began in which year?",
+      "options": [
+        "1776",
+        "1789",
+        "1799",
+        "1815"
+      ],
+      "correctIndex": 1,
+      "explanation": "The revolution began in 1789.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-social-science-q-06",
+      "chapterId": "cbse-7-social-science-ch-2",
+      "prompt": "Who wrote 'The Discovery of India'?",
+      "options": [
+        "Mahatma Gandhi",
+        "Jawaharlal Nehru",
+        "B R Ambedkar",
+        "Subhas Chandra Bose"
+      ],
+      "correctIndex": 1,
+      "explanation": "Jawaharlal Nehru wrote it while in prison.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-social-science-q-07",
+      "chapterId": "cbse-7-social-science-ch-2",
+      "prompt": "Which is the largest continent by area?",
+      "options": [
+        "Africa",
+        "Asia",
+        "Europe",
+        "North America"
+      ],
+      "correctIndex": 1,
+      "explanation": "Asia is the largest continent.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-social-science-q-08",
+      "chapterId": "cbse-7-social-science-ch-2",
+      "prompt": "What is the capital of Australia?",
+      "options": [
+        "Sydney",
+        "Melbourne",
+        "Canberra",
+        "Perth"
+      ],
+      "correctIndex": 2,
+      "explanation": "Canberra is the capital.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-social-science-q-09",
+      "chapterId": "cbse-7-social-science-ch-2",
+      "prompt": "Which latitude divides Earth into Northern and Southern Hemispheres?",
+      "options": [
+        "Prime Meridian",
+        "Equator",
+        "Tropic of Cancer",
+        "Arctic Circle"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Equator is 0° latitude.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-social-science-q-10",
+      "chapterId": "cbse-7-social-science-ch-2",
+      "prompt": "The Indian National Congress was founded in:",
+      "options": [
+        "1857",
+        "1885",
+        "1905",
+        "1919"
+      ],
+      "correctIndex": 1,
+      "explanation": "It was founded in 1885.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-social-science-q-11",
+      "chapterId": "cbse-7-social-science-ch-3",
+      "prompt": "Which planet is closest to the Sun?",
+      "options": [
+        "Venus",
+        "Earth",
+        "Mercury",
+        "Mars"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mercury is the innermost planet.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-social-science-q-12",
+      "chapterId": "cbse-7-social-science-ch-3",
+      "prompt": "What does a map's scale show?",
+      "options": [
+        "Population",
+        "Relationship between map distance and ground distance",
+        "Temperature",
+        "Altitude only"
+      ],
+      "correctIndex": 1,
+      "explanation": "Scale relates distances on a map to actual distances.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-social-science-q-13",
+      "chapterId": "cbse-7-social-science-ch-3",
+      "prompt": "Which soil is best suited for cotton cultivation?",
+      "options": [
+        "Black soil",
+        "Red soil",
+        "Laterite soil",
+        "Desert soil"
+      ],
+      "correctIndex": 0,
+      "explanation": "Black soil is widely associated with cotton.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-social-science-q-14",
+      "chapterId": "cbse-7-social-science-ch-3",
+      "prompt": "Who is known as the 'Father of the Indian Constitution'?",
+      "options": [
+        "Mahatma Gandhi",
+        "B R Ambedkar",
+        "Jawaharlal Nehru",
+        "Sardar Patel"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dr B R Ambedkar chaired the Drafting Committee.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-social-science-q-15",
+      "chapterId": "cbse-7-social-science-ch-3",
+      "prompt": "Which is the smallest ocean?",
+      "options": [
+        "Atlantic",
+        "Indian",
+        "Arctic",
+        "Pacific"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Arctic Ocean is the smallest.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-social-science-q-16",
+      "chapterId": "cbse-7-social-science-ch-4",
+      "prompt": "The Battle of Plassey was fought in:",
+      "options": [
+        "1757",
+        "1764",
+        "1857",
+        "1802"
+      ],
+      "correctIndex": 0,
+      "explanation": "It was fought in 1757.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-social-science-q-17",
+      "chapterId": "cbse-7-social-science-ch-4",
+      "prompt": "Which is a primary activity?",
+      "options": [
+        "Farming",
+        "Banking",
+        "Manufacturing",
+        "Teaching"
+      ],
+      "correctIndex": 0,
+      "explanation": "Farming directly uses natural resources.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-social-science-q-18",
+      "chapterId": "cbse-7-social-science-ch-4",
+      "prompt": "What is the main occupation of people in a pastoral economy?",
+      "options": [
+        "Livestock rearing",
+        "Mining",
+        "Software",
+        "Fishing only"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pastoral communities depend on livestock.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-social-science-q-19",
+      "chapterId": "cbse-7-social-science-ch-4",
+      "prompt": "Which house of the Indian Parliament represents the states?",
+      "options": [
+        "Lok Sabha",
+        "Rajya Sabha",
+        "Vidhan Sabha",
+        "Panchayat"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Rajya Sabha represents states and union territories.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-social-science-q-20",
+      "chapterId": "cbse-7-social-science-ch-4",
+      "prompt": "Which line divides day and night on Earth?",
+      "options": [
+        "Equator",
+        "Prime Meridian",
+        "Terminator line",
+        "Tropic of Capricorn"
+      ],
+      "correctIndex": 2,
+      "explanation": "The terminator separates illuminated and dark halves.",
+      "difficulty": "Medium"
+    }
+  ]
+}

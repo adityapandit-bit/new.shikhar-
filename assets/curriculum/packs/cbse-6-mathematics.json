@@ -1,0 +1,368 @@
+{
+  "id": "cbse-6-mathematics",
+  "programmeId": "cbse-6",
+  "name": "Mathematics",
+  "description": "Number sense, algebra, geometry and mathematical reasoning.",
+  "icon": "calculator",
+  "color": "#2563EB",
+  "chapters": [
+    {
+      "id": "cbse-6-mathematics-ch-1",
+      "title": "Knowing Our Numbers",
+      "summary": "Class 6 Mathematics: Knowing Our Numbers. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Knowing Our Numbers builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-6-mathematics-ch-2",
+      "title": "Whole Numbers",
+      "summary": "Class 6 Mathematics: Whole Numbers. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Whole Numbers builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-6-mathematics-ch-3",
+      "title": "Playing with Numbers",
+      "summary": "Class 6 Mathematics: Playing with Numbers. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Playing with Numbers builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-6-mathematics-ch-4",
+      "title": "Basic Geometrical Ideas",
+      "summary": "Class 6 Mathematics: Basic Geometrical Ideas. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Basic Geometrical Ideas builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cbse-6-mathematics-q-01",
+      "chapterId": "cbse-6-mathematics-ch-1",
+      "prompt": "What is 48 + 36?",
+      "options": [
+        "74",
+        "84",
+        "94",
+        "104"
+      ],
+      "correctIndex": 1,
+      "explanation": "48 + 36 = 84.",
+      "difficulty": "Easy"
+    },
+    {
+      "id": "cbse-6-mathematics-q-02",
+      "chapterId": "cbse-6-mathematics-ch-1",
+      "prompt": "What is 3/4 + 1/4?",
+      "options": [
+        "1/2",
+        "3/8",
+        "1",
+        "2"
+      ],
+      "correctIndex": 2,
+      "explanation": "Equal denominators: (3 + 1)/4 = 4/4 = 1.",
+      "difficulty": "Easy"
+    },
+    {
+      "id": "cbse-6-mathematics-q-03",
+      "chapterId": "cbse-6-mathematics-ch-1",
+      "prompt": "Find the LCM of 6 and 8.",
+      "options": [
+        "12",
+        "24",
+        "36",
+        "48"
+      ],
+      "correctIndex": 1,
+      "explanation": "24 is the smallest number divisible by both 6 and 8.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-6-mathematics-q-04",
+      "chapterId": "cbse-6-mathematics-ch-1",
+      "prompt": "Find the HCF of 18 and 24.",
+      "options": [
+        "3",
+        "6",
+        "9",
+        "12"
+      ],
+      "correctIndex": 1,
+      "explanation": "The common factors are 1, 2, 3 and 6; the highest is 6.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-6-mathematics-q-05",
+      "chapterId": "cbse-6-mathematics-ch-1",
+      "prompt": "A square has side 7 cm. What is its perimeter?",
+      "options": [
+        "14 cm",
+        "21 cm",
+        "28 cm",
+        "49 cm"
+      ],
+      "correctIndex": 2,
+      "explanation": "Perimeter of a square = 4 × side = 28 cm.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-6-mathematics-q-06",
+      "chapterId": "cbse-6-mathematics-ch-2",
+      "prompt": "Find the area of a rectangle 8 cm by 5 cm.",
+      "options": [
+        "13 cm²",
+        "26 cm²",
+        "40 cm²",
+        "80 cm²"
+      ],
+      "correctIndex": 2,
+      "explanation": "Area = length × breadth = 8 × 5 = 40 cm².",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-6-mathematics-q-07",
+      "chapterId": "cbse-6-mathematics-ch-2",
+      "prompt": "What is the average of 10, 20 and 30?",
+      "options": [
+        "15",
+        "20",
+        "25",
+        "30"
+      ],
+      "correctIndex": 1,
+      "explanation": "Average = (10 + 20 + 30) ÷ 3 = 20.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-6-mathematics-q-08",
+      "chapterId": "cbse-6-mathematics-ch-2",
+      "prompt": "What is 25% of 80?",
+      "options": [
+        "15",
+        "20",
+        "25",
+        "40"
+      ],
+      "correctIndex": 1,
+      "explanation": "25% is one-fourth; one-fourth of 80 is 20.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-6-mathematics-q-09",
+      "chapterId": "cbse-6-mathematics-ch-2",
+      "prompt": "Two numbers are in the ratio 2:3 and their sum is 25. Find the smaller number.",
+      "options": [
+        "5",
+        "10",
+        "15",
+        "20"
+      ],
+      "correctIndex": 1,
+      "explanation": "Total parts = 5; each part = 5; smaller number = 2 × 5 = 10.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-6-mathematics-q-10",
+      "chapterId": "cbse-6-mathematics-ch-2",
+      "prompt": "Solve x + 7 = 19.",
+      "options": [
+        "x = 11",
+        "x = 12",
+        "x = 13",
+        "x = 26"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtract 7 from both sides: x = 12.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-6-mathematics-q-11",
+      "chapterId": "cbse-6-mathematics-ch-3",
+      "prompt": "Two angles of a triangle are 60° and 70°. Find the third angle.",
+      "options": [
+        "40°",
+        "50°",
+        "60°",
+        "70°"
+      ],
+      "correctIndex": 1,
+      "explanation": "Angle sum is 180°: 180 − 60 − 70 = 50°.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-6-mathematics-q-12",
+      "chapterId": "cbse-6-mathematics-ch-3",
+      "prompt": "Write 0.5 as a percentage.",
+      "options": [
+        "5%",
+        "25%",
+        "50%",
+        "500%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Multiply by 100: 0.5 × 100 = 50%.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-6-mathematics-q-13",
+      "chapterId": "cbse-6-mathematics-ch-3",
+      "prompt": "What is 3/5 of 50?",
+      "options": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ],
+      "correctIndex": 2,
+      "explanation": "50 ÷ 5 = 10; 3 × 10 = 30.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-6-mathematics-q-14",
+      "chapterId": "cbse-6-mathematics-ch-3",
+      "prompt": "Which of these is a prime number?",
+      "options": [
+        "21",
+        "27",
+        "29",
+        "33"
+      ],
+      "correctIndex": 2,
+      "explanation": "29 has exactly two factors: 1 and 29.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-6-mathematics-q-15",
+      "chapterId": "cbse-6-mathematics-ch-3",
+      "prompt": "Write 20 in Roman numerals.",
+      "options": [
+        "X",
+        "XV",
+        "XX",
+        "XXX"
+      ],
+      "correctIndex": 2,
+      "explanation": "XX represents 10 + 10 = 20.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-6-mathematics-q-16",
+      "chapterId": "cbse-6-mathematics-ch-4",
+      "prompt": "What is 12 × 8?",
+      "options": [
+        "84",
+        "96",
+        "108",
+        "112"
+      ],
+      "correctIndex": 1,
+      "explanation": "12 × 8 = 96.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-6-mathematics-q-17",
+      "chapterId": "cbse-6-mathematics-ch-4",
+      "prompt": "What is 144 ÷ 12?",
+      "options": [
+        "10",
+        "11",
+        "12",
+        "14"
+      ],
+      "correctIndex": 2,
+      "explanation": "12 × 12 = 144, so 144 ÷ 12 = 12.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-6-mathematics-q-18",
+      "chapterId": "cbse-6-mathematics-ch-4",
+      "prompt": "Simplify 2x + 3x.",
+      "options": [
+        "5x",
+        "6x",
+        "5x²",
+        "x"
+      ],
+      "correctIndex": 0,
+      "explanation": "Like terms add: 2x + 3x = 5x.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-6-mathematics-q-19",
+      "chapterId": "cbse-6-mathematics-ch-4",
+      "prompt": "How many minutes are there in one hour?",
+      "options": [
+        "30",
+        "45",
+        "60",
+        "100"
+      ],
+      "correctIndex": 2,
+      "explanation": "1 hour = 60 minutes.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-6-mathematics-q-20",
+      "chapterId": "cbse-6-mathematics-ch-4",
+      "prompt": "Convert 5 metres to centimetres.",
+      "options": [
+        "50 cm",
+        "500 cm",
+        "5000 cm",
+        "5 cm"
+      ],
+      "correctIndex": 1,
+      "explanation": "1 m = 100 cm, so 5 m = 500 cm.",
+      "difficulty": "Medium"
+    }
+  ]
+}

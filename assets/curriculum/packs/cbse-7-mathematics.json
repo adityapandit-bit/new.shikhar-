@@ -1,0 +1,368 @@
+{
+  "id": "cbse-7-mathematics",
+  "programmeId": "cbse-7",
+  "name": "Mathematics",
+  "description": "Number sense, algebra, geometry and mathematical reasoning.",
+  "icon": "calculator",
+  "color": "#2563EB",
+  "chapters": [
+    {
+      "id": "cbse-7-mathematics-ch-1",
+      "title": "Integers",
+      "summary": "Class 7 Mathematics: Integers. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Integers builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-7-mathematics-ch-2",
+      "title": "Fractions and Decimals",
+      "summary": "Class 7 Mathematics: Fractions and Decimals. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Fractions and Decimals builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-7-mathematics-ch-3",
+      "title": "Algebraic Expressions",
+      "summary": "Class 7 Mathematics: Algebraic Expressions. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Algebraic Expressions builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-7-mathematics-ch-4",
+      "title": "Triangles",
+      "summary": "Class 7 Mathematics: Triangles. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Triangles builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cbse-7-mathematics-q-01",
+      "chapterId": "cbse-7-mathematics-ch-1",
+      "prompt": "What is −8 + 13?",
+      "options": [
+        "−21",
+        "−5",
+        "5",
+        "21"
+      ],
+      "correctIndex": 2,
+      "explanation": "Adding a positive to a negative: 13 − 8 = 5.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-mathematics-q-02",
+      "chapterId": "cbse-7-mathematics-ch-1",
+      "prompt": "What is 2/3 + 1/6?",
+      "options": [
+        "3/9",
+        "1/2",
+        "5/6",
+        "3/2"
+      ],
+      "correctIndex": 2,
+      "explanation": "2/3 = 4/6; 4/6 + 1/6 = 5/6.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-mathematics-q-03",
+      "chapterId": "cbse-7-mathematics-ch-1",
+      "prompt": "Express 0.75 as a fraction in simplest form.",
+      "options": [
+        "1/2",
+        "2/3",
+        "3/4",
+        "4/5"
+      ],
+      "correctIndex": 2,
+      "explanation": "0.75 = 75/100 = 3/4.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-mathematics-q-04",
+      "chapterId": "cbse-7-mathematics-ch-1",
+      "prompt": "What is the product of −4 and −6?",
+      "options": [
+        "−24",
+        "−10",
+        "10",
+        "24"
+      ],
+      "correctIndex": 3,
+      "explanation": "Product of two negative integers is positive: 24.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-mathematics-q-05",
+      "chapterId": "cbse-7-mathematics-ch-1",
+      "prompt": "Find the perimeter of a triangle with sides 5 cm, 7 cm and 9 cm.",
+      "options": [
+        "16 cm",
+        "20 cm",
+        "21 cm",
+        "24 cm"
+      ],
+      "correctIndex": 2,
+      "explanation": "Perimeter = 5 + 7 + 9 = 21 cm.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-mathematics-q-06",
+      "chapterId": "cbse-7-mathematics-ch-2",
+      "prompt": "Find the area of a parallelogram with base 10 cm and height 6 cm.",
+      "options": [
+        "16 cm²",
+        "32 cm²",
+        "60 cm²",
+        "80 cm²"
+      ],
+      "correctIndex": 2,
+      "explanation": "Area = base × height = 10 × 6 = 60 cm².",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-mathematics-q-07",
+      "chapterId": "cbse-7-mathematics-ch-2",
+      "prompt": "If 3x = 27, what is x?",
+      "options": [
+        "6",
+        "8",
+        "9",
+        "12"
+      ],
+      "correctIndex": 2,
+      "explanation": "Divide both sides by 3: x = 9.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-mathematics-q-08",
+      "chapterId": "cbse-7-mathematics-ch-2",
+      "prompt": "What is 15% of 200?",
+      "options": [
+        "15",
+        "20",
+        "30",
+        "45"
+      ],
+      "correctIndex": 2,
+      "explanation": "10% is 20 and 5% is 10; total = 30.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-mathematics-q-09",
+      "chapterId": "cbse-7-mathematics-ch-2",
+      "prompt": "A triangle has angles 45° and 65°. Find the third angle.",
+      "options": [
+        "60°",
+        "70°",
+        "80°",
+        "90°"
+      ],
+      "correctIndex": 1,
+      "explanation": "180 − 45 − 65 = 70°.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-mathematics-q-10",
+      "chapterId": "cbse-7-mathematics-ch-2",
+      "prompt": "How many outcomes are possible when a fair coin is tossed?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correctIndex": 1,
+      "explanation": "A coin has two outcomes: head or tail.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-mathematics-q-11",
+      "chapterId": "cbse-7-mathematics-ch-3",
+      "prompt": "What is the additive inverse of −17?",
+      "options": [
+        "−17",
+        "0",
+        "17",
+        "1/17"
+      ],
+      "correctIndex": 2,
+      "explanation": "The additive inverse is the number that gives sum zero: 17.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-mathematics-q-12",
+      "chapterId": "cbse-7-mathematics-ch-3",
+      "prompt": "Simplify 5a + 3b − 2a.",
+      "options": [
+        "3a + 3b",
+        "7a + b",
+        "3a + 5b",
+        "10ab"
+      ],
+      "correctIndex": 0,
+      "explanation": "Combine like terms: (5a − 2a) + 3b = 3a + 3b.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-mathematics-q-13",
+      "chapterId": "cbse-7-mathematics-ch-3",
+      "prompt": "What is 0.6 × 0.2?",
+      "options": [
+        "0.08",
+        "0.12",
+        "0.8",
+        "1.2"
+      ],
+      "correctIndex": 1,
+      "explanation": "6 × 2 = 12; two decimal places give 0.12.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-mathematics-q-14",
+      "chapterId": "cbse-7-mathematics-ch-3",
+      "prompt": "The mean of 4, 8 and 12 is:",
+      "options": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "correctIndex": 1,
+      "explanation": "(4 + 8 + 12) ÷ 3 = 24 ÷ 3 = 8.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-mathematics-q-15",
+      "chapterId": "cbse-7-mathematics-ch-3",
+      "prompt": "Which is an equivalent fraction of 3/4?",
+      "options": [
+        "6/8",
+        "4/6",
+        "9/16",
+        "12/20"
+      ],
+      "correctIndex": 0,
+      "explanation": "Multiply numerator and denominator by 2: 6/8.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-mathematics-q-16",
+      "chapterId": "cbse-7-mathematics-ch-4",
+      "prompt": "What is the median of 3, 7, 5, 9 and 11?",
+      "options": [
+        "5",
+        "7",
+        "9",
+        "11"
+      ],
+      "correctIndex": 1,
+      "explanation": "In order: 3, 5, 7, 9, 11; the middle value is 7.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-mathematics-q-17",
+      "chapterId": "cbse-7-mathematics-ch-4",
+      "prompt": "Find the mode of 2, 3, 3, 4 and 5.",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correctIndex": 1,
+      "explanation": "3 appears most often.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-mathematics-q-18",
+      "chapterId": "cbse-7-mathematics-ch-4",
+      "prompt": "What is the range of 6, 2, 10 and 4?",
+      "options": [
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "correctIndex": 2,
+      "explanation": "Range = highest − lowest = 10 − 2 = 8.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-mathematics-q-19",
+      "chapterId": "cbse-7-mathematics-ch-4",
+      "prompt": "A number increased by 20 becomes 48. Find the number.",
+      "options": [
+        "28",
+        "32",
+        "38",
+        "40"
+      ],
+      "correctIndex": 3,
+      "explanation": "Let the number be x. 1.2x = 48, so x = 40.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-mathematics-q-20",
+      "chapterId": "cbse-7-mathematics-ch-4",
+      "prompt": "What is the complement of 35°?",
+      "options": [
+        "45°",
+        "55°",
+        "145°",
+        "155°"
+      ],
+      "correctIndex": 1,
+      "explanation": "Complementary angles sum to 90°: 90 − 35 = 55°.",
+      "difficulty": "Medium"
+    }
+  ]
+}

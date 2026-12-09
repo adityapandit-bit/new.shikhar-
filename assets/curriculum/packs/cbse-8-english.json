@@ -1,0 +1,368 @@
+{
+  "id": "cbse-8-english",
+  "programmeId": "cbse-8",
+  "name": "English",
+  "description": "Reading, grammar, vocabulary and clear communication.",
+  "icon": "menu_book",
+  "color": "#7C3AED",
+  "chapters": [
+    {
+      "id": "cbse-8-english-ch-1",
+      "title": "Modals",
+      "summary": "Class 8 English: Modals. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Modals builds the core English ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-8-english-ch-2",
+      "title": "Reported Speech",
+      "summary": "Class 8 English: Reported Speech. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Reported Speech builds the core English ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-8-english-ch-3",
+      "title": "Voice and Narration",
+      "summary": "Class 8 English: Voice and Narration. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Voice and Narration builds the core English ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "cbse-8-english-ch-4",
+      "title": "Notice Writing",
+      "summary": "Class 8 English: Notice Writing. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "Chapter snapshot",
+          "body": "Notice Writing builds the core English ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+        },
+        {
+          "heading": "Concept notes",
+          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+        },
+        {
+          "heading": "Exam focus",
+          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cbse-8-english-q-01",
+      "chapterId": "cbse-8-english-ch-1",
+      "prompt": "Choose the correct noun: 'The ____ is barking.'",
+      "options": [
+        "quickly",
+        "dog",
+        "barked",
+        "and"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dog is a noun.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-8-english-q-02",
+      "chapterId": "cbse-8-english-ch-1",
+      "prompt": "Choose the correct verb: 'She ____ to school daily.'",
+      "options": [
+        "go",
+        "goes",
+        "going",
+        "gone"
+      ],
+      "correctIndex": 1,
+      "explanation": "With singular third person in simple present, use goes.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-8-english-q-03",
+      "chapterId": "cbse-8-english-ch-1",
+      "prompt": "What is the plural of 'child'?",
+      "options": [
+        "childs",
+        "children",
+        "childes",
+        "childrens"
+      ],
+      "correctIndex": 1,
+      "explanation": "Children is the irregular plural.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-8-english-q-04",
+      "chapterId": "cbse-8-english-ch-1",
+      "prompt": "Choose the correct article: 'He is ____ honest person.'",
+      "options": [
+        "a",
+        "an",
+        "the only",
+        "no article"
+      ],
+      "correctIndex": 1,
+      "explanation": "Use an before a vowel sound; honest begins with a vowel sound.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-8-english-q-05",
+      "chapterId": "cbse-8-english-ch-1",
+      "prompt": "Choose the correct preposition: 'The book is ____ the table.'",
+      "options": [
+        "in",
+        "on",
+        "at",
+        "by only"
+      ],
+      "correctIndex": 1,
+      "explanation": "On means resting on a surface.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-8-english-q-06",
+      "chapterId": "cbse-8-english-ch-2",
+      "prompt": "Choose the synonym of 'brave'.",
+      "options": [
+        "afraid",
+        "courageous",
+        "weak",
+        "careless"
+      ],
+      "correctIndex": 1,
+      "explanation": "Courageous means brave.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-8-english-q-07",
+      "chapterId": "cbse-8-english-ch-2",
+      "prompt": "Choose the antonym of 'ancient'.",
+      "options": [
+        "old",
+        "historic",
+        "modern",
+        "aged"
+      ],
+      "correctIndex": 2,
+      "explanation": "Modern is the opposite of ancient.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-8-english-q-08",
+      "chapterId": "cbse-8-english-ch-2",
+      "prompt": "Choose the correct sentence.",
+      "options": [
+        "He don't like tea.",
+        "He doesn't likes tea.",
+        "He doesn't like tea.",
+        "He not like tea."
+      ],
+      "correctIndex": 2,
+      "explanation": "Use doesn't with the base form of the verb.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-8-english-q-09",
+      "chapterId": "cbse-8-english-ch-2",
+      "prompt": "Choose the correct passive voice of 'Riya wrote a letter.'",
+      "options": [
+        "A letter is written by Riya.",
+        "A letter was written by Riya.",
+        "A letter has written Riya.",
+        "A letter writes by Riya."
+      ],
+      "correctIndex": 1,
+      "explanation": "Simple past passive: was/were + past participle.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-8-english-q-10",
+      "chapterId": "cbse-8-english-ch-2",
+      "prompt": "What is a word that describes a noun called?",
+      "options": [
+        "Verb",
+        "Adjective",
+        "Adverb",
+        "Conjunction"
+      ],
+      "correctIndex": 1,
+      "explanation": "An adjective describes a noun.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-8-english-q-11",
+      "chapterId": "cbse-8-english-ch-3",
+      "prompt": "Choose the correct spelling.",
+      "options": [
+        "accomodate",
+        "accommodate",
+        "acommodate",
+        "accomodatte"
+      ],
+      "correctIndex": 1,
+      "explanation": "Accommodate has double c and double m.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-8-english-q-12",
+      "chapterId": "cbse-8-english-ch-3",
+      "prompt": "Choose the correct conjunction: 'I was tired, ____ I rested.'",
+      "options": [
+        "but",
+        "so",
+        "because",
+        "although"
+      ],
+      "correctIndex": 1,
+      "explanation": "So shows result.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-8-english-q-13",
+      "chapterId": "cbse-8-english-ch-3",
+      "prompt": "What is the opposite gender of 'lion'?",
+      "options": [
+        "lioness",
+        "tigress",
+        "horse",
+        "cow"
+      ],
+      "correctIndex": 0,
+      "explanation": "Lioness is the female lion.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-8-english-q-14",
+      "chapterId": "cbse-8-english-ch-3",
+      "prompt": "Choose the adverb: 'He spoke softly.'",
+      "options": [
+        "He",
+        "spoke",
+        "softly",
+        "none"
+      ],
+      "correctIndex": 2,
+      "explanation": "Softly describes how he spoke.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-8-english-q-15",
+      "chapterId": "cbse-8-english-ch-3",
+      "prompt": "Choose the correct question tag: 'You are coming, ____?'",
+      "options": [
+        "isn't it",
+        "aren't you",
+        "don't you",
+        "won't you"
+      ],
+      "correctIndex": 1,
+      "explanation": "Use aren't you with are and you.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-8-english-q-16",
+      "chapterId": "cbse-8-english-ch-4",
+      "prompt": "Choose the correct homophone: 'The knight wore ____.'",
+      "options": [
+        "mail",
+        "male",
+        "armor",
+        "night"
+      ],
+      "correctIndex": 2,
+      "explanation": "Armor is protective clothing; knight is a historical warrior.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-8-english-q-17",
+      "chapterId": "cbse-8-english-ch-4",
+      "prompt": "What is a group of words expressing a complete thought?",
+      "options": [
+        "Phrase",
+        "Clause",
+        "Sentence",
+        "Word"
+      ],
+      "correctIndex": 2,
+      "explanation": "A sentence expresses a complete thought.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-8-english-q-18",
+      "chapterId": "cbse-8-english-ch-4",
+      "prompt": "Choose the correct tense: 'By 6 pm, I ____ my work.'",
+      "options": [
+        "finish",
+        "finished",
+        "will finish",
+        "will have finished"
+      ],
+      "correctIndex": 3,
+      "explanation": "Future perfect shows completion before a future time.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-8-english-q-19",
+      "chapterId": "cbse-8-english-ch-4",
+      "prompt": "Choose the correct prefix for 'happy' to mean 'not happy'.",
+      "options": [
+        "un",
+        "dis",
+        "non",
+        "mis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Unhappy uses un-.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-8-english-q-20",
+      "chapterId": "cbse-8-english-ch-4",
+      "prompt": "Choose the correct reported speech: He said, 'I am ready.'",
+      "options": [
+        "He said that I am ready.",
+        "He said that he was ready.",
+        "He said that he is ready.",
+        "He told that I was ready."
+      ],
+      "correctIndex": 1,
+      "explanation": "In reported speech, am usually changes to was and I to he.",
+      "difficulty": "Medium"
+    }
+  ]
+}

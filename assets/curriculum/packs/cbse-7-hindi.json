@@ -1,0 +1,368 @@
+{
+  "id": "cbse-7-hindi",
+  "programmeId": "cbse-7",
+  "name": "हिन्दी",
+  "description": "व्याकरण, पठन, लेखन और भाषा-अभिव्यक्ति।",
+  "icon": "translate",
+  "color": "#DB2777",
+  "chapters": [
+    {
+      "id": "cbse-7-hindi-ch-1",
+      "title": "विभक्ति",
+      "summary": "Class 7 हिन्दी: विभक्ति. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "अध्याय का सार",
+          "body": "विभक्ति से जुड़े मूल भाव और नियमों को सरल शब्दों में समझें। प्रत्येक उदाहरण को ध्यान से पढ़ें और नियम का अनुप्रयोग करें।"
+        },
+        {
+          "heading": "मुख्य नियम",
+          "body": "इस अध्याय में प्रयुक्त शब्दों, संरचना और नियमों को नोट्स में लिखें। उदाहरण बनाकर अपनी समझ जाँचें।"
+        },
+        {
+          "heading": "परीक्षा की तैयारी",
+          "body": "पहले परिभाषाएँ याद करें, फिर संक्षिप्त उत्तर अभ्यास करें। व्याकरण के प्रश्नों में कारण भी लिखें।"
+        }
+      ]
+    },
+    {
+      "id": "cbse-7-hindi-ch-2",
+      "title": "विशेषण",
+      "summary": "Class 7 हिन्दी: विशेषण. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "अध्याय का सार",
+          "body": "विशेषण से जुड़े मूल भाव और नियमों को सरल शब्दों में समझें। प्रत्येक उदाहरण को ध्यान से पढ़ें और नियम का अनुप्रयोग करें।"
+        },
+        {
+          "heading": "मुख्य नियम",
+          "body": "इस अध्याय में प्रयुक्त शब्दों, संरचना और नियमों को नोट्स में लिखें। उदाहरण बनाकर अपनी समझ जाँचें।"
+        },
+        {
+          "heading": "परीक्षा की तैयारी",
+          "body": "पहले परिभाषाएँ याद करें, फिर संक्षिप्त उत्तर अभ्यास करें। व्याकरण के प्रश्नों में कारण भी लिखें।"
+        }
+      ]
+    },
+    {
+      "id": "cbse-7-hindi-ch-3",
+      "title": "काल",
+      "summary": "Class 7 हिन्दी: काल. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "अध्याय का सार",
+          "body": "काल से जुड़े मूल भाव और नियमों को सरल शब्दों में समझें। प्रत्येक उदाहरण को ध्यान से पढ़ें और नियम का अनुप्रयोग करें।"
+        },
+        {
+          "heading": "मुख्य नियम",
+          "body": "इस अध्याय में प्रयुक्त शब्दों, संरचना और नियमों को नोट्स में लिखें। उदाहरण बनाकर अपनी समझ जाँचें।"
+        },
+        {
+          "heading": "परीक्षा की तैयारी",
+          "body": "पहले परिभाषाएँ याद करें, फिर संक्षिप्त उत्तर अभ्यास करें। व्याकरण के प्रश्नों में कारण भी लिखें।"
+        }
+      ]
+    },
+    {
+      "id": "cbse-7-hindi-ch-4",
+      "title": "पत्र लेखन",
+      "summary": "Class 7 हिन्दी: पत्र लेखन. Focus on definitions, worked examples and exam-style application.",
+      "sections": [
+        {
+          "heading": "अध्याय का सार",
+          "body": "पत्र लेखन से जुड़े मूल भाव और नियमों को सरल शब्दों में समझें। प्रत्येक उदाहरण को ध्यान से पढ़ें और नियम का अनुप्रयोग करें।"
+        },
+        {
+          "heading": "मुख्य नियम",
+          "body": "इस अध्याय में प्रयुक्त शब्दों, संरचना और नियमों को नोट्स में लिखें। उदाहरण बनाकर अपनी समझ जाँचें।"
+        },
+        {
+          "heading": "परीक्षा की तैयारी",
+          "body": "पहले परिभाषाएँ याद करें, फिर संक्षिप्त उत्तर अभ्यास करें। व्याकरण के प्रश्नों में कारण भी लिखें।"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cbse-7-hindi-q-01",
+      "chapterId": "cbse-7-hindi-ch-1",
+      "prompt": "'पुस्तक' शब्द किस लिंग का है?",
+      "options": [
+        "पुल्लिंग",
+        "स्त्रीलिंग",
+        "दोनों",
+        "कोई नहीं"
+      ],
+      "correctIndex": 1,
+      "explanation": "पुस्तक स्त्रीलिंग है।",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-hindi-q-02",
+      "chapterId": "cbse-7-hindi-ch-1",
+      "prompt": "'लड़का' शब्द किस लिंग का है?",
+      "options": [
+        "पुल्लिंग",
+        "स्त्रीलिंग",
+        "दोनों",
+        "कोई नहीं"
+      ],
+      "correctIndex": 0,
+      "explanation": "लड़का पुल्लिंग है।",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-hindi-q-03",
+      "chapterId": "cbse-7-hindi-ch-1",
+      "prompt": "'राम पढ़ता है' में 'पढ़ता है' क्या है?",
+      "options": [
+        "संज्ञा",
+        "सर्वनाम",
+        "क्रिया",
+        "विशेषण"
+      ],
+      "correctIndex": 2,
+      "explanation": "यह क्रिया है।",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-hindi-q-04",
+      "chapterId": "cbse-7-hindi-ch-1",
+      "prompt": "'सुंदर' किस भेद का शब्द है?",
+      "options": [
+        "संज्ञा",
+        "सर्वनाम",
+        "क्रिया",
+        "विशेषण"
+      ],
+      "correctIndex": 3,
+      "explanation": "सुंदर विशेषण है।",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-hindi-q-05",
+      "chapterId": "cbse-7-hindi-ch-1",
+      "prompt": "'मैं' किस प्रकार का शब्द है?",
+      "options": [
+        "संज्ञा",
+        "सर्वनाम",
+        "क्रिया",
+        "अव्यय"
+      ],
+      "correctIndex": 1,
+      "explanation": "मैं पुरुषवाचक सर्वनाम है।",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-hindi-q-06",
+      "chapterId": "cbse-7-hindi-ch-2",
+      "prompt": "'फूल' का बहुवचन है:",
+      "options": [
+        "फूल",
+        "फूलों",
+        "फले",
+        "फूला"
+      ],
+      "correctIndex": 0,
+      "explanation": "फूल अपच्छीन रूप में भी फूल ही होता है।",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-hindi-q-07",
+      "chapterId": "cbse-7-hindi-ch-2",
+      "prompt": "'नेपाल' किस लिंग का शब्द है?",
+      "options": [
+        "पुल्लिंग",
+        "स्त्रीलिंग",
+        "दोनों",
+        "कोई नहीं"
+      ],
+      "correctIndex": 0,
+      "explanation": "नेपाल पुल्लिंग है।",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-hindi-q-08",
+      "chapterId": "cbse-7-hindi-ch-2",
+      "prompt": "'घर' किस लिंग का शब्द है?",
+      "options": [
+        "पुल्लिंग",
+        "स्त्रीलिंग",
+        "दोनों",
+        "कोई नहीं"
+      ],
+      "correctIndex": 1,
+      "explanation": "घर स्त्रीलिंग है।",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-hindi-q-09",
+      "chapterId": "cbse-7-hindi-ch-2",
+      "prompt": "'रोज़' शब्द किस प्रकार का है?",
+      "options": [
+        "संज्ञा",
+        "सर्वनाम",
+        "क्रिया",
+        "अव्यय"
+      ],
+      "correctIndex": 3,
+      "explanation": "रोज़ कालवाचक अव्यय है।",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-hindi-q-10",
+      "chapterId": "cbse-7-hindi-ch-2",
+      "prompt": "'बच्चे खेल रहे हैं' में 'रहे हैं' क्या है?",
+      "options": [
+        "क्रिया",
+        "संज्ञा",
+        "विशेषण",
+        "सर्वनाम"
+      ],
+      "correctIndex": 0,
+      "explanation": "यह क्रिया है।",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-hindi-q-11",
+      "chapterId": "cbse-7-hindi-ch-3",
+      "prompt": "'मीठा' किस विशेषण का उदाहरण है?",
+      "options": [
+        "रंगवाचक",
+        "गुणवाचक",
+        "संख्यावाचक",
+        "परिमाणवाचक"
+      ],
+      "correctIndex": 1,
+      "explanation": "मीठा स्वाद का गुण बताता है।",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-hindi-q-12",
+      "chapterId": "cbse-7-hindi-ch-3",
+      "prompt": "'यह मेरी किताब है' में 'मेरी' क्या है?",
+      "options": [
+        "संज्ञा",
+        "सर्वनाम",
+        "विशेषण",
+        "क्रिया"
+      ],
+      "correctIndex": 1,
+      "explanation": "मेरी पुरुषवाचक सर्वनाम का विभक्ति रूप है।",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-hindi-q-13",
+      "chapterId": "cbse-7-hindi-ch-3",
+      "prompt": "'अच्छा' शब्द किस लिंग का विशेषण है?",
+      "options": [
+        "पुल्लिंग",
+        "स्त्रीलिंग",
+        "दोनों",
+        "कोई नहीं"
+      ],
+      "correctIndex": 2,
+      "explanation": "अच्छा/अच्छी दोनों लिंगों में प्रयुक्त होता है।",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-hindi-q-14",
+      "chapterId": "cbse-7-hindi-ch-3",
+      "prompt": "'कल' शब्द दो अर्थों में प्रयुक्त होता है। यह कौन-सा शब्द है?",
+      "options": [
+        "समानार्थी",
+        "विलोम",
+        "सम्बन्धी",
+        "एकार्थी"
+      ],
+      "correctIndex": 0,
+      "explanation": "कल का अर्थ कल (भूतकाल) और कल (भविष्य) दोनों होता है; यह समानार्थी शब्दों का उदाहरण है।",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-hindi-q-15",
+      "chapterId": "cbse-7-hindi-ch-3",
+      "prompt": "'हँसना' का भाव है:",
+      "options": [
+        "हँस",
+        "हँसते",
+        "हँसी",
+        "हँसना"
+      ],
+      "correctIndex": 1,
+      "explanation": "क्रियापद का भाव हँसते है।",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-hindi-q-16",
+      "chapterId": "cbse-7-hindi-ch-4",
+      "prompt": "'सूरज' शब्द का पर्यायवाची है:",
+      "options": [
+        "चंद्रमा",
+        "दिनकर",
+        "तारा",
+        "आकाश"
+      ],
+      "correctIndex": 1,
+      "explanation": "दिनकर सूरज का पर्यायवाचक है।",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-hindi-q-17",
+      "chapterId": "cbse-7-hindi-ch-4",
+      "prompt": "'ऊपर' शब्द किस प्रकार का है?",
+      "options": [
+        "संज्ञा",
+        "क्रिया",
+        "विशेषण",
+        "अव्यय"
+      ],
+      "correctIndex": 3,
+      "explanation": "ऊपर दिशा-सूचक अव्यय है।",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-hindi-q-18",
+      "chapterId": "cbse-7-hindi-ch-4",
+      "prompt": "'पानी पीना' क्रिया का भाव है:",
+      "options": [
+        "पीना",
+        "पीते",
+        "पिया",
+        "पीती"
+      ],
+      "correctIndex": 1,
+      "explanation": "पीना क्रिया का भाव पीते है।",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-hindi-q-19",
+      "chapterId": "cbse-7-hindi-ch-4",
+      "prompt": "'रात दिन' किस प्रकार का समास है?",
+      "options": [
+        "द्वंद्व",
+        "तत्पुरुष",
+        "कर्मधारय",
+        "बहुव्रीहि"
+      ],
+      "correctIndex": 0,
+      "explanation": "रात और दिन दोनों वस्तुओं के सूचन से द्वंद्व समास है।",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "cbse-7-hindi-q-20",
+      "chapterId": "cbse-7-hindi-ch-4",
+      "prompt": "'मित्र' का स्त्रीलिंग रूप है:",
+      "options": [
+        "मित्रा",
+        "मित्र",
+        "मैत्री",
+        "मित्रता"
+      ],
+      "correctIndex": 2,
+      "explanation": "मित्र का स्त्रीलिंग रूप मैत्री है।",
+      "difficulty": "Medium"
+    }
+  ]
+}

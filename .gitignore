@@ -1,0 +1,26 @@
+# Flutter/Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Local secrets and generated files
+.env
+*.jks
+*.keystore
+supabase/.temp/
+design/
+
+# OS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
