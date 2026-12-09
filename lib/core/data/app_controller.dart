@@ -25,12 +25,14 @@ class AppController extends ChangeNotifier {
     _storageUserId = profile?.id ?? 'offline-demo';
     final preferences = await SharedPreferences.getInstance();
     await preferences.setString('shikhar_last_user', _storageUserId!);
+    selectedProgrammeId = profile?.programmeId ?? preferences.getString('shikhar_last_programme_$_storageUserId');
     await _loadLocal();
     notifyListeners();
   }
 
   Future<void> selectProgramme(String programmeId) async {
     selectedProgrammeId = programmeId;
+    await rememberProgramme(programmeId);
     final preferences = await SharedPreferences.getInstance();
     await preferences.setString('shikhar_last_programme', programmeId);
     notifyListeners();
@@ -54,6 +56,24 @@ class AppController extends ChangeNotifier {
 
   bool isChapterCompleted(String chapterId) => completedChapters.containsKey(chapterId);
 
+  Future<void> rememberProgramme(String programmeId) async {
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.setString('shikhar_last_programme_${_storageUserId ?? 'offline-demo'}', programmeId);
+  }
+
+  Future<void> rememberChapter(String chapterId) async {
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.setString('shikhar_last_chapter_${_storageUserId ?? 'offline-demo'}_${selectedProgrammeId ?? ''}', chapterId);
+  }
+
+  Future<String?> lastChapterForProgramme(String programmeId) => SharedPreferences.getInstance().then(
+        (preferences) => preferences.getString('shikhar_last_chapter_${_storageUserId ?? 'offline-demo'}_$programmeId'),
+      );
+
+  Future<String?> restoreLastProgramme() => SharedPreferences.getInstance().then(
+        (preferences) => preferences.getString('shikhar_last_programme_${_storageUserId ?? 'offline-demo'}'),
+      );
+
   Future<void> addResource(ResourceItem resource) async {
     resources = [resource, ...resources];
     await _persistLocal();
@@ -72,16 +92,17 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
-  String backupJson() {
-    return jsonEncode({
+  Map<String, dynamic> backupData() => {
       'app': 'SHIKHAR',
       'version': 1,
       'exported_at': DateTime.now().toUtc().toIso8601String(),
       'programme_id': selectedProgrammeId,
       'attempts': attempts.map((attempt) => attempt.toJson()).toList(),
       'completed_chapters': completedChapters.map((key, value) => MapEntry(key, value.toIso8601String())),
-    });
-  }
+      'resources': resources.map((resource) => resource.toJson()).toList(),
+    };
+
+  String backupJson() => jsonEncode(backupData());
 
   Future<void> clearProgress() async {
     attempts = [];

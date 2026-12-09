@@ -42,6 +42,16 @@ def configure_web() -> None:
         text = re.sub(r"\s*<!-- <meta name=\"viewport\".*? -->", "", text, flags=re.DOTALL)
         if 'name="viewport"' not in text:
             text = text.replace("</head>", '  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />\n</head>')
+        if "shikhar-pwa-register" not in text:
+            registration = """  <script id="shikhar-pwa-register">
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('flutter_service_worker.js').catch(function () {});
+      });
+    }
+  </script>
+</head>"""
+            text = text.replace("</head>", registration)
         index.write_text(text, encoding="utf-8")
 
     manifest = ROOT / "web" / "manifest.json"
@@ -52,8 +62,11 @@ def configure_web() -> None:
                 "name": "SHIKHAR",
                 "short_name": "SHIKHAR",
                 "description": "Programme-aligned learning for CBSE Classes 6–10 and NDA.",
-                "background_color": "#087F5B",
+                "background_color": "#F7FAF8",
                 "theme_color": "#087F5B",
+                "display": "standalone",
+                "start_url": ".",
+                "scope": ".",
             }
         )
         manifest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

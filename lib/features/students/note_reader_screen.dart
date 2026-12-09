@@ -16,6 +16,7 @@ class NoteReaderScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = context.watch<AppController>();
     final completed = app.isChapterCompleted(chapter.id);
+    WidgetsBinding.instance.addPostFrameCallback((_) => app.rememberChapter(chapter.id));
     final color = parseColor(subject.color);
     final chapterIndex = subject.chapters.indexWhere((item) => item.id == chapter.id);
     final nextChapter = chapterIndex >= 0 && chapterIndex < subject.chapters.length - 1 ? subject.chapters[chapterIndex + 1] : null;

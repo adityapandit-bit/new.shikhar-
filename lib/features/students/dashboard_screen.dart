@@ -9,10 +9,11 @@ import '../shared/subject_icon.dart';
 import 'practice_test_runner_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
-  const DashboardScreen({super.key, required this.programme, required this.onOpenSubject});
+  const DashboardScreen({super.key, required this.programme, required this.onOpenSubject, required this.onResume});
 
   final CurriculumProgramme programme;
   final ValueChanged<String> onOpenSubject;
+  final Future<void> Function() onResume;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +39,9 @@ class DashboardScreen extends StatelessWidget {
           DateFormat('EEEE, d MMMM').format(DateTime.now()),
           style: TextStyle(color: scheme.onSurfaceVariant),
         ),
-        const SizedBox(height: 22),
+        const SizedBox(height: 20),
+        _QuickStart(onResume: onResume, onPractice: recommended == null ? null : () => _openTest(context, recommended)),
+        const SizedBox(height: 26),
         _HeroCard(
           programme: programme,
           accent: accent,
@@ -126,6 +129,60 @@ class DashboardScreen extends StatelessWidget {
   }
 }
 
+class _QuickStart extends StatelessWidget {
+  const _QuickStart({required this.onResume, this.onPractice});
+
+  final Future<void> Function() onResume;
+  final VoidCallback? onPractice;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final stacked = constraints.maxWidth < 560;
+        final resume = Material(
+          color: scheme.primary,
+          borderRadius: BorderRadius.circular(18),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(18),
+            onTap: onResume,
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Row(
+                children: [
+                  const Icon(Icons.play_arrow_rounded, color: Colors.white),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('Pick up where you left off', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
+                        const SizedBox(height: 3),
+                        Text('Open your last chapter', style: TextStyle(color: Colors.white.withValues(alpha: 0.75), fontSize: 12)),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 18),
+                ],
+              ),
+            ),
+          ),
+        );
+        final practice = OutlinedButton.icon(
+          onPressed: onPractice,
+          icon: const Icon(Icons.bolt_outlined),
+          label: const Text('Quick practice'),
+        );
+        if (stacked) {
+          return Column(children: [SizedBox(width: double.infinity, child: resume), const SizedBox(height: 10), SizedBox(width: double.infinity, child: practice)]);
+        }
+        return Row(children: [Expanded(child: resume), const SizedBox(width: 12), SizedBox(height: 58, child: practice)]);
+      },
+    );
+  }
+}
+
 class _HeroCard extends StatelessWidget {
   const _HeroCard({required this.programme, required this.accent, required this.todayMinutes, required this.onContinue, required this.onPractice});
 
@@ -177,21 +234,26 @@ class _HeroCard extends StatelessWidget {
                 style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 13),
               ),
               const SizedBox(height: 22),
-              Row(
-                children: [
-                  FilledButton(
-                    style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: accent),
-                    onPressed: onContinue,
-                    child: const Text('Continue learning'),
-                  ),
-                  const SizedBox(width: 10),
-                  if (onPractice != null)
-                    TextButton(
-                      style: TextButton.styleFrom(foregroundColor: Colors.white),
-                      onPressed: onPractice,
-                      child: const Text('Quick practice'),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final buttons = [
+                    FilledButton(
+                      style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: accent),
+                      onPressed: onContinue,
+                      child: const Text('Continue learning'),
                     ),
-                ],
+                    if (onPractice != null)
+                      TextButton(
+                        style: TextButton.styleFrom(foregroundColor: Colors.white),
+                        onPressed: onPractice,
+                        child: const Text('Quick practice'),
+                      ),
+                  ];
+                  if (constraints.maxWidth < 370) {
+                    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [buttons.first, buttons.length > 1 ? buttons[1] : const SizedBox.shrink()]);
+                  }
+                  return Row(children: [buttons.first, if (buttons.length > 1) ...[const SizedBox(width: 10), buttons[1]]]);
+                },
               ),
               const SizedBox(height: 18),
               LinearProgressIndicator(

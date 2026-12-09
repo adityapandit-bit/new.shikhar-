@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/curriculum/curriculum_controller.dart';
 import '../../core/curriculum/curriculum_models.dart';
+import '../../core/data/app_controller.dart';
 import '../../core/theme/theme_controller.dart';
 import '../auth/session_controller.dart';
+import '../shared/brand_mark.dart';
 import '../shared/settings_screen.dart';
 import 'dashboard_screen.dart';
 import 'library_screen.dart';
+import 'note_reader_screen.dart';
 import 'progress_screen.dart';
 import 'tests_screen.dart';
 
@@ -30,18 +34,44 @@ class _StudentShellState extends State<StudentShell> {
     });
   }
 
+  Future<void> _resumeLearning() async {
+    final app = context.read<AppController>();
+    final chapterId = await app.lastChapterForProgramme(widget.programme.id);
+    for (final subject in widget.programme.subjects) {
+      for (final chapter in subject.chapters) {
+        if (chapter.id == chapterId) {
+          if (!mounted) return;
+          await Navigator.of(context).push(MaterialPageRoute<void>(
+            builder: (_) => NoteReaderScreen(subject: subject, chapter: chapter),
+          ));
+          return;
+        }
+      }
+    }
+    _openSubject(widget.programme.subjects.first.id);
+  }
+
   @override
   Widget build(BuildContext context) {
     final session = context.watch<SessionController>();
     final pages = [
-      DashboardScreen(programme: widget.programme, onOpenSubject: _openSubject),
+      DashboardScreen(programme: widget.programme, onOpenSubject: _openSubject, onResume: _resumeLearning),
       LibraryScreen(programme: widget.programme, initialSubjectId: _librarySubjectId),
       TestsScreen(programme: widget.programme),
       const ProgressScreen(),
     ];
+    final wide = MediaQuery.sizeOf(context).width >= 900;
+    final content = Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 1180),
+        child: IndexedStack(index: _index, children: pages),
+      ),
+    );
     return Scaffold(
       appBar: AppBar(
-        title: Text(['Dashboard', 'Library', 'Practice', 'Progress'][_index]),
+        titleSpacing: wide ? 24 : 16,
+        title: const Row(children: [BrandMark(compact: true), SizedBox(width: 20), Expanded(child: _ProgrammeTitle())]),
         actions: [
           IconButton(
             tooltip: 'Toggle theme',
@@ -53,7 +83,7 @@ class _StudentShellState extends State<StudentShell> {
             onSelected: (value) async {
               if (value == 'settings') await _showSettings();
               if (value == 'programme') await _changeProgramme();
-              if (value == 'signout') await _signOut();
+              if (value == 'signout') await context.read<SessionController>().signOut();
             },
             itemBuilder: (context) => [
               PopupMenuItem(
@@ -72,16 +102,40 @@ class _StudentShellState extends State<StudentShell> {
             ],
             child: Padding(
               padding: const EdgeInsets.only(right: 12),
-              child: CircleAvatar(
-                radius: 17,
-                child: Text(session.profile?.fullName.characters.first.toUpperCase() ?? 'S'),
-              ),
+              child: CircleAvatar(radius: 17, child: Text(session.profile?.fullName.characters.first.toUpperCase() ?? 'S')),
             ),
           ),
         ],
       ),
-      body: SafeArea(child: IndexedStack(index: _index, children: pages)),
-      bottomNavigationBar: NavigationBar(
+      body: SafeArea(
+        child: wide
+            ? Row(
+                children: [
+                  _rail(),
+                  const VerticalDivider(width: 1),
+                  Expanded(child: content),
+                ],
+              )
+            : content,
+      ),
+      bottomNavigationBar: wide ? null : _navigationBar(),
+    );
+  }
+
+  Widget _rail() => NavigationRail(
+        selectedIndex: _index,
+        onDestinationSelected: (index) => setState(() => _index = index),
+        labelType: NavigationRailLabelType.all,
+        leading: const SizedBox(height: 12),
+        destinations: const [
+          NavigationRailDestination(icon: Icon(Icons.space_dashboard_outlined), selectedIcon: Icon(Icons.space_dashboard), label: Text('Home')),
+          NavigationRailDestination(icon: Icon(Icons.local_library_outlined), selectedIcon: Icon(Icons.local_library), label: Text('Library')),
+          NavigationRailDestination(icon: Icon(Icons.quiz_outlined), selectedIcon: Icon(Icons.quiz), label: Text('Practice')),
+          NavigationRailDestination(icon: Icon(Icons.insights_outlined), selectedIcon: Icon(Icons.insights), label: Text('Progress')),
+        ],
+      );
+
+  NavigationBar _navigationBar() => NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: (index) => setState(() => _index = index),
         destinations: const [
@@ -90,9 +144,7 @@ class _StudentShellState extends State<StudentShell> {
           NavigationDestination(icon: Icon(Icons.quiz_outlined), selectedIcon: Icon(Icons.quiz), label: 'Practice'),
           NavigationDestination(icon: Icon(Icons.insights_outlined), selectedIcon: Icon(Icons.insights), label: 'Progress'),
         ],
-      ),
-    );
-  }
+      );
 
   Future<void> _showSettings() async {
     await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen()));
@@ -112,8 +164,22 @@ class _StudentShellState extends State<StudentShell> {
     );
     if (confirmed == true) await context.read<SessionController>().clearProgramme();
   }
+}
 
-  Future<void> _signOut() async {
-    await context.read<SessionController>().signOut();
+class _ProgrammeTitle extends StatelessWidget {
+  const _ProgrammeTitle();
+
+  @override
+  Widget build(BuildContext context) {
+    final programme = context.watch<CurriculumController>().programme;
+    if (programme == null) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(programme.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800)),
+        Text(programme.subtitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 10, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+      ],
+    );
   }
 }

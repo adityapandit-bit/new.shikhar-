@@ -188,6 +188,20 @@ void main() {
     expect(app.resources.single.title, 'Updated');
   });
 
+  test('resume programme and chapter are stored per profile and programme', () async {
+    final app = AppController();
+    await app.syncForUser(const UserProfile(id: 'resume-user', fullName: 'Resume', email: 'resume@example.com', role: UserRole.student));
+    await app.selectProgramme('cbse-8');
+    await app.rememberChapter('chapter-8-2');
+    expect(await app.restoreLastProgramme(), 'cbse-8');
+    expect(await app.lastChapterForProgramme('cbse-8'), 'chapter-8-2');
+    expect(await app.lastChapterForProgramme('cbse-9'), isNull);
+
+    await app.syncForUser(const UserProfile(id: 'other-resume-user', fullName: 'Other', email: 'other-resume@example.com', role: UserRole.student));
+    expect(await app.restoreLastProgramme(), isNull);
+    expect(await app.lastChapterForProgramme('cbse-8'), isNull);
+  });
+
   test('theme mode persists', () async {
     final theme = ThemeController();
     await theme.init();

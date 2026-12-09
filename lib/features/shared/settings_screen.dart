@@ -1,11 +1,12 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/curriculum/curriculum_controller.dart';
 import '../../core/data/app_controller.dart';
 import '../../core/theme/theme_controller.dart';
+import '../../core/utils/file_export.dart';
 import '../../core/utils/pdf_exporter.dart';
 import '../auth/session_controller.dart';
 import 'brand_mark.dart';
@@ -60,6 +61,21 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
+          if (kIsWeb) ...[
+            Container(
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(color: scheme.primaryContainer.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(18)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(children: [Icon(Icons.add_to_home_screen_outlined, color: scheme.primary), const SizedBox(width: 10), Text('Use SHIKHAR like an app', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800))]),
+                  const SizedBox(height: 10),
+                  const Text('Android: Chrome menu → Install app\n\niPhone: Safari Share → Add to Home Screen\n\nNo download or update prompt—open the same website anytime.', style: TextStyle(height: 1.6)),
+                ],
+              ),
+            ),
+            const SizedBox(height: 24),
+          ],
           _SettingsSection(
             title: 'Programme',
             children: [
@@ -137,10 +153,10 @@ class SettingsScreen extends StatelessWidget {
               ),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.copy_all_outlined),
-                title: const Text('Copy backup JSON'),
-                subtitle: const Text('Copy progress and completed chapters'),
-                onTap: () => _copyBackup(context, app),
+                leading: const Icon(Icons.download_outlined),
+                title: const Text('Download backup JSON'),
+                subtitle: const Text('Save progress, chapters and resources'),
+                onTap: () => _downloadBackup(context, app),
               ),
               ListTile(
                 contentPadding: EdgeInsets.zero,
@@ -162,7 +178,7 @@ class SettingsScreen extends StatelessWidget {
           const Center(child: BrandMark(compact: true)),
           const SizedBox(height: 10),
           Text(
-            'Version 1.1.0 · Local-first · No AI · No external backend',
+            'Version 1.2.0 · Local-first · No AI · No external backend',
             textAlign: TextAlign.center,
             style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 11),
           ),
@@ -301,10 +317,16 @@ class SettingsScreen extends StatelessWidget {
     }
   }
 
-  Future<void> _copyBackup(BuildContext context, AppController app) async {
-    await Clipboard.setData(ClipboardData(text: app.backupJson()));
-    if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Backup JSON copied to the clipboard.')));
+  Future<void> _downloadBackup(BuildContext context, AppController app) async {
+    try {
+      await downloadJsonBackup(app.backupData());
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Backup saved to your Downloads folder.')));
+      }
+    } catch (exception) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not save the backup. Please try again.')));
+      }
     }
   }
 

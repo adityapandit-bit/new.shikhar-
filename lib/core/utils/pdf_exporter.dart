@@ -1,9 +1,9 @@
 import 'package:flutter/services.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
-import 'package:printing/printing.dart';
 
 import '../curriculum/curriculum_models.dart';
+import 'file_export.dart';
 
 class PdfExporter {
   PdfExporter._();
@@ -63,9 +63,10 @@ class PdfExporter {
         ],
       ),
     );
-    await Printing.sharePdf(
-      bytes: await document.save(),
-      filename: 'SHIKHAR-${_safeName(subject.name)}-${_safeName(chapter.title)}.pdf',
+    await downloadFile(
+      'SHIKHAR-${_safeName(subject.name)}-${_safeName(chapter.title)}.pdf',
+      'application/pdf',
+      await document.save(),
     );
   }
 
@@ -127,7 +128,7 @@ class PdfExporter {
         ],
       ),
     );
-    await Printing.sharePdf(bytes: await document.save(), filename: 'SHIKHAR-progress-report.pdf');
+    await downloadFile('SHIKHAR-progress-report.pdf', 'application/pdf', await document.save());
   }
 
   static pw.Widget _reportMetric(pw.Font font, String label, String value) {

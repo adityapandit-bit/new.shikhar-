@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/theme/app_theme.dart';
 import '../shared/brand_mark.dart';
 import 'session_controller.dart';
 
@@ -19,6 +20,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _confirmController = TextEditingController();
   bool _isSignUp = false;
   bool _obscure = true;
+  bool _showAuth = true;
   UserRole _role = UserRole.student;
 
   @override
@@ -83,20 +85,42 @@ class _LoginScreenState extends State<LoginScreen> {
                     onDemo: session.isBusy ? null : () => session.continueOffline(),
                   );
                   if (wide) {
-                    return Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
+                    return Column(
                       children: [
-                        Expanded(child: story),
-                        const SizedBox(width: 56),
-                        SizedBox(width: 430, child: form),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Expanded(child: story),
+                            const SizedBox(width: 48),
+                            SizedBox(
+                              width: 400,
+                              child: _showAuth
+                                  ? form
+                                  : _GuestEntry(onStart: () => session.continueOffline(), onSignIn: () => setState(() => _showAuth = true)),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        TextButton(
+                          onPressed: () => setState(() => _showAuth = !_showAuth),
+                          child: Text(_showAuth ? 'Just browsing? Continue as a guest' : 'Create a profile or sign in instead'),
+                        ),
                       ],
                     );
                   }
                   return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       story,
-                      const SizedBox(height: 34),
-                      SizedBox(width: 430, child: form),
+                      const SizedBox(height: 32),
+                      if (_showAuth) SizedBox(width: 430, child: form) else _GuestEntry(onStart: () => session.continueOffline()),
+                      const SizedBox(height: 14),
+                      Center(
+                        child: TextButton(
+                          onPressed: () => setState(() => _showAuth = !_showAuth),
+                          child: Text(_showAuth ? 'Just browsing? Continue as a guest' : 'Create a profile or sign in instead'),
+                        ),
+                      ),
                     ],
                   );
                 },
@@ -104,6 +128,37 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _GuestEntry extends StatelessWidget {
+  const _GuestEntry({required this.onStart, this.onSignIn});
+
+  final VoidCallback onStart;
+  final VoidCallback? onSignIn;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.all(28),
+      decoration: BoxDecoration(color: scheme.surface, borderRadius: BorderRadius.circular(28), border: Border.all(color: scheme.outlineVariant)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Icon(Icons.waving_hand_outlined, size: 36, color: AppColors.emerald),
+          const SizedBox(height: 18),
+          Text('Come in and explore', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
+          const SizedBox(height: 10),
+          Text('Start with a guest profile. Pick your class, read notes and try a practice test—no form, no password.', style: TextStyle(color: scheme.onSurfaceVariant, height: 1.55)),
+          const SizedBox(height: 26),
+          FilledButton.icon(onPressed: onStart, icon: const Icon(Icons.arrow_forward), label: const Text('Start learning')),
+          const SizedBox(height: 10),
+                  Text('Guest progress stays in this browser or on this device.', textAlign: TextAlign.center, style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12)),
+          if (onSignIn != null) TextButton(onPressed: onSignIn, child: const Text('I already have a profile')),
+        ],
       ),
     );
   }

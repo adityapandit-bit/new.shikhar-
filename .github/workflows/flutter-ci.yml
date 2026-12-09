@@ -182,9 +182,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="v1.1.0"
+          tag="v1.2.0"
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" build/app/outputs/flutter-apk/app-release.apk build/SHIKHAR-web.zip --clobber
           else
-            gh release create "$tag" build/app/outputs/flutter-apk/app-release.apk build/SHIKHAR-web.zip --title "SHIKHAR v1.1.0" --notes "Local-first SHIKHAR build with CBSE 6–10 and NDA offline learning, teacher whiteboard, admin resources and progress reports."
+            gh release create "$tag" build/app/outputs/flutter-apk/app-release.apk build/SHIKHAR-web.zip --title "SHIKHAR v1.2.0" --notes "Local-first SHIKHAR build with CBSE 6–10 and NDA offline learning, teacher whiteboard, admin resources and progress reports."
           fi

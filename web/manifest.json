@@ -3,7 +3,7 @@
   "short_name": "SHIKHAR",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#087F5B",
+  "background_color": "#F7FAF8",
   "theme_color": "#087F5B",
   "description": "Programme-aligned learning for CBSE Classes 6–10 and NDA.",
   "orientation": "portrait-primary",
@@ -31,5 +31,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "scope": "."
 }
