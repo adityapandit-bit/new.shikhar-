@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
@@ -13,7 +12,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app_update_info.dart';
 
 class AppUpdateController extends ChangeNotifier {
-  static const _releaseUrl = 'https://api.github.com/repos/adityapandit-bit/new.shikhar-/releases/latest';
+  static const _latestReleaseUrl = 'https://github.com/adityapandit-bit/new.shikhar-/releases/latest';
+  static const _releaseApiUrl = 'https://api.github.com/repos/adityapandit-bit/new.shikhar-/releases/latest';
   static const _channel = MethodChannel('shikhar/app_update');
   static const _cacheKey = 'shikhar_cached_update';
   static const _lastCheckKey = 'shikhar_update_last_check';
@@ -29,6 +29,7 @@ class AppUpdateController extends ChangeNotifier {
   double downloadProgress = 0;
   String currentVersion = '';
   String? error;
+  DateTime? lastCheckedAt;
   String? _downloadedPath;
 
   bool get isSupported => Platform.isAndroid;
@@ -40,11 +41,13 @@ class AppUpdateController extends ChangeNotifier {
     currentVersion = package.version;
     await _loadCachedUpdate();
     notifyListeners();
-    unawaited(checkForUpdate());
+    unawaited(checkForUpdate(force: true));
   }
 
   Future<void> _loadCachedUpdate() async {
     final preferences = await SharedPreferences.getInstance();
+    final lastCheck = preferences.getInt(_lastCheckKey);
+    if (lastCheck != null) lastCheckedAt = DateTime.fromMillisecondsSinceEpoch(lastCheck);
     final raw = preferences.getString(_cacheKey);
     if (raw == null) return;
     try {
@@ -64,35 +67,23 @@ class AppUpdateController extends ChangeNotifier {
     if (!isSupported || isChecking) return;
     final preferences = await SharedPreferences.getInstance();
     final lastCheck = preferences.getInt(_lastCheckKey) ?? 0;
-    if (!force && DateTime.now().millisecondsSinceEpoch - lastCheck < const Duration(hours: 6).inMilliseconds) {
+    if (!force && DateTime.now().millisecondsSinceEpoch - lastCheck < const Duration(minutes: 15).inMilliseconds) {
       return;
     }
     isChecking = true;
     error = null;
     notifyListeners();
-    final client = http.Client();
     try {
-      final response = await client.get(
-        Uri.parse(_releaseUrl),
-        headers: {'Accept': 'application/vnd.github+json', 'User-Agent': 'SHIKHAR-App'},
-      ).timeout(const Duration(seconds: 12));
-      if (response.statusCode != 200) {
-        throw const _UpdateException('Update service is unavailable right now.');
-      }
-      final release = jsonDecode(response.body) as Map<String, dynamic>;
-      final version = (release['tag_name'] as String? ?? '').replaceFirst(RegExp(r'^[vV]'), '');
-      final assets = release['assets'] as List<dynamic>? ?? const [];
-      final apk = assets.whereType<Map<String, dynamic>>().firstWhere(
-            (asset) => asset['name'] == 'app-release.apk',
-            orElse: () => const {},
-          );
-      final downloadUrl = apk['browser_download_url'] as String?;
-      if (version.isNotEmpty && downloadUrl != null && isNewerVersion(version, currentVersion)) {
+      final release = await _fetchLatestRelease();
+      final version = release.version;
+      final downloadUrl = release.downloadUrl;
+      if (version.isNotEmpty && isNewerVersion(version, currentVersion)) {
+        final cachedNotes = availableUpdate?.version == version ? availableUpdate!.releaseNotes : '';
         availableUpdate = AppUpdateInfo(
           version: version,
           downloadUrl: downloadUrl,
-          releaseNotes: release['body'] as String? ?? '',
-          sizeBytes: (apk['size'] as num?)?.toInt() ?? 0,
+          releaseNotes: release.releaseNotes ?? cachedNotes,
+          sizeBytes: release.sizeBytes,
         );
         isDismissed = preferences.getString(_dismissedVersionKey) == version &&
             DateTime.now().millisecondsSinceEpoch - (preferences.getInt(_dismissedAtKey) ?? 0) < const Duration(days: 3).inMilliseconds;
@@ -103,13 +94,77 @@ class AppUpdateController extends ChangeNotifier {
         _downloadedPath = null;
         await preferences.remove(_cacheKey);
       }
-      await preferences.setInt(_lastCheckKey, DateTime.now().millisecondsSinceEpoch);
+      lastCheckedAt = DateTime.now();
+      await preferences.setInt(_lastCheckKey, lastCheckedAt!.millisecondsSinceEpoch);
     } catch (exception) {
       error = exception is _UpdateException ? exception.message : 'Could not check for updates. Please try again.';
     } finally {
-      client.close();
       isChecking = false;
       notifyListeners();
+    }
+  }
+
+  Future<_LatestRelease> _fetchLatestRelease() async {
+    final client = HttpClient()
+      ..connectionTimeout = const Duration(seconds: 10)
+      ..idleTimeout = const Duration(seconds: 5);
+    try {
+      final request = await client.getUrl(Uri.parse(_latestReleaseUrl));
+      request.followRedirects = false;
+      request.headers.set(HttpHeaders.userAgentHeader, 'SHIKHAR-App');
+      request.headers.set(HttpHeaders.acceptHeader, 'text/html');
+      final response = await request.close().timeout(const Duration(seconds: 12));
+      final location = response.headers.value(HttpHeaders.locationHeader);
+      if (response.statusCode >= 300 && response.statusCode < 400 && location != null) {
+        final tag = Uri.parse(location).pathSegments.last;
+        final version = versionFromReleaseTag(tag);
+        if (version.isNotEmpty) {
+          return _LatestRelease(
+            version: version,
+            downloadUrl: apkDownloadUrlForTag(tag),
+          );
+        }
+      }
+    } catch (_) {
+      // Fall through to the API, which also provides release notes when available.
+    } finally {
+      client.close(force: true);
+    }
+    return _fetchLatestReleaseFromApi();
+  }
+
+  Future<_LatestRelease> _fetchLatestReleaseFromApi() async {
+    final client = http.Client();
+    try {
+      final response = await client
+          .get(
+            Uri.parse(_releaseApiUrl),
+            headers: {'Accept': 'application/vnd.github+json', 'User-Agent': 'SHIKHAR-App'},
+          )
+          .timeout(const Duration(seconds: 12));
+      if (response.statusCode != 200) {
+        throw const _UpdateException('Update service is unavailable right now.');
+      }
+      final release = jsonDecode(response.body) as Map<String, dynamic>;
+      final tag = release['tag_name'] as String? ?? '';
+      final version = versionFromReleaseTag(tag);
+      final assets = release['assets'] as List<dynamic>? ?? const [];
+      final apk = assets.whereType<Map<String, dynamic>>().firstWhere(
+            (asset) => asset['name'] == 'app-release.apk',
+            orElse: () => const {},
+          );
+      final downloadUrl = apk['browser_download_url'] as String?;
+      if (version.isEmpty || downloadUrl == null) {
+        throw const _UpdateException('The latest release does not contain an APK yet.');
+      }
+      return _LatestRelease(
+        version: version,
+        downloadUrl: downloadUrl,
+        releaseNotes: release['body'] as String? ?? '',
+        sizeBytes: (apk['size'] as num?)?.toInt() ?? 0,
+      );
+    } finally {
+      client.close();
     }
   }
 
@@ -217,6 +272,15 @@ class AppUpdateController extends ChangeNotifier {
     isDismissed = false;
     notifyListeners();
   }
+}
+
+class _LatestRelease {
+  const _LatestRelease({required this.version, required this.downloadUrl, this.releaseNotes, this.sizeBytes = 0});
+
+  final String version;
+  final String downloadUrl;
+  final String? releaseNotes;
+  final int sizeBytes;
 }
 
 class _UpdateException implements Exception {

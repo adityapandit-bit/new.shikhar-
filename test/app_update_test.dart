@@ -11,6 +11,8 @@ void main() {
     expect(isNewerVersion('1.3.0', '1.3.0'), isFalse);
     expect(isNewerVersion('1.2.9', '1.3.0'), isFalse);
     expect(isNewerVersion('2.0.0', '1.99.99'), isTrue);
+    expect(versionFromReleaseTag('v1.4.1'), '1.4.1');
+    expect(apkDownloadUrlForTag('v1.4.1'), endsWith('/releases/download/v1.4.1/app-release.apk'));
   });
 
   test('non-Android builds do not check for APK updates', () async {

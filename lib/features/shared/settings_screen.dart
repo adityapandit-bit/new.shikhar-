@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -106,7 +107,10 @@ class SettingsScreen extends StatelessWidget {
                         ? 'Checking GitHub for the latest release…'
                         : update.availableUpdate != null
                             ? 'Tap to download and install inside the app'
-                            : 'Installed version ${update.currentVersion}',
+                            : update.error ??
+                                (update.lastCheckedAt == null
+                                    ? 'Installed version ${update.currentVersion}'
+                                    : 'Version ${update.currentVersion} · checked ${DateFormat('d MMM, h:mm a').format(update.lastCheckedAt!)}'),
                   ),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: update.isChecking || update.isDownloading || update.isInstalling ? null : () => _checkOrInstallUpdate(context),
@@ -237,7 +241,7 @@ class SettingsScreen extends StatelessWidget {
           const Center(child: BrandMark(compact: true)),
           const SizedBox(height: 10),
           Text(
-            'Version 1.4.0 · Local-first · No AI · No external backend',
+            'Version 1.4.1 · Local-first · No AI · No external backend',
             textAlign: TextAlign.center,
             style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 11),
           ),

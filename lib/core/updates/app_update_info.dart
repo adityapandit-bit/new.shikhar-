@@ -26,6 +26,11 @@ class AppUpdateInfo {
       };
 }
 
+String versionFromReleaseTag(String tag) => tag.replaceFirst(RegExp(r'^[vV]'), '');
+
+String apkDownloadUrlForTag(String tag) =>
+    'https://github.com/adityapandit-bit/new.shikhar-/releases/download/$tag/app-release.apk';
+
 bool isNewerVersion(String latest, String current) {
   List<int> parts(String value) => value
       .replaceFirst(RegExp(r'^[vV]'), '')

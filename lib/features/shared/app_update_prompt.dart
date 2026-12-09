@@ -24,7 +24,7 @@ class _AppUpdatePromptState extends State<AppUpdatePrompt> with WidgetsBindingOb
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      context.read<AppUpdateController>().checkForUpdate();
+      context.read<AppUpdateController>().checkForUpdate(force: true);
     }
   }
 
