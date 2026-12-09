@@ -8,6 +8,12 @@ on:
   workflow_dispatch:
 
 jobs:
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -34,7 +40,25 @@ jobs:
         run: flutter pub get
 
       - name: Analyze
-        run: flutter analyze
+        run: |
+          set -o pipefail
+          flutter analyze 2>&1 | tee analyze.log
+
+      - name: Publish analyzer output
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const output = fs.existsSync('analyze.log')
+              ? fs.readFileSync('analyze.log', 'utf8')
+              : 'Analyzer did not produce output.';
+            await github.rest.repos.createCommitComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              commit_sha: context.sha,
+              body: '### Flutter analyze\n\n```text\n' + output.slice(-60000) + '\n```',
+            });
 
       - name: Run tests
         run: flutter test
