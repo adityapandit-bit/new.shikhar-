@@ -1,6 +1,4 @@
 import 'dart:convert';
-import 'dart:typed_data';
-
 import 'package:flutter/services.dart';
 
 Future<void> downloadFile(String filename, String mimeType, List<int> bytes) async {

@@ -13,7 +13,7 @@ Future<void> downloadFile(String filename, String mimeType, List<int> bytes) asy
   web.document.body!.appendChild(anchor);
   anchor.click();
   anchor.remove();
-  web.window.setTimeout((() => web.URL.revokeObjectURL(objectUrl)).toJS, 30000);
+  web.window.setTimeout((() => web.URL.revokeObjectURL(objectUrl)).toJS, 30000.toJS);
 }
 
 Future<void> copyText(String value) async {
