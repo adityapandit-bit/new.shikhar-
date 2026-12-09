@@ -38,7 +38,7 @@ class PdfExporter {
             style: pw.TextStyle(font: font, fontSize: 23, fontWeight: pw.FontWeight.bold, color: PdfColor.fromInt(0xFF0D1B16)),
           ),
           pw.SizedBox(height: 12),
-          pw.Text(chapter.summary, style: pw.TextStyle(font: font, fontSize: 10.5, color: PdfColors.grey700, lineHeight: 1.4)),
+          pw.Text(chapter.summary, style: pw.TextStyle(font: font, fontSize: 10.5, color: PdfColors.grey700, height: 1.4)),
           pw.Divider(color: PdfColor.fromInt(0xFFDDF7EC), height: 24),
           for (final section in chapter.sections) ...[
             pw.Text(
@@ -46,7 +46,7 @@ class PdfExporter {
               style: pw.TextStyle(font: font, fontSize: 14, fontWeight: pw.FontWeight.bold, color: PdfColor.fromInt(0xFF087F5B)),
             ),
             pw.SizedBox(height: 6),
-            pw.Text(section.body, style: pw.TextStyle(font: font, fontSize: 10.5, lineHeight: 1.55)),
+            pw.Text(section.body, style: pw.TextStyle(font: font, fontSize: 10.5, height: 1.55)),
             pw.SizedBox(height: 18),
           ],
           pw.Container(

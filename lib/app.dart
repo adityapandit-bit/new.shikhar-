@@ -44,7 +44,6 @@ class _AuthGateState extends State<AuthGate> {
   @override
   Widget build(BuildContext context) {
     final session = context.watch<SessionController>();
-    final app = context.watch<AppController>();
     final curriculum = context.watch<CurriculumController>();
 
     if (session.profile == null) {

@@ -322,7 +322,7 @@ class _WhiteboardPainter extends CustomPainter {
         ..color = stroke.eraser ? backgroundColor : Color(stroke.color)
         ..strokeWidth = stroke.width
         ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
         ..style = PaintingStyle.stroke;
       if (stroke.points.length == 1) {
         final point = stroke.points.first;

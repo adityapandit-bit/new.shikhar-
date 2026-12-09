@@ -15,7 +15,6 @@ class ProgressScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = context.watch<AppController>();
     final curriculum = context.watch<CurriculumController>();
-    final session = context.watch<SessionController>();
     final programme = curriculum.programme;
     final scheme = Theme.of(context).colorScheme;
     final subjectAccuracy = app.accuracyBySubject();
@@ -185,7 +184,7 @@ class ProgressScreen extends StatelessWidget {
       );
     } catch (exception) {
       if (context.mounted) {
-        ScaffMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not create the report on this device.')));
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not create the report on this device.')));
       }
     }
   }

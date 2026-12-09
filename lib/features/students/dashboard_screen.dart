@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/curriculum/curriculum_models.dart';
 import '../../core/data/app_controller.dart';
+import '../auth/session_controller.dart';
 import '../shared/subject_icon.dart';
 import 'practice_test_runner_screen.dart';
 
