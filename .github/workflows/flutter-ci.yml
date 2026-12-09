@@ -37,6 +37,17 @@ jobs:
           set -o pipefail
           flutter create --project-name shikhar --org com.shikhar --platforms=android,web --no-pub . 2>&1 | tee create.log
 
+      - name: Ensure Android Gradle wrapper
+        run: |
+          rm -rf /tmp/shikhar-wrapper
+          mkdir -p /tmp/shikhar-wrapper
+          cd /tmp/shikhar-wrapper
+          flutter create --project-name wrapper --org com.shikhar --platforms=android --no-pub . >/dev/null
+          cp android/gradlew "$GITHUB_WORKSPACE/android/gradlew"
+          cp android/gradlew.bat "$GITHUB_WORKSPACE/android/gradlew.bat"
+          cp android/gradle/wrapper/gradle-wrapper.jar "$GITHUB_WORKSPACE/android/gradle/wrapper/gradle-wrapper.jar"
+          chmod +x "$GITHUB_WORKSPACE/android/gradlew"
+
       - name: Publish platform generation output
         if: always()
         uses: actions/github-script@v7
@@ -119,7 +130,25 @@ jobs:
         run: flutter build web --release --base-href /
 
       - name: Build Android APK
-        run: flutter build apk --release
+        run: |
+          set -o pipefail
+          flutter build apk --release 2>&1 | tee apk.log
+
+      - name: Publish APK build output
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const output = fs.existsSync('apk.log')
+              ? fs.readFileSync('apk.log', 'utf8')
+              : 'APK build did not produce output.';
+            await github.rest.repos.createCommitComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              commit_sha: context.sha,
+              body: '### Android APK build\n\n```text\n' + output.slice(-60000) + '\n```',
+            });
 
       - name: Upload web artifact
         uses: actions/upload-artifact@v4
