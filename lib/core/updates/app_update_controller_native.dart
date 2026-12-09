@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
+
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -136,7 +136,7 @@ class AppUpdateController extends ChangeNotifier {
     isReady = false;
     downloadProgress = 0;
     notifyListeners();
-    final external = await getExternalFilesDirectory();
+    final external = await getExternalStorageDirectory();
     final directory = external ?? await getTemporaryDirectory();
     await directory.create(recursive: true);
     final updatesDirectory = Directory('${directory.path}/shikhar-updates');
@@ -151,19 +151,23 @@ class AppUpdateController extends ChangeNotifier {
       }
       final total = response.contentLength ?? update.sizeBytes;
       var received = 0;
-      final bytes = BytesBuilder(copy: false);
-      await for (final chunk in response.stream) {
-        bytes.add(chunk);
-        received += chunk.length;
-        if (total > 0) {
-          final progress = received / total;
-          if ((progress - downloadProgress).abs() >= 0.02 || progress >= 1) {
-            downloadProgress = progress;
-            notifyListeners();
+      final sink = file.openWrite();
+      try {
+        await for (final chunk in response.stream) {
+          sink.add(chunk);
+          received += chunk.length;
+          if (total > 0) {
+            final progress = received / total;
+            if ((progress - downloadProgress).abs() >= 0.02 || progress >= 1) {
+              downloadProgress = progress;
+              notifyListeners();
+            }
           }
         }
+        await sink.flush();
+      } finally {
+        await sink.close();
       }
-      await file.writeAsBytes(await bytes.takeBytes(), flush: true);
       _downloadedPath = file.path;
       isReady = true;
       downloadProgress = 1;
