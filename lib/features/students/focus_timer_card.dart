@@ -67,7 +67,7 @@ class _FocusTimerCardState extends State<FocusTimerCard> {
           const SizedBox(height: 18),
           LayoutBuilder(
             builder: (context, constraints) {
-              final compact = constraints.maxWidth < 330;
+              final compact = constraints.maxWidth < 440;
               final ring = ProgressRing(
                 progress: timer.progress,
                 size: compact ? 104 : 116,
