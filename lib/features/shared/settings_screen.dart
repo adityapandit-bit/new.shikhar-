@@ -8,6 +8,7 @@ import '../../core/data/app_controller.dart';
 import '../../core/theme/theme_controller.dart';
 import '../../core/utils/file_export.dart';
 import '../../core/utils/pdf_exporter.dart';
+import '../../core/web/pwa_install_controller.dart';
 import '../auth/session_controller.dart';
 import 'brand_mark.dart';
 
@@ -20,6 +21,7 @@ class SettingsScreen extends StatelessWidget {
     final app = context.watch<AppController>();
     final theme = context.watch<ThemeController>();
     final programme = context.watch<CurriculumController>().programme;
+    final install = context.watch<PwaInstallController>();
     final profile = session.profile;
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
@@ -70,7 +72,18 @@ class SettingsScreen extends StatelessWidget {
                 children: [
                   Row(children: [Icon(Icons.add_to_home_screen_outlined, color: scheme.primary), const SizedBox(width: 10), Text('Use SHIKHAR like an app', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800))]),
                   const SizedBox(height: 10),
-                  const Text('Android: Chrome menu → Install app\n\niPhone: Safari Share → Add to Home Screen\n\nNo download or update prompt—open the same website anytime.', style: TextStyle(height: 1.6)),
+                  const Text('Install directly from your browser. No APK, no repeated downloads and no update pop-ups.', style: TextStyle(height: 1.5)),
+                  if (install.isAvailable) ...[
+                    const SizedBox(height: 14),
+                    FilledButton.icon(
+                      onPressed: install.isBusy ? null : () => _installPwa(context),
+                      icon: const Icon(Icons.download_outlined),
+                      label: Text(install.isBusy ? 'Installing…' : 'Install SHIKHAR'),
+                    ),
+                  ] else ...[
+                    const SizedBox(height: 12),
+                    const Text('Android: Chrome menu → Install app\n\niPhone: Safari Share → Add to Home Screen', style: TextStyle(height: 1.6)),
+                  ],
                 ],
               ),
             ),
@@ -178,7 +191,7 @@ class SettingsScreen extends StatelessWidget {
           const Center(child: BrandMark(compact: true)),
           const SizedBox(height: 10),
           Text(
-            'Version 1.2.0 · Local-first · No AI · No external backend',
+            'Version 1.3.0 · Local-first · No AI · No external backend',
             textAlign: TextAlign.center,
             style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 11),
           ),
@@ -295,6 +308,16 @@ class SettingsScreen extends StatelessWidget {
     if (confirmed == true && context.mounted) {
       await context.read<SessionController>().clearProgramme();
       if (context.mounted) Navigator.popUntil(context, (route) => route.isFirst);
+    }
+  }
+
+  Future<void> _installPwa(BuildContext context) async {
+    final controller = context.read<PwaInstallController>();
+    final installed = await controller.install();
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(installed ? 'SHIKHAR installed. Open it from your home screen.' : 'Install cancelled. You can try again from Settings.')),
+      );
     }
   }
 

@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shikhar/core/curriculum/curriculum_controller.dart';
 import 'package:shikhar/core/data/app_controller.dart';
 import 'package:shikhar/core/theme/theme_controller.dart';
+import 'package:shikhar/core/web/pwa_install_controller.dart';
 import 'package:shikhar/features/auth/login_screen.dart';
 import 'package:shikhar/features/auth/session_controller.dart';
 import 'package:shikhar/features/shared/settings_screen.dart';
@@ -48,6 +49,7 @@ void main() {
           ChangeNotifierProvider.value(value: app),
           ChangeNotifierProvider.value(value: theme),
           ChangeNotifierProvider.value(value: curriculum),
+          ChangeNotifierProvider.value(value: PwaInstallController()),
         ],
         child: const MaterialApp(home: SettingsScreen()),
       ),

@@ -42,24 +42,25 @@ def configure_web() -> None:
         text = re.sub(r"\s*<!-- <meta name=\"viewport\".*? -->", "", text, flags=re.DOTALL)
         if 'name="viewport"' not in text:
             text = text.replace("</head>", '  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />\n</head>')
-        if "beforeinstallprompt" not in text:
-            text = text.replace(
-                "    if ('serviceWorker' in navigator) {",
-                "    window.addEventListener('beforeinstallprompt', function (event) { event.preventDefault(); });\n    if ('serviceWorker' in navigator) {",
-            )
-        if "shikhar-pwa-register" not in text:
-            registration = """  <script id="shikhar-pwa-register">
+        registration = """  <script id="shikhar-pwa-register">
     window.addEventListener('beforeinstallprompt', function (event) {
       event.preventDefault();
+      window.shikharInstallPrompt = event;
+    });
+    window.addEventListener('appinstalled', function () {
+      window.shikharInstallPrompt = null;
     });
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('flutter_service_worker.js').catch(function () {});
       });
     }
-  </script>
-</head>"""
-            text = text.replace("</head>", registration)
+  </script>"""
+        if 'id="shikhar-pwa-register"' in text:
+            text = re.sub(r'<script id="shikhar-pwa-register">.*?</script>', registration, text, count=1, flags=re.DOTALL)
+            text = text.replace("</script>\n</head>\n</head>", "</script>\n</head>")
+        else:
+            text = text.replace("</head>", registration + "\n</head>")
         index.write_text(text, encoding="utf-8")
 
     manifest = ROOT / "web" / "manifest.json"

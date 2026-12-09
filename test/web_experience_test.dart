@@ -6,8 +6,10 @@ import 'package:shikhar/core/curriculum/curriculum_controller.dart';
 import 'package:shikhar/core/curriculum/curriculum_models.dart';
 import 'package:shikhar/core/data/app_controller.dart';
 import 'package:shikhar/core/theme/theme_controller.dart';
+import 'package:shikhar/core/web/pwa_install_controller.dart';
 import 'package:shikhar/features/auth/login_screen.dart';
 import 'package:shikhar/features/auth/session_controller.dart';
+import 'package:shikhar/features/shared/pwa_install_prompt.dart';
 import 'package:shikhar/features/students/student_shell.dart';
 
 ProgrammeDefinition _programmeDefinition() => const ProgrammeDefinition(
@@ -40,6 +42,14 @@ CurriculumSubject _subject() => CurriculumSubject(
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
+  test('native builds do not offer browser installation', () async {
+    final controller = PwaInstallController();
+    await controller.init();
+    expect(controller.isSupported, isFalse);
+    expect(controller.canInstall, isFalse);
+    expect(await controller.install(), isFalse);
+  });
+
   testWidgets('guest can enter without completing an account form', (tester) async {
     final session = SessionController();
     await tester.pumpWidget(ChangeNotifierProvider.value(value: session, child: const MaterialApp(home: LoginScreen())));
@@ -53,6 +63,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(session.isAuthenticated, isTrue);
     expect(session.profile?.fullName, 'Explorer');
+  });
+
+  testWidgets('browser install sheet opens and installs with one tap', (tester) async {
+    final controller = _FakeInstallController();
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: controller,
+        child: const MaterialApp(home: PwaInstallPrompt(child: Scaffold(body: Text('Home')))),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Install SHIKHAR'), findsOneWidget);
+    await tester.tap(find.text('Install now'));
+    await tester.pumpAndSettle();
+    expect(controller.installCalled, isTrue);
+    expect(find.text('Home'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   for (final width in [390.0, 1280.0]) {
@@ -84,5 +111,18 @@ void main() {
       expect(find.text('Pick up where you left off'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+  }
+}
+
+class _FakeInstallController extends PwaInstallController {
+  bool installCalled = false;
+
+  @override
+  bool get canInstall => true;
+
+  @override
+  Future<bool> install() async {
+    installCalled = true;
+    return true;
   }
 }

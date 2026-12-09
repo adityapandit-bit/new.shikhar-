@@ -10,6 +10,7 @@ import 'features/auth/login_screen.dart';
 import 'features/auth/onboarding_screen.dart';
 import 'features/auth/session_controller.dart';
 import 'features/shared/brand_mark.dart';
+import 'features/shared/pwa_install_prompt.dart';
 import 'features/students/student_shell.dart';
 import 'features/teacher/teacher_shell.dart';
 
@@ -25,7 +26,7 @@ class ShikharApp extends StatelessWidget {
       theme: AppTheme.light(theme),
       darkTheme: AppTheme.dark(theme),
       themeMode: theme.mode,
-      home: const AuthGate(),
+      home: const PwaInstallPrompt(child: AuthGate()),
     );
   }
 }
