@@ -223,6 +223,29 @@ class SessionController extends ChangeNotifier {
     }
   }
 
+  Future<bool> changePassword({required String currentPassword, required String newPassword}) async {
+    return _runAuth(() async {
+      if (profile == null || isOffline) {
+        throw const _AuthException('Demo profiles do not have a password.');
+      }
+      final account = _findAccount(profile!.email);
+      if (account == null) throw const _AuthException('Local account not found.');
+      final salt = account['password_salt'] as String? ?? '';
+      final expectedHash = account['password_hash'] as String? ?? '';
+      if (_hashPassword(currentPassword, salt) != expectedHash) {
+        throw const _AuthException('Your current password is incorrect.');
+      }
+      final random = Random.secure();
+      final newSalt = base64Encode(List<int>.generate(16, (_) => random.nextInt(256)));
+      _accounts[profile!.email] = {
+        ...account,
+        'password_salt': newSalt,
+        'password_hash': _hashPassword(newPassword, newSalt),
+      };
+      await _saveAccounts();
+    });
+  }
+
   Future<void> signOut() async {
     final preferences = await SharedPreferences.getInstance();
     await preferences.remove(_currentUserKey);

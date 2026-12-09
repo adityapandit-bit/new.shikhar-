@@ -26,9 +26,13 @@ SHIKHAR is a local-first Flutter app for Android and web. Notes, practice tests,
 - **Local accounts**
   - Student, teacher and admin profile types
   - Salted password hashes; no credentials leave the device
-  - Demo mode for trying the app immediately
+  - Change password, edit display name and demo mode
+- **Settings & data controls**
+  - Export progress PDF or copy a JSON backup
+  - Reset one profile's progress
+  - Erase all local profiles, resources and whiteboards
 - **Design**
-  - Minimal Emerald design system
+  - Minimal Emerald design system and custom SHIKHAR launcher icon
   - Light, dark and system themes
   - Responsive phone, tablet and desktop layouts
   - Bundled Noto Sans Devanagari font for Hindi notes and PDFs
@@ -60,14 +64,15 @@ lib/
     students/       dashboard, library, tests, results and progress
     teacher/        whiteboard and teacher shell
     admin/          resources and local reports
-    shared/         brand and subject UI helpers
+    shared/         brand, settings and subject UI helpers
 assets/
+  brand/            custom SHIKHAR icon source and PNG masters
   curriculum/
     index.json      programme manifest
     packs/          30 plain-JSON subject/test packs
   fonts/            Noto Sans Devanagari + OFL license
 test/               model, persistence, curriculum and widget tests
-tool/               deterministic curriculum generator
+tool/               curriculum generator and platform branding script
 ```
 
 ## Run locally
@@ -75,12 +80,15 @@ tool/               deterministic curriculum generator
 Flutter 3.27 or newer is required.
 
 ```bash
+# Only needed if android/ or web/ is missing.
 flutter create --project-name shikhar --org com.shikhar --platforms=android,web .
 flutter pub get
+dart run flutter_launcher_icons
+python3 tool/configure_platforms.py
 flutter run
 ```
 
-The `flutter create` command only generates missing Android/web host files. The application source and assets already live in this repository.
+The `flutter create` command only generates missing Android/web host files. CI generates, brands and commits those host projects automatically on the first run.
 
 ### Checks
 
@@ -110,4 +118,4 @@ Rules enforced by tests:
 
 ## CI
 
-`.github/workflows/flutter-ci.yml` generates platform hosts, installs dependencies, runs analysis and tests, then builds web and APK artifacts. No secrets are required.
+`.github/workflows/flutter-ci.yml` generates and brands platform hosts, commits missing host files, installs dependencies, runs analysis and tests, then builds web and APK artifacts. No secrets are required.

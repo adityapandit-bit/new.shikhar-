@@ -5,6 +5,7 @@ import '../../core/curriculum/curriculum_controller.dart';
 import '../../core/data/app_controller.dart';
 import '../../core/theme/theme_controller.dart';
 import '../auth/session_controller.dart';
+import '../shared/settings_screen.dart';
 import 'admin_reports_screen.dart';
 import 'resource_management_screen.dart';
 
@@ -33,12 +34,16 @@ class _AdminShellState extends State<AdminShell> {
           PopupMenuButton<String>(
             tooltip: 'Admin menu',
             onSelected: (value) async {
+              if (value == 'settings') {
+                await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen()));
+              }
               if (value == 'programme') await context.read<SessionController>().clearProgramme();
               if (value == 'signout') await context.read<SessionController>().signOut();
             },
             itemBuilder: (context) => [
               PopupMenuItem(enabled: false, child: Text(session.profile?.fullName ?? 'Admin')),
               const PopupMenuDivider(),
+              const PopupMenuItem(value: 'settings', child: Text('Settings')),
               const PopupMenuItem(value: 'programme', child: Text('Change programme')),
               const PopupMenuItem(value: 'signout', child: Text('Sign out')),
             ],

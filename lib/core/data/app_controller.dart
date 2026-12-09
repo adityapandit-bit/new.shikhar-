@@ -60,8 +60,32 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> updateResource(ResourceItem resource) async {
+    resources = [resource, ...resources.where((item) => item.id != resource.id)];
+    await _persistLocal();
+    notifyListeners();
+  }
+
   Future<void> deleteResource(String resourceId) async {
     resources = resources.where((resource) => resource.id != resourceId).toList();
+    await _persistLocal();
+    notifyListeners();
+  }
+
+  String backupJson() {
+    return jsonEncode({
+      'app': 'SHIKHAR',
+      'version': 1,
+      'exported_at': DateTime.now().toUtc().toIso8601String(),
+      'programme_id': selectedProgrammeId,
+      'attempts': attempts.map((attempt) => attempt.toJson()).toList(),
+      'completed_chapters': completedChapters.map((key, value) => MapEntry(key, value.toIso8601String())),
+    });
+  }
+
+  Future<void> clearProgress() async {
+    attempts = [];
+    completedChapters = {};
     await _persistLocal();
     notifyListeners();
   }

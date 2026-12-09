@@ -1,0 +1,375 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../core/curriculum/curriculum_controller.dart';
+import '../../core/data/app_controller.dart';
+import '../../core/theme/theme_controller.dart';
+import '../../core/utils/pdf_exporter.dart';
+import '../auth/session_controller.dart';
+import 'brand_mark.dart';
+
+class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final session = context.watch<SessionController>();
+    final app = context.watch<AppController>();
+    final theme = context.watch<ThemeController>();
+    final programme = context.watch<CurriculumController>().programme;
+    final profile = session.profile;
+    final scheme = Theme.of(context).colorScheme;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Settings')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(colors: [scheme.primaryContainer, scheme.surface]),
+              borderRadius: BorderRadius.circular(22),
+            ),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 30,
+                  backgroundColor: scheme.primary,
+                  child: Text(
+                    (profile?.fullName.isNotEmpty ?? false) ? profile!.fullName[0].toUpperCase() : 'S',
+                    style: TextStyle(color: scheme.onPrimary, fontSize: 22, fontWeight: FontWeight.w900),
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(profile?.fullName ?? 'Learner', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
+                      const SizedBox(height: 3),
+                      Text(profile?.email ?? '', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12)),
+                      const SizedBox(height: 6),
+                      Text(_roleLabel(profile?.role), style: TextStyle(color: scheme.primary, fontSize: 11, fontWeight: FontWeight.w800)),
+                    ],
+                  ),
+                ),
+                IconButton(tooltip: 'Edit name', onPressed: () => _editName(context), icon: const Icon(Icons.edit_outlined)),
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
+          _SettingsSection(
+            title: 'Programme',
+            children: [
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.school_outlined),
+                title: Text(programme?.title ?? 'No programme selected'),
+                subtitle: Text(programme?.subtitle ?? 'Choose a programme to begin'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _changeProgramme(context),
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          _SettingsSection(
+            title: 'Appearance',
+            children: [
+              RadioListTile<ThemeMode>(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('System theme'),
+                subtitle: const Text('Follow the device setting'),
+                value: ThemeMode.system,
+                groupValue: theme.mode,
+                onChanged: (value) => theme.setMode(value!),
+              ),
+              RadioListTile<ThemeMode>(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Light'),
+                value: ThemeMode.light,
+                groupValue: theme.mode,
+                onChanged: (value) => theme.setMode(value!),
+              ),
+              RadioListTile<ThemeMode>(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Dark'),
+                value: ThemeMode.dark,
+                groupValue: theme.mode,
+                onChanged: (value) => theme.setMode(value!),
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          _SettingsSection(
+            title: 'Account',
+            children: [
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.password_outlined),
+                title: const Text('Change password'),
+                subtitle: Text(session.isOffline ? 'Not available in demo mode' : 'Update your local account password'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: session.isOffline ? null : () => _changePassword(context),
+              ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.logout_outlined),
+                title: const Text('Sign out'),
+                onTap: () async {
+                  await context.read<SessionController>().signOut();
+                  if (context.mounted) Navigator.popUntil(context, (route) => route.isFirst);
+                },
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          _SettingsSection(
+            title: 'Data & privacy',
+            children: [
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.picture_as_pdf_outlined),
+                title: const Text('Export progress report'),
+                subtitle: const Text('Create a shareable PDF'),
+                onTap: () => _exportProgress(context),
+              ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.copy_all_outlined),
+                title: const Text('Copy backup JSON'),
+                subtitle: const Text('Copy progress and completed chapters'),
+                onTap: () => _copyBackup(context, app),
+              ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(Icons.delete_sweep_outlined, color: scheme.error),
+                title: const Text('Reset my progress'),
+                subtitle: const Text('Remove test attempts and chapter completion'),
+                onTap: () => _resetProgress(context),
+              ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(Icons.dangerous_outlined, color: scheme.error),
+                title: Text('Erase all local data', style: TextStyle(color: scheme.error, fontWeight: FontWeight.w800)),
+                subtitle: const Text('Delete every local profile, resource and whiteboard'),
+                onTap: () => _eraseAllData(context),
+              ),
+            ],
+          ),
+          const SizedBox(height: 26),
+          const Center(child: BrandMark(compact: true)),
+          const SizedBox(height: 10),
+          Text(
+            'Version 1.1.0 · Local-first · No AI · No external backend',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 11),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _roleLabel(UserRole? role) {
+    switch (role) {
+      case UserRole.admin:
+        return 'ADMIN / CONTENT MANAGER';
+      case UserRole.teacher:
+        return 'TEACHER';
+      case UserRole.student:
+        return 'STUDENT';
+      case null:
+        return '';
+    }
+  }
+
+  Future<void> _editName(BuildContext context) async {
+    final session = context.read<SessionController>();
+    final controller = TextEditingController(text: session.profile?.fullName ?? '');
+    final name = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Edit display name'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          textCapitalization: TextCapitalization.words,
+          decoration: const InputDecoration(labelText: 'Full name'),
+          onSubmitted: (value) => Navigator.pop(context, value.trim()),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          FilledButton(onPressed: () => Navigator.pop(context, controller.text.trim()), child: const Text('Save')),
+        ],
+      ),
+    );
+    if (name != null && name.length >= 2) await session.updateDisplayName(name);
+  }
+
+  Future<void> _changePassword(BuildContext context) async {
+    final currentController = TextEditingController();
+    final newController = TextEditingController();
+    final confirmController = TextEditingController();
+    final formKey = GlobalKey<FormState>();
+    final success = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Change password'),
+        content: Form(
+          key: formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextFormField(
+                controller: currentController,
+                obscureText: true,
+                decoration: const InputDecoration(labelText: 'Current password'),
+                validator: (value) => (value?.isEmpty ?? true) ? 'Enter your current password.' : null,
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: newController,
+                obscureText: true,
+                decoration: const InputDecoration(labelText: 'New password'),
+                validator: (value) => (value?.length ?? 0) < 6 ? 'Use at least 6 characters.' : null,
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: confirmController,
+                obscureText: true,
+                decoration: const InputDecoration(labelText: 'Confirm new password'),
+                validator: (value) => value != newController.text ? 'Passwords do not match.' : null,
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('Cancel')),
+          FilledButton(
+            onPressed: () {
+              if (formKey.currentState?.validate() ?? false) Navigator.pop(dialogContext, true);
+            },
+            child: const Text('Update'),
+          ),
+        ],
+      ),
+    );
+    if (success != true || !context.mounted) return;
+    final session = context.read<SessionController>();
+    final changed = await session.changePassword(currentPassword: currentController.text, newPassword: newController.text);
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(changed ? 'Password updated.' : session.error ?? 'Could not update password.')),
+    );
+  }
+
+  Future<void> _changeProgramme(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Change programme?'),
+        content: const Text('Your progress remains saved separately for each programme.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Change')),
+        ],
+      ),
+    );
+    if (confirmed == true && context.mounted) {
+      await context.read<SessionController>().clearProgramme();
+      if (context.mounted) Navigator.popUntil(context, (route) => route.isFirst);
+    }
+  }
+
+  Future<void> _exportProgress(BuildContext context) async {
+    final app = context.read<AppController>();
+    final session = context.read<SessionController>();
+    final programme = context.read<CurriculumController>().programme;
+    try {
+      await PdfExporter.shareProgressReport(
+        learnerName: session.profile?.fullName ?? 'SHIKHAR Learner',
+        programmeTitle: programme?.title ?? 'SHIKHAR',
+        attempts: app.attempts,
+        averageAccuracy: app.averageAccuracy,
+        streak: app.currentStreak,
+      );
+    } catch (exception) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not create the report on this device.')));
+      }
+    }
+  }
+
+  Future<void> _copyBackup(BuildContext context, AppController app) async {
+    await Clipboard.setData(ClipboardData(text: app.backupJson()));
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Backup JSON copied to the clipboard.')));
+    }
+  }
+
+  Future<void> _resetProgress(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Reset your progress?'),
+        content: const Text('This removes your test attempts and completed chapters for this local profile. This cannot be undone.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Reset')),
+        ],
+      ),
+    );
+    if (confirmed == true && context.mounted) {
+      await context.read<AppController>().clearProgress();
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Progress reset.')));
+      }
+    }
+  }
+
+  Future<void> _eraseAllData(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Erase all local data?'),
+        content: const Text('Every local profile, test attempt, resource and whiteboard will be permanently deleted from this device.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+          FilledButton(style: FilledButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.error), onPressed: () => Navigator.pop(context, true), child: const Text('Erase everything')),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.clear();
+    await context.read<SessionController>().signOut();
+    await context.read<AppController>().init();
+    await context.read<ThemeController>().init();
+    if (context.mounted) Navigator.popUntil(context, (route) => route.isFirst);
+  }
+}
+
+class _SettingsSection extends StatelessWidget {
+  const _SettingsSection({required this.title, required this.children});
+
+  final String title;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+      decoration: BoxDecoration(color: scheme.surface, borderRadius: BorderRadius.circular(18), border: Border.all(color: scheme.outlineVariant)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: TextStyle(color: scheme.primary, fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1)),
+          const SizedBox(height: 6),
+          ...children,
+        ],
+      ),
+    );
+  }
+}

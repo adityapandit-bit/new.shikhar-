@@ -17,12 +17,17 @@ class TestsScreen extends StatefulWidget {
 
 class _TestsScreenState extends State<TestsScreen> {
   String? _subjectId;
+  String _query = '';
 
   @override
   Widget build(BuildContext context) {
     final app = context.watch<AppController>();
     final subjects = _subjectId == null ? widget.programme.subjects : widget.programme.subjects.where((subject) => subject.id == _subjectId).toList();
-    final tests = subjects.expand((subject) => subject.tests).toList();
+    final query = _query.trim().toLowerCase();
+    final tests = subjects
+        .expand((subject) => subject.tests)
+        .where((test) => query.isEmpty || '${test.title} ${test.subjectName}'.toLowerCase().contains(query))
+        .toList();
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
       children: [
@@ -37,7 +42,18 @@ class _TestsScreenState extends State<TestsScreen> {
               : 'Chapter-wise MCQ sets with instant scoring and detailed explanations.',
           style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.45),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 18),
+        TextField(
+          onChanged: (value) => setState(() => _query = value),
+          decoration: InputDecoration(
+            hintText: 'Search tests or subjects',
+            prefixIcon: const Icon(Icons.search),
+            suffixIcon: _query.isEmpty
+                ? null
+                : IconButton(onPressed: () => setState(() => _query = ''), icon: const Icon(Icons.clear)),
+          ),
+        ),
+        const SizedBox(height: 16),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
@@ -61,8 +77,8 @@ class _TestsScreenState extends State<TestsScreen> {
           ),
         ),
         const SizedBox(height: 22),
-        if (tests.isEmpty)
-          const Center(child: Text('No tests are available for this selection.'))
+          if (tests.isEmpty)
+            const Center(child: Text('No tests match this selection.'))
         else
           ...tests.map((test) => _TestCard(test: test, attempts: app.attempts.where((attempt) => attempt.testId == test.id).toList())),
       ],

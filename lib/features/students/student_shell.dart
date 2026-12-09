@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../core/curriculum/curriculum_models.dart';
 import '../../core/theme/theme_controller.dart';
 import '../auth/session_controller.dart';
+import '../shared/settings_screen.dart';
 import 'dashboard_screen.dart';
 import 'library_screen.dart';
 import 'progress_screen.dart';
@@ -65,7 +66,7 @@ class _StudentShellState extends State<StudentShell> {
                 ),
               ),
               const PopupMenuDivider(),
-              const PopupMenuItem(value: 'settings', child: ListTile(leading: Icon(Icons.palette_outlined), title: Text('Appearance'))),
+              const PopupMenuItem(value: 'settings', child: ListTile(leading: Icon(Icons.settings_outlined), title: Text('Settings'))),
               const PopupMenuItem(value: 'programme', child: ListTile(leading: Icon(Icons.swap_horiz), title: Text('Change programme'))),
               const PopupMenuItem(value: 'signout', child: ListTile(leading: Icon(Icons.logout_outlined), title: Text('Sign out'))),
             ],
@@ -94,37 +95,7 @@ class _StudentShellState extends State<StudentShell> {
   }
 
   Future<void> _showSettings() async {
-    final theme = context.read<ThemeController>();
-    await showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(title: Text('Appearance', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800))),
-            RadioListTile<ThemeMode>(
-              title: const Text('System'),
-              value: ThemeMode.system,
-              groupValue: theme.mode,
-              onChanged: (value) => theme.setMode(value!),
-            ),
-            RadioListTile<ThemeMode>(
-              title: const Text('Light'),
-              value: ThemeMode.light,
-              groupValue: theme.mode,
-              onChanged: (value) => theme.setMode(value!),
-            ),
-            RadioListTile<ThemeMode>(
-              title: const Text('Dark'),
-              value: ThemeMode.dark,
-              groupValue: theme.mode,
-              onChanged: (value) => theme.setMode(value!),
-            ),
-          ],
-        ),
-      ),
-    );
+    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen()));
   }
 
   Future<void> _changeProgramme() async {

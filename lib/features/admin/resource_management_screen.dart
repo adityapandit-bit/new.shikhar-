@@ -78,28 +78,34 @@ class _ResourceManagementScreenState extends State<ResourceManagementScreen> {
               ),
             )
           else
-            ...resources.map((resource) => _AdminResourceCard(resource: resource, onDelete: () => _deleteResource(resource))),
+            ...resources.map(
+              (resource) => _AdminResourceCard(
+                resource: resource,
+                onEdit: () => _openForm(context, programmes, existing: resource),
+                onDelete: () => _deleteResource(resource),
+              ),
+            ),
         ],
       ),
     );
   }
 
-  Future<void> _openForm(BuildContext context, List<ProgrammeDefinition> programmes) async {
+  Future<void> _openForm(BuildContext context, List<ProgrammeDefinition> programmes, {ResourceItem? existing}) async {
     final current = context.read<CurriculumController>().programme;
-    _formProgrammeId = current?.id ?? programmes.first.id;
-    _formSubjects = current?.subjects ?? [];
-    _formSubjectId = _formSubjects.isEmpty ? null : _formSubjects.first.id;
-    if (_formProgrammeId != current?.id) {
+    _formProgrammeId = existing?.programmeId ?? current?.id ?? programmes.first.id;
+    _formSubjects = current?.id == _formProgrammeId ? current?.subjects ?? [] : [];
+    _formSubjectId = existing?.subjectId ?? (_formSubjects.isEmpty ? null : _formSubjects.first.id);
+    if (_formSubjects.isEmpty) {
       final programme = await _repository.loadProgramme(_formProgrammeId);
       _formSubjects = programme.subjects;
-      _formSubjectId = programme.subjects.isEmpty ? null : programme.subjects.first.id;
+      _formSubjectId = existing?.subjectId ?? (programme.subjects.isEmpty ? null : programme.subjects.first.id);
     }
     if (!context.mounted) return;
-    final titleController = TextEditingController();
-    final descriptionController = TextEditingController();
-    final urlController = TextEditingController();
+    final titleController = TextEditingController(text: existing?.title ?? '');
+    final descriptionController = TextEditingController(text: existing?.description ?? '');
+    final urlController = TextEditingController(text: existing?.url ?? '');
     final formKey = GlobalKey<FormState>();
-    var type = 'link';
+    var type = existing?.type ?? 'link';
 
     await showModalBottomSheet<void>(
       context: context,
@@ -115,7 +121,7 @@ class _ResourceManagementScreenState extends State<ResourceManagementScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text('Add resource', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
+                Text(existing == null ? 'Add resource' : 'Edit resource', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
                 const SizedBox(height: 18),
                 DropdownButtonFormField<String>(
                   initialValue: _formProgrammeId,
@@ -186,19 +192,24 @@ class _ResourceManagementScreenState extends State<ResourceManagementScreen> {
                     if (!(formKey.currentState?.validate() ?? false)) return;
                     final subjectId = _formSubjectId ?? 'general';
                     final resource = ResourceItem(
-                      id: '${DateTime.now().microsecondsSinceEpoch}',
+                      id: existing?.id ?? '${DateTime.now().microsecondsSinceEpoch}',
                       programmeId: _formProgrammeId,
                       subjectId: subjectId,
                       title: titleController.text.trim(),
                       description: descriptionController.text.trim(),
                       type: type,
                       url: urlController.text.trim(),
-                      createdAt: DateTime.now(),
+                      createdAt: existing?.createdAt ?? DateTime.now(),
                     );
-                    context.read<AppController>().addResource(resource);
+                    final app = context.read<AppController>();
+                    if (existing == null) {
+                      app.addResource(resource);
+                    } else {
+                      app.updateResource(resource);
+                    }
                     Navigator.pop(sheetContext);
                   },
-                  child: const Text('Save resource'),
+                child: Text(existing == null ? 'Save resource' : 'Save changes'),
                 ),
               ],
             ),
@@ -225,9 +236,10 @@ class _ResourceManagementScreenState extends State<ResourceManagementScreen> {
 }
 
 class _AdminResourceCard extends StatelessWidget {
-  const _AdminResourceCard({required this.resource, required this.onDelete});
+  const _AdminResourceCard({required this.resource, required this.onEdit, required this.onDelete});
 
   final ResourceItem resource;
+  final VoidCallback onEdit;
   final VoidCallback onDelete;
 
   @override
@@ -258,7 +270,8 @@ class _AdminResourceCard extends StatelessWidget {
               if (uri != null) await launchUrl(uri, mode: LaunchMode.externalApplication);
             },
           ),
-          IconButton(icon: const Icon(Icons.delete_outline), onPressed: onDelete),
+          IconButton(tooltip: 'Edit resource', icon: const Icon(Icons.edit_outlined), onPressed: onEdit),
+          IconButton(tooltip: 'Delete resource', icon: const Icon(Icons.delete_outline), onPressed: onDelete),
         ],
       ),
     );

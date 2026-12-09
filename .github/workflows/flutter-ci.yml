@@ -38,6 +38,23 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Generate branded launcher icons
+        run: dart run flutter_launcher_icons
+
+      - name: Apply SHIKHAR platform branding
+        run: python3 tool/configure_platforms.py
+
+      - name: Persist generated platform hosts
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .metadata android web
+          if ! git diff --cached --quiet; then
+            git commit -m "Add branded Flutter platform hosts [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
       - name: Analyze
         run: |
           set -o pipefail

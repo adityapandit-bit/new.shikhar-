@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shikhar/core/curriculum/curriculum_controller.dart';
+import 'package:shikhar/core/data/app_controller.dart';
+import 'package:shikhar/core/theme/theme_controller.dart';
 import 'package:shikhar/features/auth/login_screen.dart';
 import 'package:shikhar/features/auth/session_controller.dart';
+import 'package:shikhar/features/shared/settings_screen.dart';
 
 void main() {
   testWidgets('login screen exposes local sign in and demo mode', (tester) async {
@@ -24,5 +29,33 @@ void main() {
     await tester.pumpAndSettle();
     expect(session.isAuthenticated, isTrue);
     expect(session.profile?.role, UserRole.student);
+  });
+
+  testWidgets('settings screen exposes local data controls', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final session = SessionController();
+    await session.continueOffline();
+    final app = AppController();
+    await app.init();
+    final theme = ThemeController();
+    await theme.init();
+    final curriculum = CurriculumController();
+
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider.value(value: session),
+          ChangeNotifierProvider.value(value: app),
+          ChangeNotifierProvider.value(value: theme),
+          ChangeNotifierProvider.value(value: curriculum),
+        ],
+        child: const MaterialApp(home: SettingsScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Data & privacy'), findsOneWidget);
+    expect(find.text('Copy backup JSON'), findsOneWidget);
+    expect(find.text('Erase all local data'), findsOneWidget);
   });
 }

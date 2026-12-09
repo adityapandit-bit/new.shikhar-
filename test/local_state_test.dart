@@ -117,6 +117,77 @@ void main() {
     expect(otherProfile.resources.single.id, 'r1');
   });
 
+  test('password can be changed and the old password stops working', () async {
+    final session = SessionController();
+    await session.signUp(
+      fullName: 'Kabir',
+      email: 'kabir@example.com',
+      password: 'old-password',
+      role: UserRole.student,
+    );
+    final changed = await session.changePassword(currentPassword: 'old-password', newPassword: 'new-password');
+    expect(changed, isTrue);
+    await session.signOut();
+    expect(await session.signIn('kabir@example.com', 'old-password'), isFalse);
+    expect(await session.signIn('kabir@example.com', 'new-password'), isTrue);
+  });
+
+  test('backup JSON contains progress and clearProgress resets it', () async {
+    final app = AppController();
+    await app.init();
+    await app.recordAttempt(
+      Attempt(
+        id: 'backup-attempt',
+        testId: 'test',
+        testTitle: 'Backup test',
+        subjectId: 'subject',
+        subjectName: 'Mathematics',
+        programmeId: 'cbse-6',
+        score: 4,
+        total: 5,
+        durationSeconds: 60,
+        completedAt: DateTime.now(),
+      ),
+    );
+    await app.setChapterCompleted('chapter-1', true);
+    expect(app.backupJson(), contains('backup-attempt'));
+    expect(app.backupJson(), contains('chapter-1'));
+
+    await app.clearProgress();
+    expect(app.attempts, isEmpty);
+    expect(app.completedChapters, isEmpty);
+  });
+
+  test('resource update keeps one entry with the same id', () async {
+    final app = AppController();
+    await app.init();
+    final resource = ResourceItem(
+      id: 'editable-resource',
+      programmeId: 'cbse-6',
+      subjectId: 'science',
+      title: 'Original',
+      description: '',
+      type: 'link',
+      url: 'https://example.com',
+      createdAt: DateTime.now(),
+    );
+    await app.addResource(resource);
+    await app.updateResource(
+      ResourceItem(
+        id: resource.id,
+        programmeId: resource.programmeId,
+        subjectId: resource.subjectId,
+        title: 'Updated',
+        description: 'Changed',
+        type: resource.type,
+        url: resource.url,
+        createdAt: resource.createdAt,
+      ),
+    );
+    expect(app.resources, hasLength(1));
+    expect(app.resources.single.title, 'Updated');
+  });
+
   test('theme mode persists', () async {
     final theme = ThemeController();
     await theme.init();

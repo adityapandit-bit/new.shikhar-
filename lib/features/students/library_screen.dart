@@ -19,6 +19,7 @@ class LibraryScreen extends StatefulWidget {
 
 class _LibraryScreenState extends State<LibraryScreen> {
   String? _subjectId;
+  String _query = '';
 
   @override
   void initState() {
@@ -37,8 +38,17 @@ class _LibraryScreenState extends State<LibraryScreen> {
   @override
   Widget build(BuildContext context) {
     final app = context.watch<AppController>();
-    final subjects = _subjectId == null ? widget.programme.subjects : widget.programme.subjects.where((subject) => subject.id == _subjectId).toList();
-    final resources = app.resources.where((resource) => resource.programmeId == widget.programme.id).toList();
+    final query = _query.trim().toLowerCase();
+    final selectedSubjects = _subjectId == null ? widget.programme.subjects : widget.programme.subjects.where((subject) => subject.id == _subjectId).toList();
+    final subjects = selectedSubjects.where((subject) {
+      if (query.isEmpty) return true;
+      if ('${subject.name} ${subject.description}'.toLowerCase().contains(query)) return true;
+      return subject.chapters.any((chapter) => chapter.title.toLowerCase().contains(query));
+    }).toList();
+    final resources = app.resources
+        .where((resource) => resource.programmeId == widget.programme.id)
+        .where((resource) => query.isEmpty || '${resource.title} ${resource.description}'.toLowerCase().contains(query))
+        .toList();
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
       children: [
@@ -51,7 +61,18 @@ class _LibraryScreenState extends State<LibraryScreen> {
           'Chapter notes are bundled with SHIKHAR. Read, revise and export a PDF anytime.',
           style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.45),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 18),
+        TextField(
+          onChanged: (value) => setState(() => _query = value),
+          decoration: InputDecoration(
+            hintText: 'Search subjects, chapters or resources',
+            prefixIcon: const Icon(Icons.search),
+            suffixIcon: _query.isEmpty
+                ? null
+                : IconButton(onPressed: () => setState(() => _query = ''), icon: const Icon(Icons.clear)),
+          ),
+        ),
+        const SizedBox(height: 16),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
@@ -81,23 +102,33 @@ class _LibraryScreenState extends State<LibraryScreen> {
           ...resources.map((resource) => _ResourceCard(resource: resource)),
           const SizedBox(height: 22),
         ],
-        _LibrarySectionTitle('Chapter notes', '${subjects.fold<int>(0, (sum, subject) => sum + subject.chapters.length)} chapters in this view'),
+        _LibrarySectionTitle('Chapter notes', '${subjects.fold<int>(0, (sum, subject) => sum + _chaptersFor(subject).length)} chapters in this view'),
         const SizedBox(height: 12),
-        if (subjects.every((subject) => subject.chapters.isEmpty))
-          Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: const Text('This programme uses full practice papers. Open the Practice tab to begin.'),
-          )
-        else
+          if (subjects.isEmpty)
+            Container(
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: const Text('No notes or resources match your search.'),
+            )
+          else if (subjects.every((subject) => subject.chapters.isEmpty))
+            Container(
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: const Text('This programme uses full practice papers. Open the Practice tab to begin.'),
+            )
+          else
           ...subjects.where((subject) => subject.chapters.isNotEmpty).map(
                 (subject) => Padding(
                   padding: const EdgeInsets.only(bottom: 14),
                   child: _SubjectNotesCard(
                     subject: subject,
+                    chapters: _chaptersFor(subject),
                     initiallyExpanded: _subjectId == subject.id,
                     isCompleted: app.isChapterCompleted,
                   ),
@@ -105,6 +136,14 @@ class _LibraryScreenState extends State<LibraryScreen> {
               ),
       ],
     );
+  }
+
+  List<CurriculumChapter> _chaptersFor(CurriculumSubject subject) {
+    final query = _query.trim().toLowerCase();
+    if (query.isEmpty || '${subject.name} ${subject.description}'.toLowerCase().contains(query)) {
+      return subject.chapters;
+    }
+    return subject.chapters.where((chapter) => chapter.title.toLowerCase().contains(query)).toList();
   }
 }
 
@@ -128,9 +167,10 @@ class _LibrarySectionTitle extends StatelessWidget {
 }
 
 class _SubjectNotesCard extends StatelessWidget {
-  const _SubjectNotesCard({required this.subject, required this.initiallyExpanded, required this.isCompleted});
+  const _SubjectNotesCard({required this.subject, required this.chapters, required this.initiallyExpanded, required this.isCompleted});
 
   final CurriculumSubject subject;
+  final List<CurriculumChapter> chapters;
   final bool initiallyExpanded;
   final bool Function(String chapterId) isCompleted;
 
@@ -149,9 +189,9 @@ class _SubjectNotesCard extends StatelessWidget {
           child: Icon(subjectIcon(subject.icon), color: color),
         ),
         title: Text(subject.name, style: const TextStyle(fontWeight: FontWeight.w800)),
-        subtitle: Text('${subject.chapters.length} chapters · offline', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 11)),
+        subtitle: Text('${chapters.length} chapters · offline', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 11)),
         childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
-        children: subject.chapters
+        children: chapters
             .map(
               (chapter) => ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 8),
