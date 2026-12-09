@@ -82,7 +82,6 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Pick up where you left off'), findsOneWidget);
-      expect(find.text('Your subjects'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

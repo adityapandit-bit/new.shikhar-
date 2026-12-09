@@ -178,9 +178,12 @@ class _SubjectNotesCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final color = parseColor(subject.color);
-    return Container(
-      decoration: BoxDecoration(color: scheme.surface, borderRadius: BorderRadius.circular(20), border: Border.all(color: scheme.outlineVariant)),
-      child: ExpansionTile(
+    return Material(
+      color: scheme.surface,
+      borderRadius: BorderRadius.circular(20),
+      child: Container(
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), border: Border.all(color: scheme.outlineVariant)),
+        child: ExpansionTile(
         initiallyExpanded: initiallyExpanded,
         leading: Container(
           width: 42,
@@ -208,6 +211,7 @@ class _SubjectNotesCard extends StatelessWidget {
               ),
             )
             .toList(),
+        ),
       ),
     );
   }
