@@ -45,6 +45,7 @@
   <meta name="theme-color" content="#087F5B" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <script id="shikhar-pwa-register">
+    window.addEventListener('beforeinstallprompt', function (event) { event.preventDefault(); });
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('flutter_service_worker.js').catch(function () {});
