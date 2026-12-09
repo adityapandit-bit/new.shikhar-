@@ -81,7 +81,7 @@ Flutter 3.27 or newer is required.
 
 ```bash
 # Only needed if android/ or web/ is missing.
-flutter create --project-name shikhar --org com.shikhar --platforms=android,web .
+flutter create --project-name shikhar --org com.shikhar --platforms=android,web --no-pub .
 flutter pub get
 dart run flutter_launcher_icons
 python3 tool/configure_platforms.py

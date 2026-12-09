@@ -33,7 +33,25 @@ jobs:
           cache: true
 
       - name: Generate Android and web hosts
-        run: flutter create --project-name shikhar --org com.shikhar --platforms=android,web .
+        run: |
+          set -o pipefail
+          flutter create --project-name shikhar --org com.shikhar --platforms=android,web --no-pub . 2>&1 | tee create.log
+
+      - name: Publish platform generation output
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const output = fs.existsSync('create.log')
+              ? fs.readFileSync('create.log', 'utf8')
+              : 'Platform generation did not produce output.';
+            await github.rest.repos.createCommitComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              commit_sha: context.sha,
+              body: '### Flutter platform generation\n\n```text\n' + output.slice(-60000) + '\n```',
+            });
 
       - name: Install dependencies
         run: flutter pub get
