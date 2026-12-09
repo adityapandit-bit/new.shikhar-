@@ -61,10 +61,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Focus session'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Your subjects'), 300);
+    final listScrollable = find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first;
+    await tester.scrollUntilVisible(find.text('Your subjects'), 300, scrollable: listScrollable);
     await tester.pumpAndSettle();
     expect(find.text('Your subjects'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Milestones'), 300);
+    await tester.scrollUntilVisible(find.text('Milestones'), 300, scrollable: listScrollable);
     await tester.pumpAndSettle();
     expect(find.text('Milestones'), findsOneWidget);
     expect(tester.takeException(), isNull);

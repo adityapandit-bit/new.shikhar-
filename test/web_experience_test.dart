@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shikhar/core/curriculum/curriculum_controller.dart';
 import 'package:shikhar/core/curriculum/curriculum_models.dart';
 import 'package:shikhar/core/data/app_controller.dart';
+import 'package:shikhar/core/focus/focus_timer_controller.dart';
 import 'package:shikhar/core/theme/theme_controller.dart';
 import 'package:shikhar/core/web/pwa_install_controller.dart';
 import 'package:shikhar/features/auth/login_screen.dart';
@@ -94,6 +95,8 @@ void main() {
       await app.init();
       final theme = ThemeController();
       await theme.init();
+      final focus = FocusTimerController();
+      await focus.init();
       final curriculum = CurriculumController();
       final programme = CurriculumProgramme(definition: _programmeDefinition(), subjects: [_subject()]);
       await tester.pumpWidget(
@@ -101,6 +104,7 @@ void main() {
           providers: [
             ChangeNotifierProvider.value(value: session),
             ChangeNotifierProvider.value(value: app),
+            ChangeNotifierProvider.value(value: focus),
             ChangeNotifierProvider.value(value: theme),
             ChangeNotifierProvider.value(value: curriculum),
           ],
@@ -108,7 +112,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Pick up where you left off'), findsOneWidget);
+      expect(find.textContaining('Keep climbing'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
