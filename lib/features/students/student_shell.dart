@@ -7,6 +7,7 @@ import '../../core/data/app_controller.dart';
 import '../../core/theme/theme_controller.dart';
 import '../auth/session_controller.dart';
 import '../shared/brand_mark.dart';
+import '../shared/global_search_screen.dart';
 import '../shared/settings_screen.dart';
 import 'dashboard_screen.dart';
 import 'library_screen.dart';
@@ -55,7 +56,13 @@ class _StudentShellState extends State<StudentShell> {
   Widget build(BuildContext context) {
     final session = context.watch<SessionController>();
     final pages = [
-      DashboardScreen(programme: widget.programme, onOpenSubject: _openSubject, onResume: _resumeLearning),
+      DashboardScreen(
+        programme: widget.programme,
+        onOpenSubject: _openSubject,
+        onResume: _resumeLearning,
+        onOpenTests: () => setState(() => _index = 2),
+        onViewProgress: () => setState(() => _index = 3),
+      ),
       LibraryScreen(programme: widget.programme, initialSubjectId: _librarySubjectId),
       TestsScreen(programme: widget.programme),
       const ProgressScreen(),
@@ -73,6 +80,13 @@ class _StudentShellState extends State<StudentShell> {
         titleSpacing: wide ? 24 : 16,
         title: const Row(children: [BrandMark(compact: true), SizedBox(width: 20), Expanded(child: _ProgrammeTitle())]),
         actions: [
+          IconButton(
+            tooltip: 'Search SHIKHAR',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => GlobalSearchScreen(programme: widget.programme)),
+            ),
+            icon: const Icon(Icons.search_rounded),
+          ),
           IconButton(
             tooltip: 'Toggle theme',
             onPressed: () => context.read<ThemeController>().toggle(),

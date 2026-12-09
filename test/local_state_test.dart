@@ -92,6 +92,25 @@ void main() {
     expect(restored.todayStudyMinutes, greaterThanOrEqualTo(2));
   });
 
+  test('daily goal and focus sessions persist and count toward progress', () async {
+    final app = AppController();
+    await app.init();
+    await app.setDailyGoalMinutes(45);
+    await app.addFocusSession(25);
+
+    expect(app.dailyGoalMinutes, 45);
+    expect(app.todayFocusMinutes, 25);
+    expect(app.todayStudyMinutes, greaterThanOrEqualTo(25));
+    expect(app.dailyGoalProgress, greaterThan(0));
+    expect(app.totalXp, greaterThan(0));
+    expect(app.backupJson(), contains('focus_sessions'));
+
+    final restored = AppController();
+    await restored.init();
+    expect(restored.dailyGoalMinutes, 45);
+    expect(restored.focusSessions.single.minutes, 25);
+  });
+
   test('resources are shared locally across profiles', () async {
     SharedPreferences.setMockInitialValues({
       'shikhar_resources_v1': '[]',

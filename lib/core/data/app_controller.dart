@@ -11,6 +11,8 @@ class AppController extends ChangeNotifier {
   List<Attempt> attempts = const [];
   List<ResourceItem> resources = const [];
   Map<String, DateTime> completedChapters = {};
+  List<FocusSession> focusSessions = const [];
+  int dailyGoalMinutes = 30;
   String? _storageUserId;
 
   Future<void> init() async {
@@ -50,6 +52,21 @@ class AppController extends ChangeNotifier {
     } else {
       completedChapters.remove(chapterId);
     }
+    await _persistLocal();
+    notifyListeners();
+  }
+
+  Future<void> setDailyGoalMinutes(int minutes) async {
+    if (minutes < 10 || minutes > 120) return;
+    dailyGoalMinutes = minutes;
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.setInt('shikhar_daily_goal_${_storageUserId ?? 'offline-demo'}', minutes);
+    notifyListeners();
+  }
+
+  Future<void> addFocusSession(int minutes) async {
+    if (minutes <= 0) return;
+    focusSessions = [FocusSession(minutes: minutes, completedAt: DateTime.now()), ...focusSessions];
     await _persistLocal();
     notifyListeners();
   }
@@ -99,6 +116,8 @@ class AppController extends ChangeNotifier {
       'programme_id': selectedProgrammeId,
       'attempts': attempts.map((attempt) => attempt.toJson()).toList(),
       'completed_chapters': completedChapters.map((key, value) => MapEntry(key, value.toIso8601String())),
+      'focus_sessions': focusSessions.map((session) => session.toJson()).toList(),
+      'daily_goal_minutes': dailyGoalMinutes,
       'resources': resources.map((resource) => resource.toJson()).toList(),
     };
 
@@ -107,6 +126,7 @@ class AppController extends ChangeNotifier {
   Future<void> clearProgress() async {
     attempts = [];
     completedChapters = {};
+    focusSessions = [];
     await _persistLocal();
     notifyListeners();
   }
@@ -120,13 +140,45 @@ class AppController extends ChangeNotifier {
         .where((date) => _sameDay(date, now))
         .length *
         8;
-    return attemptMinutes + chapterMinutes;
+    final focusMinutes = focusSessions
+        .where((session) => _sameDay(session.completedAt, now))
+        .fold<int>(0, (sum, session) => sum + session.minutes);
+    return attemptMinutes + chapterMinutes + focusMinutes;
+  }
+
+  int get todayFocusMinutes {
+    final now = DateTime.now();
+    return focusSessions
+        .where((session) => _sameDay(session.completedAt, now))
+        .fold<int>(0, (sum, session) => sum + session.minutes);
+  }
+
+  double get dailyGoalProgress => dailyGoalMinutes == 0 ? 0 : (todayStudyMinutes / dailyGoalMinutes).clamp(0, 1).toDouble();
+
+  int get totalXp {
+    final attemptXp = attempts.fold<int>(0, (sum, attempt) => sum + 40 + attempt.score * 10);
+    final chapterXp = completedChapters.length * 60;
+    final focusXp = focusSessions.fold<int>(0, (sum, session) => sum + 20 + session.minutes * 2);
+    return attemptXp + chapterXp + focusXp;
+  }
+
+  int get level => (totalXp ~/ 500) + 1;
+
+  int get xpIntoLevel => totalXp % 500;
+
+  String get levelTitle {
+    if (level >= 10) return 'Summit Scholar';
+    if (level >= 7) return 'Peak Performer';
+    if (level >= 5) return 'Momentum Maker';
+    if (level >= 3) return 'Rising Thinker';
+    return 'Curious Learner';
   }
 
   int get currentStreak {
     final dates = <DateTime>{
       ...attempts.map((attempt) => DateTime(attempt.completedAt.year, attempt.completedAt.month, attempt.completedAt.day)),
       ...completedChapters.values.map((date) => DateTime(date.year, date.month, date.day)),
+      ...focusSessions.map((session) => DateTime(session.completedAt.year, session.completedAt.month, session.completedAt.day)),
     };
     var cursor = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
     if (!dates.contains(cursor)) {
@@ -165,6 +217,8 @@ class AppController extends ChangeNotifier {
     final attemptRaw = preferences.getString('shikhar_attempts_$userId');
     final resourceRaw = preferences.getString('shikhar_resources_v1');
     final chapterRaw = preferences.getString('shikhar_chapters_$userId');
+    final focusRaw = preferences.getString('shikhar_focus_sessions_$userId');
+    dailyGoalMinutes = preferences.getInt('shikhar_daily_goal_$userId') ?? 30;
     attempts = attemptRaw == null
         ? []
         : (jsonDecode(attemptRaw) as List<dynamic>)
@@ -180,6 +234,11 @@ class AppController extends ChangeNotifier {
         : (jsonDecode(chapterRaw) as Map<String, dynamic>).map(
             (key, value) => MapEntry(key, DateTime.parse(value as String)),
           );
+    focusSessions = focusRaw == null
+        ? []
+        : (jsonDecode(focusRaw) as List<dynamic>)
+            .map((item) => FocusSession.fromJson(Map<String, dynamic>.from(item as Map)))
+            .toList();
   }
 
   Future<void> _persistLocal() async {
@@ -191,7 +250,29 @@ class AppController extends ChangeNotifier {
       'shikhar_chapters_$userId',
       jsonEncode(completedChapters.map((key, value) => MapEntry(key, value.toIso8601String()))),
     );
+    await preferences.setString(
+      'shikhar_focus_sessions_$userId',
+      jsonEncode(focusSessions.map((session) => session.toJson()).toList()),
+    );
   }
 
+
   bool _sameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;
+}
+
+class FocusSession {
+  const FocusSession({required this.minutes, required this.completedAt});
+
+  final int minutes;
+  final DateTime completedAt;
+
+  factory FocusSession.fromJson(Map<String, dynamic> json) => FocusSession(
+        minutes: (json['minutes'] as num).toInt(),
+        completedAt: DateTime.parse(json['completed_at'] as String? ?? json['completedAt'] as String),
+      );
+
+  Map<String, dynamic> toJson() => {
+        'minutes': minutes,
+        'completed_at': completedAt.toUtc().toIso8601String(),
+      };
 }

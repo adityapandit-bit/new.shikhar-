@@ -129,30 +129,51 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 18),
           _SettingsSection(
+            title: 'Daily study goal',
+            children: [
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.track_changes_outlined),
+                title: const Text('Minutes per day'),
+                subtitle: Text('${app.dailyGoalMinutes} minutes · adjust this anytime'),
+              ),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [15, 30, 45, 60, 90].map((minutes) {
+                  return ChoiceChip(
+                    label: Text('$minutes min'),
+                    selected: app.dailyGoalMinutes == minutes,
+                    onSelected: (_) => app.setDailyGoalMinutes(minutes),
+                  );
+                }).toList(),
+              ),
+              const SizedBox(height: 12),
+            ],
+          ),
+          const SizedBox(height: 18),
+          _SettingsSection(
             title: 'Appearance',
             children: [
-              RadioListTile<ThemeMode>(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('System theme'),
-                subtitle: const Text('Follow the device setting'),
-                value: ThemeMode.system,
-                groupValue: theme.mode,
-                onChanged: (value) => theme.setMode(value!),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final cards = [
+                    _ThemePreviewCard(mode: ThemeMode.system, title: 'System', subtitle: 'Automatic', selected: theme.mode == ThemeMode.system, onTap: () => theme.setMode(ThemeMode.system)),
+                    _ThemePreviewCard(mode: ThemeMode.light, title: 'Light', subtitle: 'Fresh & clear', selected: theme.mode == ThemeMode.light, onTap: () => theme.setMode(ThemeMode.light)),
+                    _ThemePreviewCard(mode: ThemeMode.dark, title: 'Dark', subtitle: 'Easy on eyes', selected: theme.mode == ThemeMode.dark, onTap: () => theme.setMode(ThemeMode.dark)),
+                  ];
+                  if (constraints.maxWidth < 520) {
+                    return Column(
+                      children: cards.map((card) => Padding(padding: const EdgeInsets.only(bottom: 8), child: card)).toList(),
+                    );
+                  }
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: cards.map((card) => Expanded(child: Padding(padding: const EdgeInsets.only(right: 8), child: card))).toList(),
+                  );
+                },
               ),
-              RadioListTile<ThemeMode>(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Light'),
-                value: ThemeMode.light,
-                groupValue: theme.mode,
-                onChanged: (value) => theme.setMode(value!),
-              ),
-              RadioListTile<ThemeMode>(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Dark'),
-                value: ThemeMode.dark,
-                groupValue: theme.mode,
-                onChanged: (value) => theme.setMode(value!),
-              ),
+              const SizedBox(height: 10),
             ],
           ),
           const SizedBox(height: 18),
@@ -216,7 +237,7 @@ class SettingsScreen extends StatelessWidget {
           const Center(child: BrandMark(compact: true)),
           const SizedBox(height: 10),
           Text(
-            'Version 1.3.0 · Local-first · No AI · No external backend',
+            'Version 1.4.0 · Local-first · No AI · No external backend',
             textAlign: TextAlign.center,
             style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 11),
           ),
@@ -434,6 +455,86 @@ class SettingsScreen extends StatelessWidget {
     await context.read<AppController>().init();
     await context.read<ThemeController>().init();
     if (context.mounted) Navigator.popUntil(context, (route) => route.isFirst);
+  }
+}
+
+class _ThemePreviewCard extends StatelessWidget {
+  const _ThemePreviewCard({required this.mode, required this.title, required this.subtitle, required this.selected, required this.onTap});
+
+  final ThemeMode mode;
+  final String title;
+  final String subtitle;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final dark = mode == ThemeMode.dark;
+    return Material(
+      color: selected ? scheme.primaryContainer.withValues(alpha: 0.45) : scheme.surface,
+      borderRadius: BorderRadius.circular(15),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(15),
+        child: Container(
+          padding: const EdgeInsets.all(11),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(15),
+            border: Border.all(color: selected ? scheme.primary : scheme.outlineVariant, width: selected ? 1.5 : 1),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                height: 52,
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: dark ? const Color(0xFF101713) : const Color(0xFFF3F7F3),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: dark ? const Color(0xFF26372F) : const Color(0xFFDCE5DE)),
+                ),
+                child: mode == ThemeMode.system
+                    ? Row(
+                        children: [
+                          Expanded(child: Container(decoration: BoxDecoration(color: const Color(0xFFF3F7F3), borderRadius: BorderRadius.circular(5)))),
+                          const SizedBox(width: 3),
+                          Expanded(child: Container(decoration: BoxDecoration(color: const Color(0xFF101713), borderRadius: BorderRadius.circular(5)))),
+                        ],
+                      )
+                    : Row(
+                        children: [
+                          Container(width: 18, height: 34, decoration: BoxDecoration(color: dark ? const Color(0xFF1B2B23) : const Color(0xFF087F5B), borderRadius: BorderRadius.circular(5))),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(height: 5, width: double.infinity, decoration: BoxDecoration(color: dark ? const Color(0xFFD7E6DD) : const Color(0xFF244237), borderRadius: BorderRadius.circular(3))),
+                                const SizedBox(height: 4),
+                                Container(height: 4, width: 32, decoration: BoxDecoration(color: dark ? const Color(0xFF6C8276) : const Color(0xFF91A69A), borderRadius: BorderRadius.circular(2))),
+                                const Spacer(),
+                                Container(height: 9, width: double.infinity, decoration: BoxDecoration(color: dark ? const Color(0xFF63D8AE) : const Color(0xFF087F5B), borderRadius: BorderRadius.circular(3))),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Icon(selected ? Icons.check_circle : Icons.circle_outlined, size: 15, color: selected ? scheme.primary : scheme.outline),
+                  const SizedBox(width: 5),
+                  Text(title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 11.5)),
+                ],
+              ),
+              Text(subtitle, style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 9.5)),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 

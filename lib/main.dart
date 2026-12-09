@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'app.dart';
 import 'core/curriculum/curriculum_controller.dart';
 import 'core/data/app_controller.dart';
+import 'core/focus/focus_timer_controller.dart';
 import 'core/theme/theme_controller.dart';
 import 'core/updates/app_update_controller.dart';
 import 'core/web/pwa_install_controller.dart';
@@ -22,6 +23,9 @@ Future<void> main() async {
   if (sessionController.profile?.programmeId != null) {
     await appController.selectProgramme(sessionController.profile!.programmeId!);
   }
+
+  final focusTimerController = FocusTimerController(onComplete: appController.addFocusSession);
+  await focusTimerController.init();
 
   final pwaInstallController = PwaInstallController();
   await pwaInstallController.init();
@@ -42,6 +46,7 @@ Future<void> main() async {
         ChangeNotifierProvider.value(value: themeController),
         ChangeNotifierProvider.value(value: sessionController),
         ChangeNotifierProvider.value(value: appController),
+        ChangeNotifierProvider.value(value: focusTimerController),
         ChangeNotifierProvider.value(value: curriculumController),
         ChangeNotifierProvider.value(value: pwaInstallController),
         ChangeNotifierProvider.value(value: appUpdateController),

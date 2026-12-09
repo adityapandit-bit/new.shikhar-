@@ -11,8 +11,11 @@ SHIKHAR is a local-first Flutter app for Android and web. Notes, practice tests,
 - **600 MCQs** with answer explanations
 - **NDA:** Mathematics, General Aptitude and 3 full mock sets — each set has 20 MCQs
 - **Student experience**
+  - Premium learning dashboard with XP, levels, milestones and a daily goal ring
+  - 25/50-minute focus timer that saves completed study sessions locally
   - Programme-specific dashboard and subject library
-  - Chapter notes with completion tracking
+  - Global search across chapters, tests and shared resources
+  - Chapter notes with reading progress, adjustable text size and completion tracking
   - PDF export for notes and progress reports
   - Timed chapter tests and full NDA sets
   - Question palette, automatic submission, scoring and answer review
@@ -32,7 +35,8 @@ SHIKHAR is a local-first Flutter app for Android and web. Notes, practice tests,
   - Reset one profile's progress
   - Erase all local profiles, resources and whiteboards
 - **Design**
-  - Minimal Emerald design system and custom SHIKHAR launcher icon
+  - SHIKHAR Design System 2.0 with Manrope typography and Devanagari fallback
+  - Custom mountain artwork, premium surfaces, motion and theme previews
   - Light, dark and system themes
   - Responsive phone, tablet and desktop layouts
   - Bundled Noto Sans Devanagari font for Hindi notes and PDFs

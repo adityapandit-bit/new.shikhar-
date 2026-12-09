@@ -6,24 +6,63 @@ import '../../core/data/app_controller.dart';
 import '../../core/utils/pdf_exporter.dart';
 import '../shared/subject_icon.dart';
 
-class NoteReaderScreen extends StatelessWidget {
+class NoteReaderScreen extends StatefulWidget {
   const NoteReaderScreen({super.key, required this.subject, required this.chapter});
 
   final CurriculumSubject subject;
   final CurriculumChapter chapter;
 
   @override
+  State<NoteReaderScreen> createState() => _NoteReaderScreenState();
+}
+
+class _NoteReaderScreenState extends State<NoteReaderScreen> {
+  final _scrollController = ScrollController();
+  double _progress = 0;
+  double _textScale = 1;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_onScroll);
+  }
+
+  @override
+  void dispose() {
+    _scrollController.removeListener(_onScroll);
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _onScroll() {
+    if (!_scrollController.hasClients) return;
+    final max = _scrollController.position.maxScrollExtent;
+    final value = max <= 0 ? 1.0 : (_scrollController.offset / max).clamp(0, 1).toDouble();
+    if ((value - _progress).abs() > 0.005) setState(() => _progress = value);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final app = context.watch<AppController>();
-    final completed = app.isChapterCompleted(chapter.id);
-    WidgetsBinding.instance.addPostFrameCallback((_) => app.rememberChapter(chapter.id));
-    final color = parseColor(subject.color);
-    final chapterIndex = subject.chapters.indexWhere((item) => item.id == chapter.id);
-    final nextChapter = chapterIndex >= 0 && chapterIndex < subject.chapters.length - 1 ? subject.chapters[chapterIndex + 1] : null;
+    final completed = app.isChapterCompleted(widget.chapter.id);
+    WidgetsBinding.instance.addPostFrameCallback((_) => app.rememberChapter(widget.chapter.id));
+    final color = parseColor(widget.subject.color);
+    final scheme = Theme.of(context).colorScheme;
+    final chapterIndex = widget.subject.chapters.indexWhere((item) => item.id == widget.chapter.id);
+    final nextChapter = chapterIndex >= 0 && chapterIndex < widget.subject.chapters.length - 1 ? widget.subject.chapters[chapterIndex + 1] : null;
     return Scaffold(
       appBar: AppBar(
-        title: Text(subject.name),
+        title: Text(widget.subject.name),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(3),
+          child: LinearProgressIndicator(value: _progress, minHeight: 3, backgroundColor: scheme.surfaceContainerHighest, valueColor: AlwaysStoppedAnimation(color)),
+        ),
         actions: [
+          IconButton(
+            tooltip: 'Adjust text size',
+            onPressed: () => setState(() => _textScale = _textScale >= 1.3 ? 1.0 : _textScale + 0.15),
+            icon: const Icon(Icons.text_increase_outlined),
+          ),
           IconButton(
             tooltip: 'Export PDF',
             onPressed: () => _exportPdf(context),
@@ -32,86 +71,127 @@ class NoteReaderScreen extends StatelessWidget {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+        controller: _scrollController,
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
         children: [
           Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(color: color.withValues(alpha: 0.10), borderRadius: BorderRadius.circular(20)),
-            child: Row(
+            padding: const EdgeInsets.all(22),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(colors: [color.withValues(alpha: 0.16), color.withValues(alpha: 0.05)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(color: color.withValues(alpha: 0.16)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(color: color.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(14)),
-                  child: Icon(subjectIcon(subject.icon), color: color),
+                Row(
+                  children: [
+                    Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(color: color.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(15)),
+                      child: Icon(subjectIcon(widget.subject.icon), color: color),
+                    ),
+                    const SizedBox(width: 13),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('CHAPTER ${chapterIndex + 1} OF ${widget.subject.chapters.length}', style: TextStyle(color: color, fontSize: 9.5, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
+                          const SizedBox(height: 4),
+                          Text('${(widget.chapter.summary.split(' ').length / 200).ceil()} min read · Offline note', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 11)),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('CHAPTER ${chapterIndex + 1}', style: TextStyle(color: color, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1.2)),
-                      const SizedBox(height: 4),
-                      Text(chapter.title, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
-                    ],
-                  ),
-                ),
+                const SizedBox(height: 18),
+                Text(widget.chapter.title, style: Theme.of(context).textTheme.headlineSmall),
               ],
             ),
           ),
           const SizedBox(height: 18),
-          Text(chapter.summary, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 15, height: 1.55)),
+          Text(widget.chapter.summary, style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: scheme.onSurfaceVariant, fontSize: 15 * _textScale, height: 1.6)),
           const SizedBox(height: 24),
-          ...chapter.sections.map(
-            (section) => Container(
+          ...widget.chapter.sections.asMap().entries.map((entry) {
+            final index = entry.key;
+            final section = entry.value;
+            return Container(
               margin: const EdgeInsets.only(bottom: 14),
               padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.surface,
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
-              ),
+              decoration: BoxDecoration(color: scheme.surface, borderRadius: BorderRadius.circular(20), border: Border.all(color: scheme.outlineVariant)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.auto_awesome_outlined, size: 18, color: color),
-                      const SizedBox(width: 8),
-                      Expanded(child: Text(section.heading, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800))),
+                      Container(
+                        width: 30,
+                        height: 30,
+                        decoration: BoxDecoration(color: color.withValues(alpha: 0.11), borderRadius: BorderRadius.circular(10)),
+                        child: Center(child: Text('${index + 1}', style: TextStyle(color: color, fontWeight: FontWeight.w900, fontSize: 12))),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(child: Text(section.heading, style: Theme.of(context).textTheme.titleMedium)),
                     ],
                   ),
-                  const SizedBox(height: 10),
-                  Text(section.body, style: const TextStyle(fontSize: 14, height: 1.65)),
+                  const SizedBox(height: 13),
+                  Text(section.body, style: TextStyle(fontSize: 14 * _textScale, height: 1.7)),
                 ],
               ),
-            ),
-          ),
+            );
+          }),
           const SizedBox(height: 8),
-          FilledButton.icon(
-            style: completed ? FilledButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.secondaryContainer, foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer) : null,
-            onPressed: () => app.setChapterCompleted(chapter.id, !completed),
-            icon: Icon(completed ? Icons.check_circle : Icons.circle_outlined),
-            label: Text(completed ? 'Chapter completed' : 'Mark as completed'),
-          ),
-          if (nextChapter != null) ...[
-            const SizedBox(height: 12),
-            OutlinedButton.icon(
-              onPressed: () => Navigator.of(context).pushReplacement(
-                MaterialPageRoute(builder: (_) => NoteReaderScreen(subject: subject, chapter: nextChapter)),
-              ),
-              icon: const Icon(Icons.arrow_forward),
-              label: Text('Next: ${nextChapter.title}'),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(color: scheme.primaryContainer.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(18)),
+            child: Row(
+              children: [
+                Icon(Icons.tips_and_updates_outlined, color: scheme.primary, size: 20),
+                const SizedBox(width: 11),
+                Expanded(child: Text('Finish with a quick practice test to turn this chapter into long-term memory.', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12, height: 1.45))),
+              ],
             ),
-          ],
+          ),
         ],
+      ),
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+          decoration: BoxDecoration(color: scheme.surface.withValues(alpha: 0.96), border: Border(top: BorderSide(color: scheme.outlineVariant))),
+          child: Row(
+            children: [
+              Expanded(
+                child: FilledButton.icon(
+                  style: completed
+                      ? FilledButton.styleFrom(backgroundColor: scheme.secondaryContainer, foregroundColor: scheme.onSecondaryContainer)
+                      : null,
+                  onPressed: () => app.setChapterCompleted(widget.chapter.id, !completed),
+                  icon: Icon(completed ? Icons.check_circle : Icons.circle_outlined, size: 19),
+                  label: Text(completed ? 'Chapter completed' : 'Mark as completed'),
+                ),
+              ),
+              if (nextChapter != null) ...[
+                const SizedBox(width: 10),
+                IconButton.filledTonal(
+                  tooltip: 'Next chapter',
+                  onPressed: () => Navigator.of(context).pushReplacement(
+                    MaterialPageRoute(builder: (_) => NoteReaderScreen(subject: widget.subject, chapter: nextChapter)),
+                  ),
+                  icon: const Icon(Icons.arrow_forward_rounded),
+                ),
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }
 
   Future<void> _exportPdf(BuildContext context) async {
     try {
-      await PdfExporter.shareChapter(subject: subject, chapter: chapter);
+      await PdfExporter.shareChapter(subject: widget.subject, chapter: widget.chapter);
     } catch (exception) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not create the PDF on this device.')));

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_theme.dart';
+
 class BrandMark extends StatelessWidget {
   const BrandMark({super.key, this.compact = false, this.light = false});
 
@@ -9,30 +11,31 @@ class BrandMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final size = compact ? 38.0 : 46.0;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          width: compact ? 38 : 46,
-          height: compact ? 38 : 46,
+          width: size,
+          height: size,
           decoration: BoxDecoration(
             color: light ? Colors.white : scheme.primary,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(compact ? 12 : 14),
             boxShadow: [
               BoxShadow(
-                color: scheme.primary.withValues(alpha: 0.22),
+                color: (light ? AppColors.emerald : scheme.primary).withValues(alpha: 0.24),
                 blurRadius: 18,
                 offset: const Offset(0, 7),
               ),
             ],
           ),
-          child: Icon(
-            Icons.terrain_outlined,
-            color: light ? const Color(0xFF087F5B) : Colors.white,
-            size: compact ? 23 : 28,
+          clipBehavior: Clip.antiAlias,
+          child: Padding(
+            padding: EdgeInsets.all(compact ? 5 : 6),
+            child: Image.asset('assets/brand/app_icon.png', fit: BoxFit.contain),
           ),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: 11),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -42,8 +45,8 @@ class BrandMark extends StatelessWidget {
               style: TextStyle(
                 color: light ? Colors.white : scheme.onSurface,
                 fontWeight: FontWeight.w900,
-                fontSize: compact ? 18 : 22,
-                letterSpacing: 1.6,
+                fontSize: compact ? 17 : 21,
+                letterSpacing: 1.5,
                 height: 1,
               ),
             ),
@@ -53,9 +56,9 @@ class BrandMark extends StatelessWidget {
                 'LEARN · PRACTICE · RISE',
                 style: TextStyle(
                   color: light ? Colors.white70 : scheme.onSurfaceVariant,
-                  fontSize: 9,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.5,
+                  fontSize: 8.5,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.35,
                 ),
               ),
             ],
