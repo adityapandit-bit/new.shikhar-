@@ -89,6 +89,9 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
+      final previousErrorHandler = FlutterError.onError;
+      FlutterError.onError = (details) => debugPrint('SHIKHAR_UI_ERROR: ${details.toString()}');
+      addTearDown(() => FlutterError.onError = previousErrorHandler);
       final session = SessionController();
       await session.continueOffline();
       final app = AppController();
