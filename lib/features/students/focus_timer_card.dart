@@ -92,7 +92,7 @@ class _FocusTimerCardState extends State<FocusTimerCard> {
                     selected: {timer.selectedMinutes},
                     showSelectedIcon: false,
                     style: SegmentedButton.styleFrom(visualDensity: VisualDensity.compact),
-                    onPressed: timer.isRunning || timer.isCompleting ? null : (value) => timer.selectDuration(value!),
+                    onSelectionChanged: timer.isRunning || timer.isCompleting ? null : (selection) => timer.selectDuration(selection.first),
                   ),
                   const SizedBox(height: 10),
                   FilledButton.icon(
