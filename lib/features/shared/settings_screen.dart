@@ -8,6 +8,7 @@ import '../../core/data/app_controller.dart';
 import '../../core/theme/theme_controller.dart';
 import '../../core/utils/file_export.dart';
 import '../../core/utils/pdf_exporter.dart';
+import '../../core/updates/app_update_controller.dart';
 import '../../core/web/pwa_install_controller.dart';
 import '../auth/session_controller.dart';
 import 'brand_mark.dart';
@@ -22,6 +23,7 @@ class SettingsScreen extends StatelessWidget {
     final theme = context.watch<ThemeController>();
     final programme = context.watch<CurriculumController>().programme;
     final install = context.watch<PwaInstallController>();
+    final update = context.watch<AppUpdateController>();
     final profile = session.profile;
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
@@ -89,6 +91,29 @@ class SettingsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
           ],
+          if (update.isSupported)
+            _SettingsSection(
+              title: 'App updates',
+              children: [
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: update.isChecking
+                      ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2))
+                      : const Icon(Icons.system_update_alt_outlined),
+                  title: Text(update.availableUpdate == null ? 'Check for updates' : 'SHIKHAR ${update.availableUpdate!.version} available'),
+                  subtitle: Text(
+                    update.isChecking
+                        ? 'Checking GitHub for the latest release…'
+                        : update.availableUpdate != null
+                            ? 'Tap to download and install inside the app'
+                            : 'Installed version ${update.currentVersion}',
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: update.isChecking || update.isDownloading || update.isInstalling ? null : () => _checkOrInstallUpdate(context),
+                ),
+              ],
+            ),
+          if (update.isSupported) const SizedBox(height: 18),
           _SettingsSection(
             title: 'Programme',
             children: [
@@ -308,6 +333,23 @@ class SettingsScreen extends StatelessWidget {
     if (confirmed == true && context.mounted) {
       await context.read<SessionController>().clearProgramme();
       if (context.mounted) Navigator.popUntil(context, (route) => route.isFirst);
+    }
+  }
+
+  Future<void> _checkOrInstallUpdate(BuildContext context) async {
+    final controller = context.read<AppUpdateController>();
+    if (controller.availableUpdate != null) {
+      controller.showAgain();
+      return;
+    }
+    await controller.checkForUpdate(force: true);
+    if (!context.mounted) return;
+    if (controller.availableUpdate != null) {
+      controller.showAgain();
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(controller.error ?? 'You are already using the latest version.')),
+      );
     }
   }
 

@@ -17,6 +17,10 @@ permissions:
   issues: write
   pull-requests: write
 
+concurrency:
+  group: shikhar-flutter-ci
+  cancel-in-progress: false
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -36,6 +40,30 @@ jobs:
         with:
           channel: stable
           cache: true
+
+      - name: Restore SHIKHAR signing key
+        id: signing-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            /tmp/shikhar-release.jks
+            /tmp/shikhar-keystore-password
+          key: shikhar-signing-key-v1
+
+      - name: Create SHIKHAR signing key
+        if: steps.signing-cache.outputs.cache-hit != 'true'
+        run: |
+          umask 077
+          openssl rand -base64 32 > /tmp/shikhar-keystore-password
+          keytool -genkeypair \
+            -keystore /tmp/shikhar-release.jks \
+            -storepass "$(cat /tmp/shikhar-keystore-password)" \
+            -keypass "$(cat /tmp/shikhar-keystore-password)" \
+            -alias shikhar \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=SHIKHAR, OU=Mobile, O=SHIKHAR, L=Indore, ST=Madhya Pradesh, C=IN"
 
       - name: Generate Android and web hosts
         run: |
@@ -137,6 +165,8 @@ jobs:
       - name: Build Android APK
         run: |
           set -o pipefail
+          export SHIKHAR_KEYSTORE=/tmp/shikhar-release.jks
+          export SHIKHAR_KEYSTORE_PASSWORD="$(cat /tmp/shikhar-keystore-password)"
           flutter build apk --release 2>&1 | tee apk.log
 
       - name: Publish APK build output
@@ -182,9 +212,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="v1.3.0"
+          version="$(sed -n 's/^version: \([0-9]*\.[0-9]*\.[0-9]*\).*/\1/p' pubspec.yaml | head -1)"
+          tag="v${version}"
+          notes="Local-first SHIKHAR build with CBSE 6–10 and NDA offline learning, teacher whiteboard, admin resources, progress reports and automatic in-app APK updates."
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" build/app/outputs/flutter-apk/app-release.apk build/SHIKHAR-web.zip --clobber
           else
-            gh release create "$tag" build/app/outputs/flutter-apk/app-release.apk build/SHIKHAR-web.zip --title "SHIKHAR v1.3.0" --notes "Local-first SHIKHAR build with CBSE 6–10 and NDA offline learning, teacher whiteboard, admin resources and progress reports."
+            gh release create "$tag" build/app/outputs/flutter-apk/app-release.apk build/SHIKHAR-web.zip --title "SHIKHAR $tag" --notes "$notes"
           fi

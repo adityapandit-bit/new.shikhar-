@@ -5,6 +5,7 @@ import 'app.dart';
 import 'core/curriculum/curriculum_controller.dart';
 import 'core/data/app_controller.dart';
 import 'core/theme/theme_controller.dart';
+import 'core/updates/app_update_controller.dart';
 import 'core/web/pwa_install_controller.dart';
 import 'features/auth/session_controller.dart';
 
@@ -25,6 +26,9 @@ Future<void> main() async {
   final pwaInstallController = PwaInstallController();
   await pwaInstallController.init();
 
+  final appUpdateController = AppUpdateController();
+  await appUpdateController.init();
+
   final curriculumController = CurriculumController();
   await curriculumController.loadManifest();
   final programmeId = sessionController.profile?.programmeId;
@@ -40,6 +44,7 @@ Future<void> main() async {
         ChangeNotifierProvider.value(value: appController),
         ChangeNotifierProvider.value(value: curriculumController),
         ChangeNotifierProvider.value(value: pwaInstallController),
+        ChangeNotifierProvider.value(value: appUpdateController),
       ],
       child: const ShikharApp(),
     ),
