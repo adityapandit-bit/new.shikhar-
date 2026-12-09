@@ -111,8 +111,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      story,
-                      const SizedBox(height: 32),
+                      const _MobileIntro(),
+                      const SizedBox(height: 28),
                       if (_showAuth) SizedBox(width: 430, child: form) else _GuestEntry(onStart: () => session.continueOffline()),
                       const SizedBox(height: 14),
                       Center(
@@ -128,6 +128,31 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _MobileIntro extends StatelessWidget {
+  const _MobileIntro();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(colors: [Color(0xFF064E3B), Color(0xFF087F5B)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const BrandMark(light: true, compact: true),
+          const SizedBox(height: 22),
+          const Text('Your next chapter starts here.', style: TextStyle(color: Colors.white, fontSize: 25, height: 1.15, fontWeight: FontWeight.w900, letterSpacing: -0.7)),
+          const SizedBox(height: 9),
+          Text('CBSE 6–10 and NDA · Notes, practice and progress in one focused place.', style: TextStyle(color: Colors.white.withValues(alpha: 0.78), height: 1.45)),
+        ],
       ),
     );
   }
