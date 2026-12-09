@@ -12,16 +12,16 @@
       "summary": "Class 9 Mathematics: Number Systems. Focus on definitions, worked examples and exam-style application.",
       "sections": [
         {
-          "heading": "Chapter snapshot",
-          "body": "Number Systems builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+          "heading": "Key concepts",
+          "body": "Number Systems: Mathematics\n\n• 0.75 = 3/4, a ratio of integers.\n• 2² − 5(2) + 6 = 4 − 10 + 6 = 0.\n• Distance = √((5−2)² + (7−3)²) = √25 = 5."
         },
         {
-          "heading": "Concept notes",
-          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+          "heading": "Worked examples",
+          "body": "1. Which is a rational number?\nAnswer: 0.75\nWhy: 0.75 = 3/4, a ratio of integers.\n\n2. If p(x) = x² − 5x + 6, find p(2).\nAnswer: 0\nWhy: 2² − 5(2) + 6 = 4 − 10 + 6 = 0.\n\n3. What is the distance between (2, 3) and (5, 7)?\nAnswer: 5\nWhy: Distance = √((5−2)² + (7−3)²) = √25 = 5.\n\n4. The point (0, 5) lies on which axis?\nAnswer: y-axis\nWhy: Its x-coordinate is 0, so it lies on the y-axis.\n\n5. Solve x + 2y = 7 and x − y = 2. Find x.\nAnswer: 3\nWhy: Subtract equations: 3y = 5 is wrong; instead x = y + 2, so 3y + 2 = 7, y = 5/3, x = 11/3. Use integer version: x + 2y = 8 and x − y = 2 gives x = 4."
         },
         {
           "heading": "Exam focus",
-          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+          "body": "Cover the answers and re-solve each example. For incorrect attempts, write the exact step where your method diverged, then retry the chapter test after revision."
         }
       ]
     },
@@ -31,16 +31,16 @@
       "summary": "Class 9 Mathematics: Polynomials. Focus on definitions, worked examples and exam-style application.",
       "sections": [
         {
-          "heading": "Chapter snapshot",
-          "body": "Polynomials builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+          "heading": "Key concepts",
+          "body": "Polynomials: Mathematics\n\n• Areas of similar figures are in the square of the side ratio: 4:9.\n• The angle in a semicircle is a right angle.\n• CSA = 2πrh = 2 × (22/7) × 7 × 10 = 440 cm²."
         },
         {
-          "heading": "Concept notes",
-          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+          "heading": "Worked examples",
+          "body": "1. Two similar triangles have corresponding sides in ratio 2:3. Their areas are in ratio:\nAnswer: 4:9\nWhy: Areas of similar figures are in the square of the side ratio: 4:9.\n\n2. The angle subtended by a diameter at the circumference is:\nAnswer: 90°\nWhy: The angle in a semicircle is a right angle.\n\n3. Find the curved surface area of a cylinder with r = 7 cm and h = 10 cm using π = 22/7.\nAnswer: 440 cm²\nWhy: CSA = 2πrh = 2 × (22/7) × 7 × 10 = 440 cm².\n\n4. The mean of 2, 4, 6, 8 and x is 6. Find x.\nAnswer: 10\nWhy: Sum = 30; known sum = 20; x = 10.\n\n5. The probability of getting a prime number on a fair die is:\nAnswer: 1/2\nWhy: Primes on a die are 2, 3 and 5: 3/6 = 1/2."
         },
         {
           "heading": "Exam focus",
-          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+          "body": "Cover the answers and re-solve each example. For incorrect attempts, write the exact step where your method diverged, then retry the chapter test after revision."
         }
       ]
     },
@@ -50,16 +50,16 @@
       "summary": "Class 9 Mathematics: Coordinate Geometry. Focus on definitions, worked examples and exam-style application.",
       "sections": [
         {
-          "heading": "Chapter snapshot",
-          "body": "Coordinate Geometry builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+          "heading": "Key concepts",
+          "body": "Coordinate Geometry: Mathematics\n\n• Multiply by √2/√2: √2/2.\n• x² − 1 = (x − 1)(x + 1), so remainder is 0.\n• 2² + (−3)² = 4 + 9 = 13."
         },
         {
-          "heading": "Concept notes",
-          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+          "heading": "Worked examples",
+          "body": "1. Rationalise 1/√2.\nAnswer: √2/2\nWhy: Multiply by √2/√2: √2/2.\n\n2. What is the remainder when x² − 1 is divided by x − 1?\nAnswer: 0\nWhy: x² − 1 = (x − 1)(x + 1), so remainder is 0.\n\n3. If x = 2 and y = −3, find x² + y².\nAnswer: 13\nWhy: 2² + (−3)² = 4 + 9 = 13.\n\n4. What is the coordinate of the midpoint of (2, 4) and (6, 8)?\nAnswer: (4, 6)\nWhy: Midpoint = ((2+6)/2, (4+8)/2) = (4, 6).\n\n5. A chord of length 16 cm is at distance 6 cm from the centre. Find the radius.\nAnswer: 10 cm\nWhy: Half chord = 8; r = √(8² + 6²) = 10 cm."
         },
         {
           "heading": "Exam focus",
-          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+          "body": "Cover the answers and re-solve each example. For incorrect attempts, write the exact step where your method diverged, then retry the chapter test after revision."
         }
       ]
     },
@@ -69,16 +69,16 @@
       "summary": "Class 9 Mathematics: Triangles. Focus on definitions, worked examples and exam-style application.",
       "sections": [
         {
-          "heading": "Chapter snapshot",
-          "body": "Triangles builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+          "heading": "Key concepts",
+          "body": "Triangles: Mathematics\n\n• V = (1/3)πr²h = (1/3) × (22/7) × 9 × 7 = 66 cm³.\n• The middle value is 7.\n• 3 appears most frequently."
         },
         {
-          "heading": "Concept notes",
-          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+          "heading": "Worked examples",
+          "body": "1. The volume of a cone with r = 3 cm and h = 7 cm is (π = 22/7):\nAnswer: 66 cm³\nWhy: V = (1/3)πr²h = (1/3) × (22/7) × 9 × 7 = 66 cm³.\n\n2. Find the median of 3, 5, 7, 9 and 11.\nAnswer: 7\nWhy: The middle value is 7.\n\n3. What is the mode of 2, 3, 4, 3, 5 and 3?\nAnswer: 3\nWhy: 3 appears most frequently.\n\n4. A card is drawn from 1 to 20. Probability it is divisible by 5?\nAnswer: 1/5\nWhy: 5, 10, 15 and 20 are favourable: 4/20 = 1/5.\n\n5. What is the value of (16)^(3/4)?\nAnswer: 8\nWhy: 16^(1/4) = 2; 2³ = 8."
         },
         {
           "heading": "Exam focus",
-          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+          "body": "Cover the answers and re-solve each example. For incorrect attempts, write the exact step where your method diverged, then retry the chapter test after revision."
         }
       ]
     }

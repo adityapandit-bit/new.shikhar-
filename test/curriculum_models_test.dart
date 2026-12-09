@@ -53,6 +53,22 @@ void main() {
       expect(subject.tests.every((test) => test.durationMinutes == 10), isTrue);
     });
 
+    test('chapter notes include substantive worked examples', () {
+      final files = Directory('assets/curriculum/packs')
+          .listSync()
+          .whereType<File>()
+          .where((file) => file.path.endsWith('.json'))
+          .toList();
+      for (final file in files) {
+        final subject = CurriculumSubject.fromJson(jsonDecode(file.readAsStringSync()) as Map<String, dynamic>);
+        for (final chapter in subject.chapters) {
+          expect(chapter.sections, hasLength(3), reason: chapter.id);
+          expect(chapter.sections[1].body.length, greaterThan(200), reason: chapter.id);
+          expect(chapter.sections[1].body, contains('Answer:'), reason: chapter.id);
+        }
+      }
+    });
+
     test('NDA contains five full 20-question sets', () {
       final files = Directory('assets/curriculum/packs')
           .listSync()

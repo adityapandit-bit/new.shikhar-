@@ -13,16 +13,16 @@
       "summary": "NDA Mathematics: Arithmetic. Accuracy and speed matter—review the method after every set.",
       "sections": [
         {
-          "heading": "Strategy",
-          "body": "Start with familiar questions, keep a steady pace and return to difficult items only after completing the paper."
+          "heading": "Key concepts",
+          "body": "Arithmetic: Mathematics\n\n• Speed = distance/time = 240/4 = 60 km/h.\n• Number = 48 × 100/20 = 240.\n• Difference in parts = 2; one part = 12; larger = 5×12 = 60."
         },
         {
-          "heading": "Concept review",
-          "body": "Maintain a short formula or fact sheet. Revise it in spaced intervals rather than one long session."
+          "heading": "Worked examples",
+          "body": "1. A train covers 240 km in 4 hours. What is its average speed?\nAnswer: 60 km/h\nWhy: Speed = distance/time = 240/4 = 60 km/h.\n\n2. If 20% of a number is 48, what is the number?\nAnswer: 240\nWhy: Number = 48 × 100/20 = 240.\n\n3. The ratio of two numbers is 3:5 and their difference is 24. Find the larger number.\nAnswer: 60\nWhy: Difference in parts = 2; one part = 12; larger = 5×12 = 60.\n\n4. What is the simple interest on ₹8,000 at 6% per annum for 3 years?\nAnswer: ₹1,440\nWhy: SI = 8000×6×3/100 = ₹1,440.\n\n5. Solve 3x − 7 = 2x + 5.\nAnswer: x = 12\nWhy: 3x − 2x = 5 + 7, so x = 12."
         },
         {
-          "heading": "After the test",
-          "body": "Classify errors as conceptual, calculation or reading mistakes. Reattempt only the wrong questions after a day."
+          "heading": "Exam focus",
+          "body": "Cover the answers and re-solve each example. For incorrect attempts, write the exact step where your method diverged, then retry the chapter test after revision."
         }
       ]
     },
@@ -32,16 +32,16 @@
       "summary": "NDA Mathematics: Algebra. Accuracy and speed matter—review the method after every set.",
       "sections": [
         {
-          "heading": "Strategy",
-          "body": "Start with familiar questions, keep a steady pace and return to difficult items only after completing the paper."
+          "heading": "Key concepts",
+          "body": "Algebra: Mathematics\n\n• (x−2)(x−3)=0.\n• a=4, d=5; a₁₂ = 4 + 11×5 = 59.\n• Area = (√3/4)×8² = 16√3 cm²."
         },
         {
-          "heading": "Concept review",
-          "body": "Maintain a short formula or fact sheet. Revise it in spaced intervals rather than one long session."
+          "heading": "Worked examples",
+          "body": "1. The roots of x² − 5x + 6 = 0 are:\nAnswer: 2, 3\nWhy: (x−2)(x−3)=0.\n\n2. Find the 12th term of 4, 9, 14, …\nAnswer: 59\nWhy: a=4, d=5; a₁₂ = 4 + 11×5 = 59.\n\n3. What is the area of an equilateral triangle of side 8 cm?\nAnswer: 16√3 cm²\nWhy: Area = (√3/4)×8² = 16√3 cm².\n\n4. A circle has radius 7 cm. Find its circumference using π = 22/7.\nAnswer: 44 cm\nWhy: Circumference = 2πr = 2×22/7×7 = 44 cm.\n\n5. If sin θ = 1/2 and θ is acute, find θ.\nAnswer: 30°\nWhy: sin 30° = 1/2."
         },
         {
-          "heading": "After the test",
-          "body": "Classify errors as conceptual, calculation or reading mistakes. Reattempt only the wrong questions after a day."
+          "heading": "Exam focus",
+          "body": "Cover the answers and re-solve each example. For incorrect attempts, write the exact step where your method diverged, then retry the chapter test after revision."
         }
       ]
     },
@@ -51,16 +51,16 @@
       "summary": "NDA Mathematics: Geometry. Accuracy and speed matter—review the method after every set.",
       "sections": [
         {
-          "heading": "Strategy",
-          "body": "Start with familiar questions, keep a steady pace and return to difficult items only after completing the paper."
+          "heading": "Key concepts",
+          "body": "Geometry: Mathematics\n\n• cos60=1/2 and sin30=1/2; sum=1.\n• There are 4 kings in 52 cards: 4/52 = 1/13.\n• Six favourable pairs out of 36: 6/36 = 1/6."
         },
         {
-          "heading": "Concept review",
-          "body": "Maintain a short formula or fact sheet. Revise it in spaced intervals rather than one long session."
+          "heading": "Worked examples",
+          "body": "1. What is cos 60° + sin 30°?\nAnswer: 1\nWhy: cos60=1/2 and sin30=1/2; sum=1.\n\n2. The probability of drawing a king from a standard deck is:\nAnswer: 1/13\nWhy: There are 4 kings in 52 cards: 4/52 = 1/13.\n\n3. Two dice are thrown. Probability that the sum is 7?\nAnswer: 1/6\nWhy: Six favourable pairs out of 36: 6/36 = 1/6.\n\n4. What is the mean of 12, 18, 24, 30 and 36?\nAnswer: 24\nWhy: Sum = 120; mean = 120/5 = 24.\n\n5. What is the median of 7, 12, 4, 18 and 10?\nAnswer: 10\nWhy: Ordered: 4, 7, 10, 12, 18; median = 10."
         },
         {
-          "heading": "After the test",
-          "body": "Classify errors as conceptual, calculation or reading mistakes. Reattempt only the wrong questions after a day."
+          "heading": "Exam focus",
+          "body": "Cover the answers and re-solve each example. For incorrect attempts, write the exact step where your method diverged, then retry the chapter test after revision."
         }
       ]
     },
@@ -70,16 +70,16 @@
       "summary": "NDA Mathematics: Trigonometry & Statistics. Accuracy and speed matter—review the method after every set.",
       "sections": [
         {
-          "heading": "Strategy",
-          "body": "Start with familiar questions, keep a steady pace and return to difficult items only after completing the paper."
+          "heading": "Key concepts",
+          "body": "Trigonometry & Statistics: Mathematics\n\n• 5 appears three times.\n• V = πr²h = 22/7×9×7 = 198 cm³.\n• Area = d²/2 = 100/2 = 50 cm²."
         },
         {
-          "heading": "Concept review",
-          "body": "Maintain a short formula or fact sheet. Revise it in spaced intervals rather than one long session."
+          "heading": "Worked examples",
+          "body": "1. What is the mode of 3, 5, 4, 5, 6 and 5?\nAnswer: 5\nWhy: 5 appears three times.\n\n2. A cylinder has radius 3 cm and height 7 cm. Find its volume using π = 22/7.\nAnswer: 198 cm³\nWhy: V = πr²h = 22/7×9×7 = 198 cm³.\n\n3. The diagonal of a square is 10 cm. Find its area.\nAnswer: 50 cm²\nWhy: Area = d²/2 = 100/2 = 50 cm².\n\n4. What is the logarithm base 2 of 64?\nAnswer: 6\nWhy: 2⁶ = 64.\n\n5. A sum doubles in 8 years at simple interest. What is the annual rate?\nAnswer: 12.5%\nWhy: Interest equals principal in 8 years; rate = 100/8 = 12.5%."
         },
         {
-          "heading": "After the test",
-          "body": "Classify errors as conceptual, calculation or reading mistakes. Reattempt only the wrong questions after a day."
+          "heading": "Exam focus",
+          "body": "Cover the answers and re-solve each example. For incorrect attempts, write the exact step where your method diverged, then retry the chapter test after revision."
         }
       ]
     }
@@ -157,7 +157,7 @@
     },
     {
       "id": "nda-mathematics-q-06",
-      "chapterId": "nda-mathematics-ch-1",
+      "chapterId": "nda-mathematics-ch-2",
       "prompt": "The roots of x² − 5x + 6 = 0 are:",
       "options": [
         "1, 6",
@@ -171,7 +171,7 @@
     },
     {
       "id": "nda-mathematics-q-07",
-      "chapterId": "nda-mathematics-ch-1",
+      "chapterId": "nda-mathematics-ch-2",
       "prompt": "Find the 12th term of 4, 9, 14, …",
       "options": [
         "54",
@@ -185,7 +185,7 @@
     },
     {
       "id": "nda-mathematics-q-08",
-      "chapterId": "nda-mathematics-ch-1",
+      "chapterId": "nda-mathematics-ch-2",
       "prompt": "What is the area of an equilateral triangle of side 8 cm?",
       "options": [
         "16√3 cm²",
@@ -199,7 +199,7 @@
     },
     {
       "id": "nda-mathematics-q-09",
-      "chapterId": "nda-mathematics-ch-1",
+      "chapterId": "nda-mathematics-ch-2",
       "prompt": "A circle has radius 7 cm. Find its circumference using π = 22/7.",
       "options": [
         "22 cm",
@@ -213,7 +213,7 @@
     },
     {
       "id": "nda-mathematics-q-10",
-      "chapterId": "nda-mathematics-ch-1",
+      "chapterId": "nda-mathematics-ch-2",
       "prompt": "If sin θ = 1/2 and θ is acute, find θ.",
       "options": [
         "30°",
@@ -227,7 +227,7 @@
     },
     {
       "id": "nda-mathematics-q-11",
-      "chapterId": "nda-mathematics-ch-1",
+      "chapterId": "nda-mathematics-ch-3",
       "prompt": "What is cos 60° + sin 30°?",
       "options": [
         "0",
@@ -241,7 +241,7 @@
     },
     {
       "id": "nda-mathematics-q-12",
-      "chapterId": "nda-mathematics-ch-1",
+      "chapterId": "nda-mathematics-ch-3",
       "prompt": "The probability of drawing a king from a standard deck is:",
       "options": [
         "1/13",
@@ -255,7 +255,7 @@
     },
     {
       "id": "nda-mathematics-q-13",
-      "chapterId": "nda-mathematics-ch-1",
+      "chapterId": "nda-mathematics-ch-3",
       "prompt": "Two dice are thrown. Probability that the sum is 7?",
       "options": [
         "1/6",
@@ -269,7 +269,7 @@
     },
     {
       "id": "nda-mathematics-q-14",
-      "chapterId": "nda-mathematics-ch-1",
+      "chapterId": "nda-mathematics-ch-3",
       "prompt": "What is the mean of 12, 18, 24, 30 and 36?",
       "options": [
         "20",
@@ -283,7 +283,7 @@
     },
     {
       "id": "nda-mathematics-q-15",
-      "chapterId": "nda-mathematics-ch-1",
+      "chapterId": "nda-mathematics-ch-3",
       "prompt": "What is the median of 7, 12, 4, 18 and 10?",
       "options": [
         "7",
@@ -297,7 +297,7 @@
     },
     {
       "id": "nda-mathematics-q-16",
-      "chapterId": "nda-mathematics-ch-1",
+      "chapterId": "nda-mathematics-ch-4",
       "prompt": "What is the mode of 3, 5, 4, 5, 6 and 5?",
       "options": [
         "3",
@@ -311,7 +311,7 @@
     },
     {
       "id": "nda-mathematics-q-17",
-      "chapterId": "nda-mathematics-ch-1",
+      "chapterId": "nda-mathematics-ch-4",
       "prompt": "A cylinder has radius 3 cm and height 7 cm. Find its volume using π = 22/7.",
       "options": [
         "66 cm³",
@@ -325,7 +325,7 @@
     },
     {
       "id": "nda-mathematics-q-18",
-      "chapterId": "nda-mathematics-ch-1",
+      "chapterId": "nda-mathematics-ch-4",
       "prompt": "The diagonal of a square is 10 cm. Find its area.",
       "options": [
         "25 cm²",
@@ -339,7 +339,7 @@
     },
     {
       "id": "nda-mathematics-q-19",
-      "chapterId": "nda-mathematics-ch-1",
+      "chapterId": "nda-mathematics-ch-4",
       "prompt": "What is the logarithm base 2 of 64?",
       "options": [
         "4",
@@ -353,7 +353,7 @@
     },
     {
       "id": "nda-mathematics-q-20",
-      "chapterId": "nda-mathematics-ch-1",
+      "chapterId": "nda-mathematics-ch-4",
       "prompt": "A sum doubles in 8 years at simple interest. What is the annual rate?",
       "options": [
         "10%",

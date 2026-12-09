@@ -12,16 +12,16 @@
       "summary": "Class 10 Mathematics: Real Numbers. Focus on definitions, worked examples and exam-style application.",
       "sections": [
         {
-          "heading": "Chapter snapshot",
-          "body": "Real Numbers builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+          "heading": "Key concepts",
+          "body": "Real Numbers: Mathematics\n\n• 404 = 4 × 96 + 20; 96 = 4 × 20 + 16; 20 = 1 × 16 + 4; HCF = 4.\n• Substitute x=3: 9 + 3k + 12 = 0, so 3k = −21 and k = −7.\n• Distance = √(3² + 4²) = 5."
         },
         {
-          "heading": "Concept notes",
-          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+          "heading": "Worked examples",
+          "body": "1. What is the HCF of 96 and 404?\nAnswer: 4\nWhy: 404 = 4 × 96 + 20; 96 = 4 × 20 + 16; 20 = 1 × 16 + 4; HCF = 4.\n\n2. If one root of x² + kx + 12 = 0 is 3, find k.\nAnswer: −7\nWhy: Substitute x=3: 9 + 3k + 12 = 0, so 3k = −21 and k = −7.\n\n3. Find the distance between (1, 2) and (4, 6).\nAnswer: 5\nWhy: Distance = √(3² + 4²) = 5.\n\n4. Solve 2x + 3y = 12 and x − y = 1. Find x.\nAnswer: 3\nWhy: x = y + 1. Then 2y + 2 + 3y = 12, y = 2 and x = 3.\n\n5. The roots of x² − 7x + 12 = 0 are:\nAnswer: 3 and 4\nWhy: (x − 3)(x − 4) = 0."
         },
         {
           "heading": "Exam focus",
-          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+          "body": "Cover the answers and re-solve each example. For incorrect attempts, write the exact step where your method diverged, then retry the chapter test after revision."
         }
       ]
     },
@@ -31,16 +31,16 @@
       "summary": "Class 10 Mathematics: Polynomials. Focus on definitions, worked examples and exam-style application.",
       "sections": [
         {
-          "heading": "Chapter snapshot",
-          "body": "Polynomials builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+          "heading": "Key concepts",
+          "body": "Polynomials: Mathematics\n\n• a = 3, d = 4; a₁₀ = 3 + 9×4 = 39.\n• The tangent is perpendicular to the radius.\n• cos θ = √(1 − 9/25) = 4/5."
         },
         {
-          "heading": "Concept notes",
-          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+          "heading": "Worked examples",
+          "body": "1. Find the 10th term of 3, 7, 11, …\nAnswer: 39\nWhy: a = 3, d = 4; a₁₀ = 3 + 9×4 = 39.\n\n2. A tangent to a circle is ______ to the radius at the point of contact.\nAnswer: perpendicular\nWhy: The tangent is perpendicular to the radius.\n\n3. If sin θ = 3/5 and θ is acute, find cos θ.\nAnswer: 4/5\nWhy: cos θ = √(1 − 9/25) = 4/5.\n\n4. What is tan 45°?\nAnswer: 1\nWhy: tan 45° = 1.\n\n5. The mean of 10 observations is 20. If one observation 30 is replaced by 50, find the new mean.\nAnswer: 22\nWhy: Total increases by 20; new total = 220; mean = 22."
         },
         {
           "heading": "Exam focus",
-          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+          "body": "Cover the answers and re-solve each example. For incorrect attempts, write the exact step where your method diverged, then retry the chapter test after revision."
         }
       ]
     },
@@ -50,16 +50,16 @@
       "summary": "Class 10 Mathematics: Pair of Linear Equations. Focus on definitions, worked examples and exam-style application.",
       "sections": [
         {
-          "heading": "Chapter snapshot",
-          "body": "Pair of Linear Equations builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+          "heading": "Key concepts",
+          "body": "Pair of Linear Equations: Mathematics\n\n• HT and TH are favourable out of 4 outcomes: 2/4 = 1/2.\n• Area = (60/360) × (22/7) × 49 = 77/3 cm².\n• D = b² − 4ac = 16 − 16 = 0."
         },
         {
-          "heading": "Concept notes",
-          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+          "heading": "Worked examples",
+          "body": "1. The probability of getting exactly one head in two tosses of a fair coin is:\nAnswer: 1/2\nWhy: HT and TH are favourable out of 4 outcomes: 2/4 = 1/2.\n\n2. Find the area of a sector of radius 7 cm and angle 60° using π = 22/7.\nAnswer: 77/3 cm²\nWhy: Area = (60/360) × (22/7) × 49 = 77/3 cm².\n\n3. What is the discriminant of x² − 4x + 4 = 0?\nAnswer: 0\nWhy: D = b² − 4ac = 16 − 16 = 0.\n\n4. How many terms are in 5, 9, 13, …, 77?\nAnswer: 19\nWhy: aₙ = 5 + (n−1)4 = 77; n−1 = 18; n = 19.\n\n5. The volume of a sphere of radius 3 cm is (π = 22/7):\nAnswer: 36π cm³\nWhy: V = (4/3)πr³ = (4/3)π×27 = 36π cm³."
         },
         {
           "heading": "Exam focus",
-          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+          "body": "Cover the answers and re-solve each example. For incorrect attempts, write the exact step where your method diverged, then retry the chapter test after revision."
         }
       ]
     },
@@ -69,16 +69,16 @@
       "summary": "Class 10 Mathematics: Quadratic Equations. Focus on definitions, worked examples and exam-style application.",
       "sections": [
         {
-          "heading": "Chapter snapshot",
-          "body": "Quadratic Equations builds the core Mathematics ideas needed for this programme. Read the summary, then connect each definition to one everyday example."
+          "heading": "Key concepts",
+          "body": "Quadratic Equations: Mathematics\n\n• For external tangency, distance = sum of radii = 8 cm.\n• Median = (9 + 10)/2 = 9.5.\n• 3 occurs three times."
         },
         {
-          "heading": "Concept notes",
-          "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."
+          "heading": "Worked examples",
+          "body": "1. Two circles of radii 5 cm and 3 cm touch externally. Find the distance between centres.\nAnswer: 8 cm\nWhy: For external tangency, distance = sum of radii = 8 cm.\n\n2. What is the median of 6, 8, 9, 10, 12 and 14?\nAnswer: 9.5\nWhy: Median = (9 + 10)/2 = 9.5.\n\n3. The mode of 2, 3, 4, 3, 5 and 3 is:\nAnswer: 3\nWhy: 3 occurs three times.\n\n4. A bag has 4 red and 6 blue balls. Probability of a red ball?\nAnswer: 2/5\nWhy: 4 red out of 10 total = 2/5.\n\n5. What is the value of cos² 30° − sin² 30°?\nAnswer: 1/2\nWhy: cos²30 = 3/4 and sin²30 = 1/4; difference = 1/2."
         },
         {
           "heading": "Exam focus",
-          "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."
+          "body": "Cover the answers and re-solve each example. For incorrect attempts, write the exact step where your method diverged, then retry the chapter test after revision."
         }
       ]
     }

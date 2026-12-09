@@ -332,18 +332,23 @@ NDA_GAT = [
 ]
 
 
-def sections_for(subject_key, chapter, chapter_index):
-    subject_name = SUBJECTS[subject_key][0]
+def sections_for(subject_key, chapter, questions):
+    subject_name = SUBJECTS.get(subject_key, (subject_key.title(), "", "", ""))[0]
+    concepts = "\n".join(f"• {item['explanation']}" for item in questions[:3])
+    examples = "\n\n".join(
+        f"{index + 1}. {item['prompt']}\nAnswer: {item['options'][item['correctIndex']]}\nWhy: {item['explanation']}"
+        for index, item in enumerate(questions)
+    )
     if subject_key == "hindi":
         return [
-            {"heading": "अध्याय का सार", "body": f"{chapter} से जुड़े मूल भाव और नियमों को सरल शब्दों में समझें। प्रत्येक उदाहरण को ध्यान से पढ़ें और नियम का अनुप्रयोग करें।"},
-            {"heading": "मुख्य नियम", "body": "इस अध्याय में प्रयुक्त शब्दों, संरचना और नियमों को नोट्स में लिखें। उदाहरण बनाकर अपनी समझ जाँचें।"},
-            {"heading": "परीक्षा की तैयारी", "body": "पहले परिभाषाएँ याद करें, फिर संक्षिप्त उत्तर अभ्यास करें। व्याकरण के प्रश्नों में कारण भी लिखें।"},
+            {"heading": "मुख्य तथ्य", "body": f"{chapter}: {subject_name}\n\n{concepts}"},
+            {"heading": "हल किए उदाहरण", "body": examples},
+            {"heading": "परीक्षा की तैयारी", "body": "पहले बिना उत्तर देखे प्रत्येक उदाहरण को हल करें। फिर उत्तर और कारण मिलाएँ। गलत प्रश्नों को अलग नोट्स में लिखकर अगले दिन दोहराएँ।"},
         ]
     return [
-        {"heading": "Chapter snapshot", "body": f"{chapter} builds the core {subject_name} ideas needed for this programme. Read the summary, then connect each definition to one everyday example."},
-        {"heading": "Concept notes", "body": "Write every key term in your own words. For each formula or rule, note when it applies and solve one worked example without looking at the answer."},
-        {"heading": "Exam focus", "body": "Revise the chapter summary before the practice test. After the test, read every explanation—including questions you answered correctly."},
+        {"heading": "Key concepts", "body": f"{chapter}: {subject_name}\n\n{concepts}"},
+        {"heading": "Worked examples", "body": examples},
+        {"heading": "Exam focus", "body": "Cover the answers and re-solve each example. For incorrect attempts, write the exact step where your method diverged, then retry the chapter test after revision."},
     ]
 
 
@@ -361,13 +366,14 @@ def make_cbse_pack(class_level, subject_key):
     question_json = []
     for index, chapter in enumerate(chapters):
         chapter_id = f"{pack_id}-ch-{index + 1}"
+        chapter_questions = questions[index * 5:(index + 1) * 5]
         chapter_json.append({
             "id": chapter_id,
             "title": chapter,
             "summary": f"Class {class_level} {subject_name}: {chapter}. Focus on definitions, worked examples and exam-style application.",
-            "sections": sections_for(subject_key, chapter, index),
+            "sections": sections_for(subject_key, chapter, chapter_questions),
         })
-        for item in questions[index * 5:(index + 1) * 5]:
+        for item in chapter_questions:
             question_json.append({
                 "id": f"{pack_id}-q-{len(question_json) + 1:02d}",
                 "chapterId": chapter_id,
@@ -397,19 +403,25 @@ def make_nda_pack(key, name, description, icon, color, questions, chapters=None,
                 "id": f"{pack_id}-ch-{index + 1}",
                 "title": chapter,
                 "summary": f"{name}: {chapter}. Accuracy and speed matter—review the method after every set.",
-                "sections": [
-                    {"heading": "Strategy", "body": "Start with familiar questions, keep a steady pace and return to difficult items only after completing the paper."},
-                    {"heading": "Concept review", "body": "Maintain a short formula or fact sheet. Revise it in spaced intervals rather than one long session."},
-                    {"heading": "After the test", "body": "Classify errors as conceptual, calculation or reading mistakes. Reattempt only the wrong questions after a day."},
-                ],
+                "sections": [],
             })
     question_json = []
     for index, item in enumerate(questions):
+        if chapter_json:
+            chapter_index = min(index * len(chapter_json) // len(questions), len(chapter_json) - 1)
+            chapter_id = chapter_json[chapter_index]["id"]
+        else:
+            chapter_id = "nda-full-paper"
         question_json.append({
             "id": f"{pack_id}-q-{index + 1:02d}",
-            "chapterId": chapter_json[0]["id"] if chapter_json else "nda-full-paper",
+            "chapterId": chapter_id,
             **item,
         })
+    if chapter_json:
+        note_subject = "mathematics" if key == "mathematics" else "english" if key == "gat" else "general"
+        for chapter in chapter_json:
+            chapter_questions = [item for item in question_json if item["chapterId"] == chapter["id"]]
+            chapter["sections"] = sections_for(note_subject, chapter["title"], chapter_questions)
     data = {
         "id": pack_id,
         "programmeId": "nda",
@@ -424,7 +436,6 @@ def make_nda_pack(key, name, description, icon, color, questions, chapters=None,
     path = PACK_DIR / f"{pack_id}.json"
     write_json(path, data)
     return f"assets/curriculum/packs/{path.name}"
-
 
 def main():
     programmes = []

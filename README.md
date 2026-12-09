@@ -118,4 +118,4 @@ Rules enforced by tests:
 
 ## CI
 
-`.github/workflows/flutter-ci.yml` generates and brands platform hosts, commits missing host files, installs dependencies, runs analysis and tests, then builds web and APK artifacts. No secrets are required.
+`.github/workflows/flutter-ci.yml` generates and brands platform hosts, commits missing host files, installs dependencies, runs analysis and tests, then builds web and APK artifacts. No secrets are required. A manual workflow run with `publish_release=true` attaches the APK and web ZIP to the `v1.1.0` GitHub release.

@@ -6,6 +6,11 @@ on:
       - '**'
   pull_request:
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: Publish the built APK and web bundle as a GitHub release
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -165,3 +170,21 @@ jobs:
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 14
           if-no-files-found: error
+
+      - name: Package web release
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_release
+        run: |
+          cd build
+          zip -qr SHIKHAR-web.zip web
+
+      - name: Publish GitHub release
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v1.1.0"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" build/app/outputs/flutter-apk/app-release.apk build/SHIKHAR-web.zip --clobber
+          else
+            gh release create "$tag" build/app/outputs/flutter-apk/app-release.apk build/SHIKHAR-web.zip --title "SHIKHAR v1.1.0" --notes "Local-first SHIKHAR build with CBSE 6–10 and NDA offline learning, teacher whiteboard, admin resources and progress reports."
+          fi
