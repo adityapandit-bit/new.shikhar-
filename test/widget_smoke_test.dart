@@ -19,6 +19,7 @@ void main() {
     expect(find.text('Explore in demo mode'), findsOneWidget);
     expect(find.text('Sign in'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Explore in demo mode'));
     await tester.tap(find.text('Explore in demo mode'));
     await tester.pumpAndSettle();
     expect(session.isAuthenticated, isTrue);
