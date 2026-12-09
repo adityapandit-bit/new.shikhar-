@@ -33,11 +33,15 @@ def configure_web() -> None:
             text = text.replace("</head>", '  <meta name="theme-color" content="#087F5B" />\n</head>')
         else:
             text = re.sub(r'(<meta name="theme-color" content=")[^"]*(")', r"\g<1>#087F5B\2", text)
-        if 'name="description"' not in text:
-            text = text.replace(
-                "</head>",
-                '  <meta name="description" content="Programme-aligned learning for CBSE Classes 6–10 and NDA." />\n</head>',
-            )
+        description = 'Programme-aligned learning for CBSE Classes 6–10 and NDA.'
+        if 'name="description"' in text:
+            text = re.sub(r'(<meta name="description" content=")[^"]*(")', rf"\g<1>{description}\2", text)
+        else:
+            text = text.replace("</head>", f'  <meta name="description" content="{description}" />\n</head>')
+        text = re.sub(r'apple-mobile-web-app-title" content="[^"]*"', 'apple-mobile-web-app-title" content="SHIKHAR"', text)
+        text = re.sub(r"\s*<!-- <meta name=\"viewport\".*? -->", "", text, flags=re.DOTALL)
+        if 'name="viewport"' not in text:
+            text = text.replace("</head>", '  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />\n</head>')
         index.write_text(text, encoding="utf-8")
 
     manifest = ROOT / "web" / "manifest.json"
