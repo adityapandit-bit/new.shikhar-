@@ -54,8 +54,12 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    await tester.scrollUntilVisible(find.text('Data & privacy'), 300);
+    await tester.pumpAndSettle();
     expect(find.text('Data & privacy'), findsOneWidget);
     expect(find.text('Copy backup JSON'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Erase all local data'), 300);
+    await tester.pumpAndSettle();
     expect(find.text('Erase all local data'), findsOneWidget);
   });
 }
