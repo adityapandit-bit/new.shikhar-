@@ -68,7 +68,7 @@ void main() {
   testWidgets('browser install sheet opens and installs with one tap', (tester) async {
     final controller = _FakeInstallController();
     await tester.pumpWidget(
-      ChangeNotifierProvider.value(
+      ChangeNotifierProvider<PwaInstallController>.value(
         value: controller,
         child: const MaterialApp(home: PwaInstallPrompt(child: Scaffold(body: Text('Home')))),
       ),
