@@ -12,6 +12,7 @@ class AppUpdateController extends ChangeNotifier {
   double downloadProgress = 0;
   String currentVersion = '';
   String? error;
+  DateTime? lastCheckedAt;
 
   bool get isSupported => false;
   bool get canPrompt => false;
