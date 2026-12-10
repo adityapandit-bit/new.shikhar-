@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shikhar Chat — Realtime</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Join screen -->
+  <div id="join-screen" class="join-screen">
+    <div class="join-card">
+      <div class="logo">💬</div>
+      <h1>Shikhar Chat</h1>
+      <p class="tagline">Realtime user-to-user chat, powered by Supabase</p>
+      <input id="username-input" type="text" maxlength="30" placeholder="Apna username chuno…" autocomplete="off" />
+      <button id="join-btn">Join Chat →</button>
+      <p id="join-error" class="join-error"></p>
+    </div>
+  </div>
+
+  <!-- Chat app -->
+  <div id="app" class="app hidden">
+    <header class="chat-header">
+      <div class="header-left">
+        <span class="logo-sm">💬</span>
+        <div>
+          <h2>Shikhar Chat</h2>
+          <span id="online-badge" class="online-badge">connecting…</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <span id="me-badge" class="me-badge"></span>
+        <button id="leave-btn" class="leave-btn" title="Leave">Leave</button>
+      </div>
+    </header>
+
+    <main id="messages" class="messages">
+      <div id="empty-state" class="empty-state hidden">
+        <p>Abhi koi message nahi hai — pehla message tum bhejo! 🚀</p>
+      </div>
+    </main>
+
+    <footer class="composer">
+      <form id="composer-form" autocomplete="off">
+        <input id="msg-input" type="text" maxlength="1000" placeholder="Message likho…" />
+        <button id="send-btn" type="submit">Send</button>
+      </form>
+    </footer>
+  </div>
+
+  <script src="vendor/supabase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
