@@ -14,7 +14,7 @@ void main() {
   });
 
   test('profile approval and class assignment gate access', () {
-    const pending = UserProfile(id: 'pending', fullName: 'Pending', email: 'pending@example.com', role: UserRole.student);
+    final pending = UserProfile(id: 'pending', fullName: 'Pending', email: 'pending@example.com', role: UserRole.student);
     expect(pending.canAccessClass, isFalse);
 
     const approved = UserProfile(

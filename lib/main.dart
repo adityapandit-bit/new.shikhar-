@@ -17,7 +17,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Supabase.initialize(
     url: SupabaseConfig.url,
-    anonKey: SupabaseConfig.publishableKey,
+    publishableKey: SupabaseConfig.publishableKey,
   );
   final themeController = ThemeController();
   await themeController.init();
@@ -43,9 +43,10 @@ Future<void> main() async {
 
   final curriculumController = CurriculumController(supabaseRepository: supabaseRepository);
   await curriculumController.loadManifest();
-  final programmeId = sessionController.profile?.programmeId;
-  if (programmeId != null) {
-    await curriculumController.selectProgramme(programmeId);
+  final profile = sessionController.profile;
+  final programmeId = profile?.programmeId;
+  if (profile != null && programmeId != null && profile.assignedClassId != null && profile.canAccessClass) {
+    await curriculumController.selectProgramme(programmeId, userId: profile.id, classId: profile.assignedClassId!);
   }
 
   runApp(

@@ -96,7 +96,7 @@ class AppController extends ChangeNotifier {
   }
 
   Future<String?> lastChapterForProgramme(String programmeId) => SharedPreferences.getInstance().then(
-        (preferences) => preferences.getString('shikhar_last_chapter_${_storageUserId ?? 'offline-demo'}_$programme'),
+        (preferences) => preferences.getString('shikhar_last_chapter_${_storageUserId ?? 'offline-demo'}_$programmeId'),
       );
 
   Future<String?> restoreLastProgramme() => SharedPreferences.getInstance().then(

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../data/app_controller.dart' show FocusSession;
 import '../curriculum/curriculum_models.dart';
 import '../curriculum/curriculum_repository.dart';
 
@@ -330,6 +331,8 @@ class SupabaseRepository {
   }
 
   Future<void> deleteAllAttempts(String userId) => client.from('student_test_attempts').delete().eq('user_id', userId);
+
+  Future<void> deleteAllFocusSessions(String userId) => client.from('student_focus_sessions').delete().eq('user_id', userId);
 
   Future<Map<String, DateTime>> fetchChapterProgress(String userId) async {
     final rows = await client.from('student_chapter_progress').select().eq('user_id', userId);

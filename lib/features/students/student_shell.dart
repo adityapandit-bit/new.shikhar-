@@ -96,7 +96,6 @@ class _StudentShellState extends State<StudentShell> {
             tooltip: 'Profile and settings',
             onSelected: (value) async {
               if (value == 'settings') await _showSettings();
-              if (value == 'programme') await _changeProgramme();
               if (value == 'signout') await context.read<SessionController>().signOut();
             },
             itemBuilder: (context) => [
