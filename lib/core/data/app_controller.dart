@@ -260,7 +260,7 @@ class AppController extends ChangeNotifier {
       final remoteFocus = await repository.fetchFocusSessions(userId);
       final remoteGoal = await repository.fetchDailyGoal(userId);
       final remoteResources = await repository.fetchResources();
-      final localResources = resources.where((resource) => resource.classId == profile.assignedClassId).toList();
+      final localResources = resources.where((resource) => resource.classId == _profile!.assignedClassId).toList();
       final attemptMap = {for (final attempt in attempts) attempt.id: attempt, for (final attempt in remoteAttempts) attempt.id: attempt};
       attempts = attemptMap.values.toList()..sort((a, b) => b.completedAt.compareTo(a.completedAt));
       completedChapters = {...remoteProgress, ...completedChapters};
