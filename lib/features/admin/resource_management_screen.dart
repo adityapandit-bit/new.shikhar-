@@ -6,6 +6,7 @@ import '../../core/curriculum/curriculum_controller.dart';
 import '../../core/curriculum/curriculum_models.dart';
 import '../../core/curriculum/curriculum_repository.dart';
 import '../../core/data/app_controller.dart';
+import '../../core/supabase/supabase_repository.dart';
 
 class ResourceManagementScreen extends StatefulWidget {
   const ResourceManagementScreen({super.key});
@@ -16,20 +17,38 @@ class ResourceManagementScreen extends StatefulWidget {
 
 class _ResourceManagementScreenState extends State<ResourceManagementScreen> {
   final _repository = CurriculumRepository();
-  String? _filterId;
+  final _supabaseRepository = SupabaseRepository();
+  List<LearningClass> _classes = [];
+  String? _filterClassId;
+  String _formClassId = '';
   String _formProgrammeId = '';
   String? _formSubjectId;
   List<CurriculumSubject> _formSubjects = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadClasses();
+  }
+
+  Future<void> _loadClasses() async {
+    try {
+      final classes = await _supabaseRepository.listClasses();
+      if (mounted) setState(() => _classes = classes);
+    } catch (_) {
+      // The resource form remains unavailable if classes cannot be loaded.
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final app = context.watch<AppController>();
     final curriculum = context.watch<CurriculumController>();
     final programmes = curriculum.manifest?.programmes ?? const <ProgrammeDefinition>[];
-    final resources = _filterId == null ? app.resources : app.resources.where((resource) => resource.programmeId == _filterId).toList();
+    final resources = _filterClassId == null ? app.resources : app.resources.where((resource) => resource.classId == _filterClassId).toList();
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: programmes.isEmpty ? null : () => _openForm(context, programmes),
+        onPressed: _classes.isEmpty ? null : () => _openForm(context, programmes),
         icon: const Icon(Icons.add),
         label: const Text('Add resource'),
       ),
@@ -38,7 +57,7 @@ class _ResourceManagementScreenState extends State<ResourceManagementScreen> {
         children: [
           Text('Resource manager', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900, letterSpacing: -0.7)),
           const SizedBox(height: 5),
-          Text('Add links, PDFs or videos for any programme. Resources are available to every local profile on this device.', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.45)),
+          Text('Add links, PDFs or videos for any programme. Resources sync to Supabase and are visible only to approved students in the matching class.', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.45)),
           const SizedBox(height: 20),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
@@ -46,15 +65,15 @@ class _ResourceManagementScreenState extends State<ResourceManagementScreen> {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
-                  child: FilterChip(label: const Text('All programmes'), selected: _filterId == null, onSelected: (_) => setState(() => _filterId = null)),
+                  child: FilterChip(label: const Text('All classes'), selected: _filterClassId == null, onSelected: (_) => setState(() => _filterClassId = null)),
                 ),
-                ...programmes.map(
-                  (programme) => Padding(
+                ..._classes.map(
+                  (learningClass) => Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: FilterChip(
-                      label: Text(programme.title),
-                      selected: _filterId == programme.id,
-                      onSelected: (_) => setState(() => _filterId = programme.id),
+                      label: Text(learningClass.name),
+                      selected: _filterClassId == learningClass.id,
+                      onSelected: (_) => setState(() => _filterClassId = learningClass.id),
                     ),
                   ),
                 ),
@@ -92,13 +111,20 @@ class _ResourceManagementScreenState extends State<ResourceManagementScreen> {
 
   Future<void> _openForm(BuildContext context, List<ProgrammeDefinition> programmes, {ResourceItem? existing}) async {
     final current = context.read<CurriculumController>().programme;
-    _formProgrammeId = existing?.programmeId ?? current?.id ?? programmes.first.id;
+    _formClassId = existing?.classId ?? _classes.first.id;
+    final selectedClass = _classes.firstWhere((item) => item.id == _formClassId, orElse: () => _classes.first);
+    _formProgrammeId = selectedClass.programmeId ?? existing?.programmeId ?? current?.id ?? (programmes.isEmpty ? 'general' : programmes.first.id);
     _formSubjects = current?.id == _formProgrammeId ? current?.subjects ?? [] : [];
     _formSubjectId = existing?.subjectId ?? (_formSubjects.isEmpty ? null : _formSubjects.first.id);
     if (_formSubjects.isEmpty) {
-      final programme = await _repository.loadProgramme(_formProgrammeId);
-      _formSubjects = programme.subjects;
-      _formSubjectId = existing?.subjectId ?? (programme.subjects.isEmpty ? null : programme.subjects.first.id);
+      try {
+        final programme = await _repository.loadProgramme(_formProgrammeId);
+        _formSubjects = programme.subjects;
+        _formSubjectId = existing?.subjectId ?? (programme.subjects.isEmpty ? null : programme.subjects.first.id);
+      } catch (_) {
+        _formSubjects = [];
+        _formSubjectId = existing?.subjectId ?? 'general';
+      }
     }
     if (!context.mounted) return;
     final titleController = TextEditingController(text: existing?.title ?? '');
@@ -124,33 +150,43 @@ class _ResourceManagementScreenState extends State<ResourceManagementScreen> {
                 Text(existing == null ? 'Add resource' : 'Edit resource', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
                 const SizedBox(height: 18),
                 DropdownButtonFormField<String>(
-                  initialValue: _formProgrammeId,
-                  decoration: const InputDecoration(labelText: 'Programme'),
-                  items: programmes.map((programme) => DropdownMenuItem(value: programme.id, child: Text(programme.title))).toList(),
+                  key: ValueKey('resource-class-$_formClassId'),
+                  initialValue: _formClassId,
+                  isExpanded: true,
+                  decoration: const InputDecoration(labelText: 'Class'),
+                  items: _classes.map((item) => DropdownMenuItem(value: item.id, child: Text(item.name))).toList(),
                   onChanged: (value) async {
                     if (value == null) return;
+                    final selected = _classes.firstWhere((item) => item.id == value);
                     setState(() {
-                      _formProgrammeId = value;
+                      _formClassId = value;
+                      _formProgrammeId = selected.programmeId ?? 'general';
                       _formSubjects = [];
-                      _formSubjectId = null;
+                      _formSubjectId = 'general';
                     });
-                    final programme = await _repository.loadProgramme(value);
-                    if (mounted) {
-                      setState(() {
-                        _formSubjects = programme.subjects;
-                        _formSubjectId = programme.subjects.isEmpty ? null : programme.subjects.first.id;
-                      });
+                    try {
+                      final programme = await _repository.loadProgramme(_formProgrammeId);
+                      if (mounted) {
+                        setState(() {
+                          _formSubjects = programme.subjects;
+                          _formSubjectId = programme.subjects.isEmpty ? 'general' : programme.subjects.first.id;
+                        });
+                      }
+                    } catch (_) {
+                      // Senior-secondary classes can use the general subject.
                     }
                   },
                 ),
-                const SizedBox(height: 14),
-                DropdownButtonFormField<String>(
-                  key: ValueKey(_formProgrammeId),
-                  initialValue: _formSubjectId,
-                  decoration: const InputDecoration(labelText: 'Subject'),
-                  items: _formSubjects.map((subject) => DropdownMenuItem(value: subject.id, child: Text(subject.name))).toList(),
-                  onChanged: (value) => _formSubjectId = value,
-                ),
+                if (_formSubjects.isNotEmpty) ...[
+                  const SizedBox(height: 14),
+                  DropdownButtonFormField<String>(
+                    key: ValueKey(_formProgrammeId),
+                    initialValue: _formSubjectId,
+                    decoration: const InputDecoration(labelText: 'Subject'),
+                    items: _formSubjects.map((subject) => DropdownMenuItem(value: subject.id, child: Text(subject.name))).toList(),
+                    onChanged: (value) => _formSubjectId = value,
+                  ),
+                ],
                 const SizedBox(height: 14),
                 TextFormField(
                   controller: titleController,
@@ -193,6 +229,7 @@ class _ResourceManagementScreenState extends State<ResourceManagementScreen> {
                     final subjectId = _formSubjectId ?? 'general';
                     final resource = ResourceItem(
                       id: existing?.id ?? '${DateTime.now().microsecondsSinceEpoch}',
+                      classId: _formClassId,
                       programmeId: _formProgrammeId,
                       subjectId: subjectId,
                       title: titleController.text.trim(),

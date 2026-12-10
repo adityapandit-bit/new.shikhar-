@@ -99,7 +99,7 @@ class _NoteReaderScreenState extends State<NoteReaderScreen> {
                         children: [
                           Text('CHAPTER ${chapterIndex + 1} OF ${widget.subject.chapters.length}', style: TextStyle(color: color, fontSize: 9.5, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
                           const SizedBox(height: 4),
-                          Text('${(widget.chapter.summary.split(' ').length / 200).ceil()} min read · Offline note', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 11)),
+                          Text('${(widget.chapter.summary.split(' ').length / 200).ceil()} min read · Synced note', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 11)),
                         ],
                       ),
                     ),

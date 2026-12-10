@@ -46,6 +46,14 @@ class ProgrammeDefinition {
           .toList(growable: false),
     );
   }
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'title': title,
+        'subtitle': subtitle,
+        'accent': accent,
+        'packs': packs,
+      };
 }
 
 class CurriculumProgramme {
@@ -65,6 +73,20 @@ class CurriculumProgramme {
 
   int get questionCount => subjects.fold(0, (sum, subject) => sum + subject.questions.length);
   int get chapterCount => subjects.fold(0, (sum, subject) => sum + subject.chapters.length);
+
+  factory CurriculumProgramme.fromJson(Map<String, dynamic> json) {
+    return CurriculumProgramme(
+      definition: ProgrammeDefinition.fromJson(json['definition'] as Map<String, dynamic>),
+      subjects: (json['subjects'] as List<dynamic>? ?? const [])
+          .map((item) => CurriculumSubject.fromJson(item as Map<String, dynamic>))
+          .toList(growable: false),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'definition': definition.toJson(),
+        'subjects': subjects.map((subject) => subject.toJson()).toList(),
+      };
 }
 
 class CurriculumSubject {
@@ -78,6 +100,7 @@ class CurriculumSubject {
     required this.chapters,
     required this.questions,
     this.isMock = false,
+    this.practiceTests = const [],
   });
 
   final String id;
@@ -89,6 +112,7 @@ class CurriculumSubject {
   final List<CurriculumChapter> chapters;
   final List<Question> questions;
   final bool isMock;
+  final List<PracticeTest> practiceTests;
 
   factory CurriculumSubject.fromJson(Map<String, dynamic> json) {
     return CurriculumSubject(
@@ -105,10 +129,27 @@ class CurriculumSubject {
           .map((item) => Question.fromJson(item as Map<String, dynamic>))
           .toList(growable: false),
       isMock: json['isMock'] as bool? ?? false,
+      practiceTests: (json['tests'] as List<dynamic>? ?? const [])
+          .map((item) => PracticeTest.fromJson(item as Map<String, dynamic>))
+          .toList(growable: false),
     );
   }
 
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'programmeId': programmeId,
+        'name': name,
+        'description': description,
+        'icon': icon,
+        'color': color,
+        'chapters': chapters.map((chapter) => chapter.toJson()).toList(),
+        'questions': questions.map((question) => question.toJson()).toList(),
+        'isMock': isMock,
+        'tests': practiceTests.map((test) => test.toJson()).toList(),
+      };
+
   List<PracticeTest> get tests {
+    if (practiceTests.isNotEmpty) return practiceTests;
     if (isMock || programmeId == 'nda') {
       return [
         PracticeTest(
@@ -167,6 +208,13 @@ class CurriculumChapter {
           .toList(growable: false),
     );
   }
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'title': title,
+        'summary': summary,
+        'sections': sections.map((section) => section.toJson()).toList(),
+      };
 }
 
 class NoteSection {
@@ -181,6 +229,8 @@ class NoteSection {
       body: json['body'] as String,
     );
   }
+
+  Map<String, dynamic> toJson() => {'heading': heading, 'body': body};
 }
 
 class Question {
@@ -214,6 +264,16 @@ class Question {
     );
   }
 
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'chapterId': chapterId,
+        'prompt': prompt,
+        'options': options,
+        'correctIndex': correctIndex,
+        'explanation': explanation,
+        'difficulty': difficulty,
+      };
+
   String get correctAnswer => options[correctIndex];
 }
 
@@ -237,6 +297,30 @@ class PracticeTest {
   final List<Question> questions;
 
   int get totalQuestions => questions.length;
+
+  factory PracticeTest.fromJson(Map<String, dynamic> json) {
+    return PracticeTest(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      subjectId: json['subjectId'] as String,
+      subjectName: json['subjectName'] as String,
+      programmeId: json['programmeId'] as String,
+      durationMinutes: (json['durationMinutes'] as num?)?.toInt() ?? 10,
+      questions: (json['questions'] as List<dynamic>? ?? const [])
+          .map((item) => Question.fromJson(item as Map<String, dynamic>))
+          .toList(growable: false),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'title': title,
+        'subjectId': subjectId,
+        'subjectName': subjectName,
+        'programmeId': programmeId,
+        'durationMinutes': durationMinutes,
+        'questions': questions.map((question) => question.toJson()).toList(),
+      };
 }
 
 class Attempt {
@@ -305,10 +389,12 @@ class ResourceItem {
     required this.type,
     required this.url,
     required this.createdAt,
+    this.classId,
   });
 
   final String id;
   final String programmeId;
+  final String? classId;
   final String subjectId;
   final String title;
   final String description;
@@ -325,12 +411,14 @@ class ResourceItem {
       description: json['description'] as String? ?? '',
       type: json['type'] as String? ?? 'link',
       url: json['url'] as String,
+      classId: json['class_id'] as String?,
       createdAt: DateTime.parse(json['created_at'] as String? ?? json['createdAt'] as String),
     );
   }
 
   Map<String, dynamic> toJson() => {
         'id': id,
+        'class_id': classId,
         'programme_id': programmeId,
         'subject_id': subjectId,
         'title': title,

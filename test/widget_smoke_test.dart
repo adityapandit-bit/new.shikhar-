@@ -12,7 +12,7 @@ import 'package:shikhar/features/auth/session_controller.dart';
 import 'package:shikhar/features/shared/settings_screen.dart';
 
 void main() {
-  testWidgets('login screen exposes local sign in and demo mode', (tester) async {
+  testWidgets('login screen exposes secure sign in without demo bypass', (tester) async {
     final session = SessionController();
     await tester.pumpWidget(
       ChangeNotifierProvider.value(
@@ -23,20 +23,24 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Welcome back'), findsOneWidget);
-    expect(find.text('Explore in demo mode'), findsOneWidget);
+    expect(find.text('Explore in demo mode'), findsNothing);
     expect(find.text('Sign in'), findsOneWidget);
-
-    await tester.ensureVisible(find.text('Explore in demo mode'));
-    await tester.tap(find.text('Explore in demo mode'));
-    await tester.pumpAndSettle();
-    expect(session.isAuthenticated, isTrue);
-    expect(session.profile?.role, UserRole.student);
+    expect(session.isAuthenticated, isFalse);
   });
 
   testWidgets('settings screen exposes local data controls', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final session = SessionController();
-    await session.continueOffline();
+    session.profile = const UserProfile(
+      id: 'settings-user',
+      fullName: 'Asha',
+      email: 'asha@example.com',
+      role: UserRole.student,
+      approvalStatus: ApprovalStatus.approved,
+      isActive: true,
+      assignedClassId: 'class-6',
+      programmeId: 'cbse-6',
+    );
     final app = AppController();
     await app.init();
     final theme = ThemeController();

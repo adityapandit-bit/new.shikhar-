@@ -3,10 +3,14 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../curriculum/curriculum_models.dart';
 import '../../features/auth/session_controller.dart';
+import '../curriculum/curriculum_models.dart';
+import '../supabase/supabase_repository.dart';
 
 class AppController extends ChangeNotifier {
+  AppController({SupabaseRepository? supabaseRepository}) : _supabaseRepository = supabaseRepository;
+
+  final SupabaseRepository? _supabaseRepository;
   String? selectedProgrammeId;
   List<Attempt> attempts = const [];
   List<ResourceItem> resources = const [];
@@ -14,6 +18,7 @@ class AppController extends ChangeNotifier {
   List<FocusSession> focusSessions = const [];
   int dailyGoalMinutes = 30;
   String? _storageUserId;
+  UserProfile? _profile;
 
   Future<void> init() async {
     final preferences = await SharedPreferences.getInstance();
@@ -24,12 +29,14 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> syncForUser(UserProfile? profile) async {
+    _profile = profile;
     _storageUserId = profile?.id ?? 'offline-demo';
     final preferences = await SharedPreferences.getInstance();
     await preferences.setString('shikhar_last_user', _storageUserId!);
     selectedProgrammeId = profile?.programmeId ?? preferences.getString('shikhar_last_programme_$_storageUserId');
     await _loadLocal();
     notifyListeners();
+    await _syncRemote();
   }
 
   Future<void> selectProgramme(String programmeId) async {
@@ -44,6 +51,7 @@ class AppController extends ChangeNotifier {
     attempts = [attempt, ...attempts.where((item) => item.id != attempt.id)];
     await _persistLocal();
     notifyListeners();
+    await _pushAttempt(attempt);
   }
 
   Future<void> setChapterCompleted(String chapterId, bool completed) async {
@@ -54,6 +62,7 @@ class AppController extends ChangeNotifier {
     }
     await _persistLocal();
     notifyListeners();
+    await _pushChapterProgress(chapterId, completed);
   }
 
   Future<void> setDailyGoalMinutes(int minutes) async {
@@ -62,13 +71,16 @@ class AppController extends ChangeNotifier {
     final preferences = await SharedPreferences.getInstance();
     await preferences.setInt('shikhar_daily_goal_${_storageUserId ?? 'offline-demo'}', minutes);
     notifyListeners();
+    await _pushDailyGoal(minutes);
   }
 
   Future<void> addFocusSession(int minutes) async {
     if (minutes <= 0) return;
-    focusSessions = [FocusSession(minutes: minutes, completedAt: DateTime.now()), ...focusSessions];
+    final session = FocusSession(minutes: minutes, completedAt: DateTime.now());
+    focusSessions = [session, ...focusSessions];
     await _persistLocal();
     notifyListeners();
+    await _pushFocusSession(session);
   }
 
   bool isChapterCompleted(String chapterId) => completedChapters.containsKey(chapterId);
@@ -84,7 +96,7 @@ class AppController extends ChangeNotifier {
   }
 
   Future<String?> lastChapterForProgramme(String programmeId) => SharedPreferences.getInstance().then(
-        (preferences) => preferences.getString('shikhar_last_chapter_${_storageUserId ?? 'offline-demo'}_$programmeId'),
+        (preferences) => preferences.getString('shikhar_last_chapter_${_storageUserId ?? 'offline-demo'}_$programme'),
       );
 
   Future<String?> restoreLastProgramme() => SharedPreferences.getInstance().then(
@@ -95,18 +107,21 @@ class AppController extends ChangeNotifier {
     resources = [resource, ...resources];
     await _persistLocal();
     notifyListeners();
+    await _pushResource(resource);
   }
 
   Future<void> updateResource(ResourceItem resource) async {
     resources = [resource, ...resources.where((item) => item.id != resource.id)];
     await _persistLocal();
     notifyListeners();
+    await _pushResource(resource);
   }
 
   Future<void> deleteResource(String resourceId) async {
     resources = resources.where((resource) => resource.id != resourceId).toList();
     await _persistLocal();
     notifyListeners();
+    await _deleteResource(resourceId);
   }
 
   Map<String, dynamic> backupData() => {
@@ -129,6 +144,7 @@ class AppController extends ChangeNotifier {
     focusSessions = [];
     await _persistLocal();
     notifyListeners();
+    await _clearRemoteProgress();
   }
 
   int get todayStudyMinutes {
@@ -163,7 +179,6 @@ class AppController extends ChangeNotifier {
   }
 
   int get level => (totalXp ~/ 500) + 1;
-
   int get xpIntoLevel => totalXp % 500;
 
   String get levelTitle {
@@ -181,9 +196,7 @@ class AppController extends ChangeNotifier {
       ...focusSessions.map((session) => DateTime(session.completedAt.year, session.completedAt.month, session.completedAt.day)),
     };
     var cursor = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
-    if (!dates.contains(cursor)) {
-      cursor = cursor.subtract(const Duration(days: 1));
-    }
+    if (!dates.contains(cursor)) cursor = cursor.subtract(const Duration(days: 1));
     var streak = 0;
     while (dates.contains(cursor)) {
       streak++;
@@ -210,6 +223,109 @@ class AppController extends ChangeNotifier {
   }
 
   List<Attempt> get recentAttempts => attempts.take(5).toList();
+
+  bool get _canUseRemote {
+    final profile = _profile;
+    return _supabaseRepository != null && profile != null && (profile.isAdmin || profile.canAccessClass);
+  }
+
+  Future<void> _syncRemote() async {
+    if (!_canUseRemote) return;
+    final repository = _supabaseRepository!;
+    final userId = _profile!.id;
+    try {
+      if (_profile!.isAdmin) {
+        final remoteResources = await repository.fetchResources();
+        final resourceMap = {for (final resource in resources) resource.id: resource, for (final resource in remoteResources) resource.id: resource};
+        resources = resourceMap.values.toList();
+        await _persistLocal();
+        notifyListeners();
+        return;
+      }
+      final remoteAttempts = await repository.fetchAttempts(userId);
+      final remoteProgress = await repository.fetchChapterProgress(userId);
+      final remoteFocus = await repository.fetchFocusSessions(userId);
+      final remoteGoal = await repository.fetchDailyGoal(userId);
+      final remoteResources = await repository.fetchResources();
+      final attemptMap = {for (final attempt in attempts) attempt.id: attempt, for (final attempt in remoteAttempts) attempt.id: attempt};
+      attempts = attemptMap.values.toList()..sort((a, b) => b.completedAt.compareTo(a.completedAt));
+      completedChapters = {...remoteProgress, ...completedChapters};
+      final focusMap = {for (final session in focusSessions) session.id: session, for (final session in remoteFocus) session.id: session};
+      focusSessions = focusMap.values.toList()..sort((a, b) => b.completedAt.compareTo(a.completedAt));
+      if (remoteGoal != null) dailyGoalMinutes = remoteGoal;
+      final resourceMap = {for (final resource in resources) resource.id: resource, for (final resource in remoteResources) resource.id: resource};
+      resources = resourceMap.values.toList();
+      await _persistLocal();
+      for (final attempt in attempts) {
+        await repository.upsertAttempt(userId, attempt);
+      }
+      for (final entry in completedChapters.entries) {
+        await repository.upsertChapterProgress(userId, entry.key, entry.value);
+      }
+      for (final session in focusSessions) {
+        await repository.upsertFocusSession(userId, session);
+      }
+      notifyListeners();
+    } catch (_) {
+      // Local state remains authoritative while offline. The next sync retries.
+    }
+  }
+
+  Future<void> _pushAttempt(Attempt attempt) async {
+    if (!_canUseRemote || _profile!.isAdmin) return;
+    try {
+      await _supabaseRepository!.upsertAttempt(_profile!.id, attempt);
+    } catch (_) {}
+  }
+
+  Future<void> _pushChapterProgress(String chapterId, bool completed) async {
+    if (!_canUseRemote || _profile!.isAdmin) return;
+    try {
+      final repository = _supabaseRepository!;
+      if (completed) {
+        await repository.upsertChapterProgress(_profile!.id, chapterId, completedChapters[chapterId] ?? DateTime.now());
+      } else {
+        await repository.deleteChapterProgress(_profile!.id, chapterId);
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _pushFocusSession(FocusSession session) async {
+    if (!_canUseRemote || _profile!.isAdmin) return;
+    try {
+      await _supabaseRepository!.upsertFocusSession(_profile!.id, session);
+    } catch (_) {}
+  }
+
+  Future<void> _pushDailyGoal(int minutes) async {
+    if (!_canUseRemote || _profile!.isAdmin) return;
+    try {
+      await _supabaseRepository!.saveDailyGoal(_profile!.id, minutes);
+    } catch (_) {}
+  }
+
+  Future<void> _pushResource(ResourceItem resource) async {
+    if (!_canUseRemote) return;
+    try {
+      await _supabaseRepository!.upsertResource(resource);
+    } catch (_) {}
+  }
+
+  Future<void> _deleteResource(String id) async {
+    if (!_canUseRemote) return;
+    try {
+      await _supabaseRepository!.deleteResource(id);
+    } catch (_) {}
+  }
+
+  Future<void> _clearRemoteProgress() async {
+    if (!_canUseRemote || _profile!.isAdmin) return;
+    try {
+      await _supabaseRepository!.deleteAllAttempts(_profile!.id);
+      await _supabaseRepository!.deleteAllChapterProgress(_profile!.id);
+      await _supabaseRepository!.deleteAllFocusSessions(_profile!.id);
+    } catch (_) {}
+  }
 
   Future<void> _loadLocal() async {
     final preferences = await SharedPreferences.getInstance();
@@ -256,22 +372,25 @@ class AppController extends ChangeNotifier {
     );
   }
 
-
   bool _sameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;
 }
 
 class FocusSession {
-  const FocusSession({required this.minutes, required this.completedAt});
+  FocusSession({String? id, required this.minutes, required this.completedAt})
+      : id = id ?? 'focus-${DateTime.now().microsecondsSinceEpoch}';
 
+  final String id;
   final int minutes;
   final DateTime completedAt;
 
   factory FocusSession.fromJson(Map<String, dynamic> json) => FocusSession(
+        id: json['id'] as String? ?? 'focus-${DateTime.parse(json['completed_at'] as String? ?? json['completedAt'] as String).microsecondsSinceEpoch}',
         minutes: (json['minutes'] as num).toInt(),
         completedAt: DateTime.parse(json['completed_at'] as String? ?? json['completedAt'] as String),
       );
 
   Map<String, dynamic> toJson() => {
+        'id': id,
         'minutes': minutes,
         'completed_at': completedAt.toUtc().toIso8601String(),
       };

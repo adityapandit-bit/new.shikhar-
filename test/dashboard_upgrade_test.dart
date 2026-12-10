@@ -14,7 +14,16 @@ void main() {
   testWidgets('upgraded dashboard renders focus, subjects and milestones', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final session = SessionController();
-    await session.continueOffline();
+    session.profile = const UserProfile(
+      id: 'dashboard-user',
+      fullName: 'Asha',
+      email: 'asha@example.com',
+      role: UserRole.student,
+      approvalStatus: ApprovalStatus.approved,
+      isActive: true,
+      assignedClassId: 'class-6',
+      programmeId: 'cbse-6',
+    );
     final app = AppController();
     await app.init();
     final focus = FocusTimerController();

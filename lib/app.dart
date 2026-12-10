@@ -6,6 +6,7 @@ import 'core/data/app_controller.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_controller.dart';
 import 'features/admin/admin_shell.dart';
+import 'features/auth/access_status_screen.dart';
 import 'features/auth/login_screen.dart';
 import 'features/auth/onboarding_screen.dart';
 import 'features/auth/session_controller.dart';
@@ -48,40 +49,50 @@ class _AuthGateState extends State<AuthGate> {
     final session = context.watch<SessionController>();
     final curriculum = context.watch<CurriculumController>();
 
+    if (session.isInitializing) {
+      return const _BootScreen(message: 'Restoring your secure session…');
+    }
     if (session.profile == null) {
       _syncedUserId = null;
       return const LoginScreen();
     }
 
-    if (_syncedUserId != session.profile!.id) {
-      _syncedUserId = session.profile!.id;
-      _synchronize(session.profile!);
+    final profile = session.profile!;
+    if (profile.isAdmin) return const AdminShell();
+
+    if (_syncedUserId != profile.id) {
+      _syncedUserId = profile.id;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _synchronize(profile));
     }
 
-    final profileProgramme = session.profile!.programmeId;
-    if (profileProgramme == null) {
-      return const OnboardingScreen();
+    if (profile.isTeacher) {
+      if (profile.programmeId == null) return const OnboardingScreen();
+    } else if (!profile.canAccessClass || profile.programmeId == null) {
+      return const AccessStatusScreen();
     }
 
-    if (curriculum.programme?.id != profileProgramme && _loadingProgrammeId != profileProgramme) {
-      _loadingProgrammeId = profileProgramme;
+    final profileProgramme = profile.programmeId;
+    if (profileProgramme == null) return const AccessStatusScreen();
+
+    final loadKey = '${profile.id}:$profileProgramme:${profile.assignedClassId ?? ''}';
+    if ((curriculum.programme?.id != profileProgramme || curriculum.assignedClassId != profile.assignedClassId) && _loadingProgrammeId != loadKey) {
+      _loadingProgrammeId = loadKey;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        curriculum.selectProgramme(profileProgramme);
+        curriculum.selectProgramme(profileProgramme, classId: profile.assignedClassId, userId: profile.id);
       });
     }
 
     if (curriculum.isLoading) {
-      return const _BootScreen(message: 'Opening your programme…');
+      return const _BootScreen(message: 'Opening your approved class…');
     }
-    if (curriculum.programme == null) {
+    if (curriculum.programme == null || curriculum.error != null) {
       return _BootScreen(
         message: curriculum.error ?? 'Could not open this programme.',
-        onRetry: () => curriculum.selectProgramme(profileProgramme),
+        onRetry: () => curriculum.selectProgramme(profileProgramme, classId: profile.assignedClassId, userId: profile.id),
       );
     }
 
-    if (session.profile!.isAdmin) return const AdminShell();
-    if (session.profile!.isTeacher) return const TeacherShell();
+    if (profile.isTeacher) return const TeacherShell();
     return StudentShell(programme: curriculum.programme!);
   }
 
@@ -89,9 +100,7 @@ class _AuthGateState extends State<AuthGate> {
     final app = context.read<AppController>();
     final curriculum = context.read<CurriculumController>();
     await app.syncForUser(profile);
-    if (profile.programmeId != null && curriculum.manifest == null) {
-      await curriculum.loadManifest();
-    }
+    if (curriculum.manifest == null) await curriculum.loadManifest();
   }
 }
 

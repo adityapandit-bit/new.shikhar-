@@ -214,7 +214,7 @@ jobs:
         run: |
           version="$(sed -n 's/^version: \([0-9]*\.[0-9]*\.[0-9]*\).*/\1/p' pubspec.yaml | head -1)"
           tag="v${version}"
-          notes="Local-first SHIKHAR build with CBSE 6–10 and NDA offline learning, teacher whiteboard, admin resources, progress reports and automatic in-app APK updates."
+          notes="SHIKHAR with Supabase authentication, admin approval and class assignment, chapter CMS and JSON import, synced progress, OpenAI study helper, offline resilience and automatic in-app APK updates."
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" build/app/outputs/flutter-apk/app-release.apk build/SHIKHAR-web.zip --clobber
           else

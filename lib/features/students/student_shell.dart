@@ -111,7 +111,6 @@ class _StudentShellState extends State<StudentShell> {
               ),
               const PopupMenuDivider(),
               const PopupMenuItem(value: 'settings', child: ListTile(leading: Icon(Icons.settings_outlined), title: Text('Settings'))),
-              const PopupMenuItem(value: 'programme', child: ListTile(leading: Icon(Icons.swap_horiz), title: Text('Change programme'))),
               const PopupMenuItem(value: 'signout', child: ListTile(leading: Icon(Icons.logout_outlined), title: Text('Sign out'))),
             ],
             child: Padding(
@@ -164,20 +163,6 @@ class _StudentShellState extends State<StudentShell> {
     await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen()));
   }
 
-  Future<void> _changeProgramme() async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Change programme?'),
-        content: const Text('Your progress stays saved for each programme. You will return to programme selection.'),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Change')),
-        ],
-      ),
-    );
-    if (confirmed == true) await context.read<SessionController>().clearProgramme();
-  }
 }
 
 class _ProgrammeTitle extends StatelessWidget {

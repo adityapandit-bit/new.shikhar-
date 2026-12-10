@@ -4,8 +4,11 @@ import 'package:provider/provider.dart';
 import '../../core/curriculum/curriculum_controller.dart';
 import '../../core/data/app_controller.dart';
 import '../../core/theme/theme_controller.dart';
+import '../ai/ai_assistant_screen.dart';
 import '../auth/session_controller.dart';
 import '../shared/settings_screen.dart';
+import 'admin_approvals_screen.dart';
+import 'admin_content_screen.dart';
 import 'admin_reports_screen.dart';
 import 'resource_management_screen.dart';
 
@@ -24,8 +27,13 @@ class _AdminShellState extends State<AdminShell> {
     final session = context.watch<SessionController>();
     return Scaffold(
       appBar: AppBar(
-        title: Text(['Admin overview', 'Resources', 'Reports'][_index]),
+        title: Text(['Admin overview', 'Approvals', 'Chapter CMS', 'Resources', 'Reports'][_index]),
         actions: [
+          IconButton(
+            tooltip: 'AI admin copilot',
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AiAssistantScreen())),
+            icon: const Icon(Icons.auto_awesome_outlined),
+          ),
           IconButton(
             tooltip: 'Toggle theme',
             onPressed: () => context.read<ThemeController>().toggle(),
@@ -34,17 +42,13 @@ class _AdminShellState extends State<AdminShell> {
           PopupMenuButton<String>(
             tooltip: 'Admin menu',
             onSelected: (value) async {
-              if (value == 'settings') {
-                await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen()));
-              }
-              if (value == 'programme') await context.read<SessionController>().clearProgramme();
+              if (value == 'settings') await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen()));
               if (value == 'signout') await context.read<SessionController>().signOut();
             },
             itemBuilder: (context) => [
               PopupMenuItem(enabled: false, child: Text(session.profile?.fullName ?? 'Admin')),
               const PopupMenuDivider(),
               const PopupMenuItem(value: 'settings', child: Text('Settings')),
-              const PopupMenuItem(value: 'programme', child: Text('Change programme')),
               const PopupMenuItem(value: 'signout', child: Text('Sign out')),
             ],
             child: Padding(
@@ -58,9 +62,16 @@ class _AdminShellState extends State<AdminShell> {
         child: IndexedStack(
           index: _index,
           children: [
-            _AdminDashboard(onResources: () => setState(() => _index = 1), onReports: () => setState(() => _index = 2)),
-            const ResourceManagementScreen(),
-            const AdminReportsScreen(),
+            _AdminDashboard(
+              onApprovals: () => setState(() => _index = 1),
+              onContent: () => setState(() => _index = 2),
+              onResources: () => setState(() => _index = 3),
+              onReports: () => setState(() => _index = 4),
+            ),
+            const AdminApprovalsScreen(),
+            AdminContentScreen(),
+            ResourceManagementScreen(),
+            AdminReportsScreen(),
           ],
         ),
       ),
@@ -69,6 +80,8 @@ class _AdminShellState extends State<AdminShell> {
         onDestinationSelected: (index) => setState(() => _index = index),
         destinations: const [
           NavigationDestination(icon: Icon(Icons.admin_panel_settings_outlined), selectedIcon: Icon(Icons.admin_panel_settings), label: 'Overview'),
+          NavigationDestination(icon: Icon(Icons.how_to_reg_outlined), selectedIcon: Icon(Icons.how_to_reg), label: 'Approvals'),
+          NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'Content'),
           NavigationDestination(icon: Icon(Icons.link_outlined), selectedIcon: Icon(Icons.link), label: 'Resources'),
           NavigationDestination(icon: Icon(Icons.analytics_outlined), selectedIcon: Icon(Icons.analytics), label: 'Reports'),
         ],
@@ -78,8 +91,10 @@ class _AdminShellState extends State<AdminShell> {
 }
 
 class _AdminDashboard extends StatelessWidget {
-  const _AdminDashboard({required this.onResources, required this.onReports});
+  const _AdminDashboard({required this.onApprovals, required this.onContent, required this.onResources, required this.onReports});
 
+  final VoidCallback onApprovals;
+  final VoidCallback onContent;
   final VoidCallback onResources;
   final VoidCallback onReports;
 
@@ -95,12 +110,12 @@ class _AdminDashboard extends StatelessWidget {
       children: [
         Text('Content command centre', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900, letterSpacing: -0.7)),
         const SizedBox(height: 5),
-        Text('Manage local resources and monitor learning activity. No AI, no external backend.', style: TextStyle(color: scheme.onSurfaceVariant, height: 1.45)),
+        Text('Approve students, assign classes, publish chapters and monitor synced learning activity.', style: TextStyle(color: scheme.onSurfaceVariant, height: 1.45)),
         const SizedBox(height: 22),
         Container(
           padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
-            gradient: LinearGradient(colors: [const Color(0xFF064E3B), const Color(0xFF087F5B)]),
+            gradient: const LinearGradient(colors: [Color(0xFF064E3B), Color(0xFF087F5B)]),
             borderRadius: BorderRadius.circular(24),
           ),
           child: Column(
@@ -110,7 +125,7 @@ class _AdminDashboard extends StatelessWidget {
               const SizedBox(height: 16),
               const Text('Built for focused learning', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w900, letterSpacing: -0.6)),
               const SizedBox(height: 8),
-              Text('$packCount offline packs across ${programmes.length} programmes, with strict programme separation and local data storage.', style: TextStyle(color: Colors.white.withValues(alpha: 0.78), height: 1.5)),
+              Text('$packCount bundled packs across ${programmes.length} programmes, plus server-managed chapters, topics and tests.', style: TextStyle(color: Colors.white.withValues(alpha: 0.78), height: 1.5)),
             ],
           ),
         ),
@@ -127,19 +142,13 @@ class _AdminDashboard extends StatelessWidget {
         const SizedBox(height: 24),
         Text('Quick actions', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
         const SizedBox(height: 12),
-        _QuickAction(
-          icon: Icons.link_outlined,
-          title: 'Manage resources',
-          subtitle: 'Add or remove programme links, PDFs and videos',
-          onTap: onResources,
-        ),
+        _QuickAction(icon: Icons.how_to_reg_outlined, title: 'Review students', subtitle: 'Approve accounts and assign classes', onTap: onApprovals),
         const SizedBox(height: 10),
-        _QuickAction(
-          icon: Icons.analytics_outlined,
-          title: 'View learning reports',
-          subtitle: 'See local profiles, attempts and accuracy',
-          onTap: onReports,
-        ),
+        _QuickAction(icon: Icons.menu_book_outlined, title: 'Manage chapters', subtitle: 'Edit notes, topics, publication and JSON imports', onTap: onContent),
+        const SizedBox(height: 10),
+        _QuickAction(icon: Icons.link_outlined, title: 'Manage resources', subtitle: 'Add programme links, PDFs and videos', onTap: onResources),
+        const SizedBox(height: 10),
+        _QuickAction(icon: Icons.analytics_outlined, title: 'View learning reports', subtitle: 'Monitor synced attempts and accuracy', onTap: onReports),
         const SizedBox(height: 24),
         Text('Programme coverage', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
         const SizedBox(height: 12),
@@ -216,30 +225,30 @@ class _QuickAction extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(18),
         child: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), border: Border.all(color: scheme.outlineVariant)),
-          child: Row(
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(color: scheme.primaryContainer, borderRadius: BorderRadius.circular(14)),
-                child: Icon(icon, color: scheme.onPrimaryContainer),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
-                    const SizedBox(height: 3),
-                    Text(subtitle, style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 11)),
-                  ],
-                ),
-              ),
-              const Icon(Icons.chevron_right),
-            ],
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), border: Border.all(color: scheme.outlineVariant)),
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(color: scheme.primaryContainer, borderRadius: BorderRadius.circular(14)),
+            child: Icon(icon, color: scheme.onPrimaryContainer),
           ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
+                const SizedBox(height: 3),
+                Text(subtitle, style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 11)),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right),
+        ],
+      ),
         ),
       ),
     );

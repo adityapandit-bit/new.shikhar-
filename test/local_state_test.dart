@@ -13,57 +13,26 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  test('local account can be created, signed out and signed back in', () async {
-    final session = SessionController();
-    final created = await session.signUp(
-      fullName: 'Asha Sharma',
-      email: 'ASHA@example.com',
-      password: 'shikhar123',
-      role: UserRole.teacher,
-    );
-    expect(created, isTrue);
-    expect(session.profile?.fullName, 'Asha Sharma');
-    expect(session.profile?.email, 'asha@example.com');
-    expect(session.profile?.role, UserRole.teacher);
+  test('profile approval and class assignment gate access', () {
+    const pending = UserProfile(id: 'pending', fullName: 'Pending', email: 'pending@example.com', role: UserRole.student);
+    expect(pending.canAccessClass, isFalse);
 
-    await session.signOut();
-    expect(session.isAuthenticated, isFalse);
-
-    final signedIn = await session.signIn('asha@example.com', 'shikhar123');
-    expect(signedIn, isTrue);
-    expect(session.profile?.fullName, 'Asha Sharma');
-  });
-
-  test('wrong password is rejected', () async {
-    final session = SessionController();
-    await session.signUp(
-      fullName: 'Rahul',
-      email: 'rahul@example.com',
-      password: 'correct-password',
+    const approved = UserProfile(
+      id: 'approved',
+      fullName: 'Approved',
+      email: 'approved@example.com',
       role: UserRole.student,
+      approvalStatus: ApprovalStatus.approved,
+      isActive: true,
+      assignedClassId: 'class-9',
+      programmeId: 'cbse-9',
     );
-    await session.signOut();
-    final signedIn = await session.signIn('rahul@example.com', 'wrong-password');
-    expect(signedIn, isFalse);
-    expect(session.profile, isNull);
-    expect(session.error, contains('do not match'));
-  });
+    expect(approved.canAccessClass, isTrue);
 
-  test('programme selection persists on the local profile', () async {
-    final session = SessionController();
-    await session.signUp(
-      fullName: 'Neha',
-      email: 'neha@example.com',
-      password: 'shikhar123',
-      role: UserRole.student,
-    );
-    await session.completeOnboarding(programmeId: 'cbse-9', classLevel: 9);
-    expect(session.profile?.programmeId, 'cbse-9');
-
-    final restored = SessionController();
-    await restored.init();
-    expect(restored.profile?.programmeId, 'cbse-9');
-    expect(restored.profile?.classLevel, 9);
+    const restored = UserProfile.fromAccount(approved.toJson());
+    expect(restored.approvalStatus, ApprovalStatus.approved);
+    expect(restored.assignedClassId, 'class-9');
+    expect(restored.programmeId, 'cbse-9');
   });
 
   test('attempts and chapter completion persist locally', () async {
@@ -134,21 +103,6 @@ void main() {
       const UserProfile(id: 'another-user', fullName: 'Other', email: 'other@example.com', role: UserRole.student),
     );
     expect(otherProfile.resources.single.id, 'r1');
-  });
-
-  test('password can be changed and the old password stops working', () async {
-    final session = SessionController();
-    await session.signUp(
-      fullName: 'Kabir',
-      email: 'kabir@example.com',
-      password: 'old-password',
-      role: UserRole.student,
-    );
-    final changed = await session.changePassword(currentPassword: 'old-password', newPassword: 'new-password');
-    expect(changed, isTrue);
-    await session.signOut();
-    expect(await session.signIn('kabir@example.com', 'old-password'), isFalse);
-    expect(await session.signIn('kabir@example.com', 'new-password'), isTrue);
   });
 
   test('backup JSON contains progress and clearProgress resets it', () async {

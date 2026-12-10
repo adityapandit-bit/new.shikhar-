@@ -53,12 +53,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
       children: [
         Text(
-          'Your offline library',
+          'Your class library',
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900, letterSpacing: -0.7),
         ),
         const SizedBox(height: 5),
         Text(
-          'Chapter notes are bundled with SHIKHAR. Read, revise and export a PDF anytime.',
+          'Admin-published notes are synced to this device. Read, revise and export a PDF anytime.',
           style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.45),
         ),
         const SizedBox(height: 18),
@@ -97,7 +97,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
         ),
         const SizedBox(height: 22),
         if (resources.isNotEmpty) ...[
-          _LibrarySectionTitle('Shared resources', 'Links added in admin mode'),
+          _LibrarySectionTitle('Shared resources', 'Links published for your approved class'),
           const SizedBox(height: 10),
           ...resources.map((resource) => _ResourceCard(resource: resource)),
           const SizedBox(height: 22),

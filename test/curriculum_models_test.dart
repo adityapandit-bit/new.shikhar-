@@ -108,9 +108,10 @@ void main() {
       expect(restored.completedAt, original.completedAt);
     });
 
-    test('resource preserves programme visibility', () {
+    test('resource preserves class and programme visibility', () {
       final original = ResourceItem(
         id: 'resource-1',
+        classId: 'class-8',
         programmeId: 'cbse-8',
         subjectId: 'cbse-8-science',
         title: 'Revision sheet',
@@ -120,9 +121,50 @@ void main() {
         createdAt: DateTime.utc(2026, 12, 9),
       );
       final restored = ResourceItem.fromJson(original.toJson());
+      expect(restored.classId, 'class-8');
       expect(restored.programmeId, 'cbse-8');
       expect(restored.type, 'pdf');
       expect(restored.url, original.url);
+    });
+
+    test('remote practice tests survive programme cache serialization', () {
+      final question = Question(
+        id: 'q1',
+        chapterId: 'chapter-1',
+        prompt: 'What is 2 + 2?',
+        options: const ['3', '4', '5', '6'],
+        correctIndex: 1,
+        explanation: '2 + 2 = 4.',
+        difficulty: 'Easy',
+      );
+      final subject = CurriculumSubject(
+        id: 'remote-maths',
+        programmeId: 'cbse-10',
+        name: 'Mathematics',
+        description: '',
+        icon: 'math',
+        color: '#2563EB',
+        chapters: const [],
+        questions: const [],
+        practiceTests: [
+          PracticeTest(
+            id: 'remote-test-1',
+            title: 'Remote practice',
+            subjectId: 'remote-maths',
+            subjectName: 'Mathematics',
+            programmeId: 'cbse-10',
+            durationMinutes: 10,
+            questions: [question],
+          ),
+        ],
+      );
+      final programme = CurriculumProgramme(
+        definition: const ProgrammeDefinition(id: 'cbse-10', title: 'Class 10', subtitle: '', accent: '#087F5B', packs: []),
+        subjects: [subject],
+      );
+      final restored = CurriculumProgramme.fromJson(programme.toJson());
+      expect(restored.subjects.single.tests.single.id, 'remote-test-1');
+      expect(restored.subjects.single.tests.single.questions.single.correctIndex, 1);
     });
 
     test('whiteboard strokes and points round trip', () {

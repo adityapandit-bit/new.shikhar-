@@ -1,24 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
+import 'core/config/supabase_config.dart';
 import 'core/curriculum/curriculum_controller.dart';
 import 'core/data/app_controller.dart';
 import 'core/focus/focus_timer_controller.dart';
 import 'core/theme/theme_controller.dart';
 import 'core/updates/app_update_controller.dart';
+import 'core/supabase/supabase_repository.dart';
 import 'core/web/pwa_install_controller.dart';
 import 'features/auth/session_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Supabase.initialize(
+    url: SupabaseConfig.url,
+    anonKey: SupabaseConfig.publishableKey,
+  );
   final themeController = ThemeController();
   await themeController.init();
 
   final sessionController = SessionController();
   await sessionController.init();
 
-  final appController = AppController();
+  final supabaseRepository = SupabaseRepository();
+  final appController = AppController(supabaseRepository: supabaseRepository);
   await appController.init();
   if (sessionController.profile?.programmeId != null) {
     await appController.selectProgramme(sessionController.profile!.programmeId!);
@@ -33,7 +41,7 @@ Future<void> main() async {
   final appUpdateController = AppUpdateController();
   await appUpdateController.init();
 
-  final curriculumController = CurriculumController();
+  final curriculumController = CurriculumController(supabaseRepository: supabaseRepository);
   await curriculumController.loadManifest();
   final programmeId = sessionController.profile?.programmeId;
   if (programmeId != null) {
