@@ -65,10 +65,10 @@ jobs:
             -validity 10000 \
             -dname "CN=SHIKHAR, OU=Mobile, O=SHIKHAR, L=Indore, ST=Madhya Pradesh, C=IN"
 
-      - name: Generate Android and web hosts
+      - name: Generate Android, web and iOS hosts
         run: |
           set -o pipefail
-          flutter create --project-name shikhar --org com.shikhar --platforms=android,web --no-pub . 2>&1 | tee create.log
+          flutter create --project-name shikhar --org com.shikhar --platforms=android,web,ios --no-pub . 2>&1 | tee create.log
 
       - name: Ensure Android Gradle wrapper
         run: |
@@ -108,7 +108,7 @@ jobs:
         run: python3 tool/configure_platforms.py
 
       - name: Report generated platform changes
-        run: git status --short .metadata android web
+        run: git status --short .metadata android web ios
 
       - name: Analyze
         run: |
@@ -218,7 +218,7 @@ jobs:
           fi
 
   verify-ios:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 30
     steps:
       - name: Checkout
