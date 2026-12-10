@@ -193,7 +193,7 @@ Tests enforce 30 packs, 20 MCQs per pack, four options, valid answers, programme
 
 ## CI, releases and PWA
 
-`.github/workflows/flutter-ci.yml` generates and brands platform hosts, installs dependencies, runs analysis and tests, then builds web and APK artifacts. A manual run with `publish_release=true` attaches the APK and web ZIP to a versioned GitHub release. Builds do not require the OpenAI secret; AI calls use the server-side Edge Function secret.
+`.github/workflows/flutter-ci.yml` generates and brands platform hosts, installs dependencies, runs analysis and tests, then builds web and APK artifacts. Generated host changes are reported but never auto-committed, avoiding branch races. A manual run with `publish_release=true` attaches the APK and web ZIP to a versioned GitHub release. Builds do not require the OpenAI secret; AI calls use the server-side Edge Function secret.
 
 Android releases retain the in-app updater. On launch and resume it checks the public GitHub latest-release redirect, with the GitHub API as a fallback, then downloads and opens Android's package installer. On-device pop-up/installer behavior still requires device verification.
 
