@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shikhar/core/curriculum/curriculum_models.dart';
 import 'package:shikhar/core/data/app_controller.dart';
 import 'package:shikhar/core/theme/theme_controller.dart';
+import 'package:shikhar/features/auth/login_screen.dart';
 import 'package:shikhar/features/auth/session_controller.dart';
 
 void main() {
@@ -50,6 +51,20 @@ void main() {
     await session.completeOnboarding(programmeId: 'cbse-10', classLevel: 10);
     expect(session.profile?.programmeId, 'cbse-9');
     expect(session.profile?.assignedClassId, 'class-9');
+  });
+
+  testWidgets('login offers password recovery without exposing an account', (tester) async {
+    final session = SessionController();
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: session,
+        child: const MaterialApp(home: LoginScreen()),
+      ),
+    );
+    expect(find.text('Forgot password?'), findsOneWidget);
+    await tester.tap(find.text('Forgot password?'));
+    await tester.pump();
+    expect(find.text('Enter your email address first.'), findsOneWidget);
   });
 
   test('attempts and chapter completion persist locally', () async {

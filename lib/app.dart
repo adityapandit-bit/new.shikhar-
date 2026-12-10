@@ -9,6 +9,7 @@ import 'features/admin/admin_shell.dart';
 import 'features/auth/access_status_screen.dart';
 import 'features/auth/login_screen.dart';
 import 'features/auth/onboarding_screen.dart';
+import 'features/auth/reset_password_screen.dart';
 import 'features/auth/session_controller.dart';
 import 'features/shared/app_update_prompt.dart';
 import 'features/shared/brand_mark.dart';
@@ -52,6 +53,7 @@ class _AuthGateState extends State<AuthGate> {
     if (session.isInitializing) {
       return const _BootScreen(message: 'Restoring your secure session…');
     }
+    if (session.isRecoveringPassword) return const ResetPasswordScreen();
     if (session.profile == null) {
       _syncedUserId = null;
       return const LoginScreen();

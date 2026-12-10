@@ -171,6 +171,7 @@ class SessionController extends ChangeNotifier {
   bool isBusy = false;
   bool isInitializing = false;
   bool emailConfirmationSent = false;
+  bool isRecoveringPassword = false;
   String? error;
 
   bool get isAuthenticated => profile != null;
@@ -185,6 +186,10 @@ class SessionController extends ChangeNotifier {
     try {
       final session = _auth.currentSession;
       if (session != null) {
+        if (kIsWeb) {
+          final fragment = Uri.base.fragment;
+          isRecoveringPassword = fragment.contains('type=recovery');
+        }
         await _loadProfile();
       } else {
         profile = null;
@@ -194,7 +199,12 @@ class SessionController extends ChangeNotifier {
           case AuthChangeEvent.signedOut:
             profile = null;
             isOffline = false;
+            isRecoveringPassword = false;
             error = null;
+            notifyListeners();
+            break;
+          case AuthChangeEvent.passwordRecovery:
+            isRecoveringPassword = true;
             notifyListeners();
             break;
           case AuthChangeEvent.signedIn:
@@ -258,6 +268,39 @@ class SessionController extends ChangeNotifier {
     });
   }
 
+  Future<bool> sendPasswordResetEmail(String email) {
+    final address = email.trim().toLowerCase();
+    if (!address.contains('@') || !address.contains('.')) {
+      error = 'Enter a valid email address.';
+      return Future.value(false);
+    }
+    return _runAuth(() async {
+      await _auth.resetPasswordForEmail(
+        address,
+        redirectTo: kIsWeb
+            ? 'https://adityapandit-bit.github.io/new.shikhar-/'
+            : 'shikhar://reset-password',
+      );
+    });
+  }
+
+  Future<bool> completePasswordRecovery(String newPassword) {
+    return _runAuth(() async {
+      await _auth.updateUser(UserAttributes(password: newPassword));
+      await _auth.signOut();
+      profile = null;
+      isRecoveringPassword = false;
+    });
+  }
+
+  Future<void> cancelPasswordRecovery() async {
+    if (_auth.currentSession != null) await _auth.signOut();
+    profile = null;
+    isRecoveringPassword = false;
+    error = null;
+    notifyListeners();
+  }
+
   Future<bool> refreshProfile() async {
     return _runAuth(() async {
       if (_auth.currentSession == null) {
@@ -279,6 +322,7 @@ class SessionController extends ChangeNotifier {
     } finally {
       profile = null;
       isOffline = false;
+      isRecoveringPassword = false;
       isBusy = false;
       error = null;
       emailConfirmationSent = false;
@@ -385,6 +429,9 @@ class SessionController extends ChangeNotifier {
       await action();
       return true;
     } on AuthException catch (exception) {
+      error = exception.message;
+      return false;
+    } on _AuthException catch (exception) {
       error = exception.message;
       return false;
     } catch (_) {

@@ -45,7 +45,6 @@ jobs:
           path: build/web
 
   deploy:
-    if: github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10

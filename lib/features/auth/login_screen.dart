@@ -57,6 +57,26 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
+  Future<void> _forgotPassword() async {
+    final email = _emailController.text.trim();
+    if (!email.contains('@') || !email.contains('.')) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Enter your email address first.')),
+      );
+      return;
+    }
+    final session = context.read<SessionController>();
+    final sent = await session.sendPasswordResetEmail(email);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(sent
+            ? 'If an account exists for this email, a password reset link is on its way.'
+            : session.error ?? 'Could not send the reset email.'),
+      ),
+    );
+  }
+
   Future<void> _resend() async {
     final session = context.read<SessionController>();
     final sent = await session.resendConfirmation(_emailController.text);
@@ -96,6 +116,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     }),
                     onSubmit: _submit,
                     onResend: _resend,
+                    onForgotPassword: _forgotPassword,
                   );
                   if (wide) {
                     return Row(
@@ -253,6 +274,7 @@ class _AuthForm extends StatelessWidget {
     required this.onToggleMode,
     required this.onSubmit,
     required this.onResend,
+    required this.onForgotPassword,
   });
 
   final GlobalKey<FormState> formKey;
@@ -268,6 +290,7 @@ class _AuthForm extends StatelessWidget {
   final VoidCallback onToggleMode;
   final VoidCallback onSubmit;
   final VoidCallback onResend;
+  final VoidCallback onForgotPassword;
 
   @override
   Widget build(BuildContext context) {
@@ -340,6 +363,14 @@ class _AuthForm extends StatelessWidget {
             ),
             validator: (value) => (value?.length ?? 0) < 6 ? 'Use at least 6 characters.' : null,
           ),
+          if (!isSignUp)
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: busy ? null : onForgotPassword,
+                child: const Text('Forgot password?'),
+              ),
+            ),
           if (isSignUp) ...[
             const SizedBox(height: 16),
             TextFormField(

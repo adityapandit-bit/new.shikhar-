@@ -18,6 +18,7 @@ Future<void> main() async {
   await Supabase.initialize(
     url: SupabaseConfig.url,
     publishableKey: SupabaseConfig.publishableKey,
+    authOptions: const FlutterAuthClientOptions(detectSessionInUri: true),
   );
   final themeController = ThemeController();
   await themeController.init();

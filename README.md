@@ -22,7 +22,8 @@ SHIKHAR is a Flutter app for Android and web with Supabase-backed accounts, admi
   - Programme/class resources and live learning reports
   - OpenAI admin copilot for drafts and planning; it never mutates content directly
 - **Teacher tools:** freehand whiteboard and programme library for provisioned teacher accounts
-- **Settings:** progress PDF, JSON backup, password change, local cache reset, PWA install and in-app APK updates
+- **Authentication:** email verification, admin approval, forgot-password recovery, local cache reset and in-app APK updates
+- **Password recovery:** the deployed web URL is `https://adityapandit-bit.github.io/new.shikhar-/`; Supabase must use this as Site URL and allow `https://adityapandit-bit.github.io/new.shikhar-/**` plus `shikhar://reset-password`. Android recovery links open the installed app; browser links open the deployed web app.
 - **Design:** SHIKHAR Design System 2.0, Manrope, Devanagari fallback, light/dark themes and responsive layouts
 
 ## Supabase project
