@@ -29,7 +29,7 @@ void main() {
     );
     expect(approved.canAccessClass, isTrue);
 
-    const restored = UserProfile.fromAccount(approved.toJson());
+    final restored = UserProfile.fromAccount(approved.toJson());
     expect(restored.approvalStatus, ApprovalStatus.approved);
     expect(restored.assignedClassId, 'class-9');
     expect(restored.programmeId, 'cbse-9');

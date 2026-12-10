@@ -251,7 +251,7 @@ class SupabaseRepository {
       final testIds = testRows.map((row) => (row as Map)['id'] as String).toList();
       final questionRows = testIds.isEmpty
           ? <dynamic>[]
-          : await client.from('test_questions').select().in_('test_id', testIds).order('question_order');
+          : await client.from('test_questions').select().inFilter('test_id', testIds).order('question_order');
       final questionsByTest = <String, List<Map<String, dynamic>>>{};
       for (final rawQuestion in questionRows) {
         final question = Map<String, dynamic>.from(rawQuestion as Map);
