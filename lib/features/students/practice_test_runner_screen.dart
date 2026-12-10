@@ -66,13 +66,14 @@ class _PracticeTestRunnerScreenState extends State<PracticeTestRunnerScreen> {
   Future<void> _submit({bool autoSubmitted = false}) async {
     if (_submitted || _submitting) return;
     _submitting = true;
+    final appController = context.read<AppController>();
     final duration = widget.test.durationMinutes * 60 - _remainingSeconds.clamp(0, widget.test.durationMinutes * 60).toInt();
     final answers = Map<int, int>.from(_answers);
     PracticeTest resultTest = widget.test;
     Attempt attempt;
     try {
       if (widget.test.isRemote) {
-        final result = await context.read<AppController>().submitRemoteTest(test: widget.test, answers: answers, durationSeconds: duration);
+        final result = await appController.submitRemoteTest(test: widget.test, answers: answers, durationSeconds: duration);
         attempt = result.attempt;
         resultTest = result.test;
       } else {
@@ -104,7 +105,7 @@ class _PracticeTestRunnerScreenState extends State<PracticeTestRunnerScreen> {
     _submitted = true;
     _submitting = false;
     _timer?.cancel();
-    await context.read<AppController>().recordAttempt(attempt);
+    await appController.recordAttempt(attempt);
     if (!mounted) return;
     if (autoSubmitted) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Time is up. Your test was submitted automatically.')));

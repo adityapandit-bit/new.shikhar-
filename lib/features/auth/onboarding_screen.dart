@@ -62,7 +62,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    'SHIKHAR keeps notes, tests and progress separate for each programme. You can change this later from Settings.',
+                    'SHIKHAR keeps notes, tests and progress separate for each programme. Teachers can change this later from the profile menu. Students receive their programme from an administrator.',
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.5),
                   ),
                   const SizedBox(height: 30),

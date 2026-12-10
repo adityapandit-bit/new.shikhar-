@@ -162,6 +162,7 @@ class SessionController extends ChangeNotifier {
   SessionController({SupabaseClient? client}) : _client = client;
 
   static const _profileCacheKey = 'shikhar_supabase_profile_cache';
+  static const _teacherProgrammeKeyPrefix = 'shikhar_teacher_programme_';
 
   final SupabaseClient? _client;
   StreamSubscription<AuthState>? _authSubscription;
@@ -308,14 +309,22 @@ class SessionController extends ChangeNotifier {
   // Teacher accounts are provisioned internally and may still choose a
   // programme. Student programme access always comes from admin assignment.
   Future<void> completeOnboarding({required String programmeId, int? classLevel}) async {
-    if (profile == null || !profile!.isTeacher) return;
-    profile = profile!.copyWith(programmeId: programmeId, classLevel: classLevel);
+    final current = profile;
+    if (current == null || !current.isTeacher) return;
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.setString('$_teacherProgrammeKeyPrefix${current.id}', programmeId);
+    profile = current.copyWith(programmeId: programmeId, classLevel: classLevel);
+    await _cacheProfile(profile!);
     notifyListeners();
   }
 
   Future<void> clearProgramme() async {
-    if (profile == null || !profile!.isTeacher) return;
-    profile = profile!.copyWith(clearProgramme: true);
+    final current = profile;
+    if (current == null || !current.isTeacher) return;
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.remove('$_teacherProgrammeKeyPrefix${current.id}');
+    profile = current.copyWith(clearProgramme: true);
+    await _cacheProfile(profile!);
     notifyListeners();
   }
 
@@ -333,7 +342,18 @@ class SessionController extends ChangeNotifier {
     if (classId != null) {
       assignedClass = await _supabase.from('learning_classes').select('id,name,programme_id').eq('id', classId).maybeSingle();
     }
-    profile = UserProfile.fromProfileRow(row, assignedClass: assignedClass);
+    var loadedProfile = UserProfile.fromProfileRow(row, assignedClass: assignedClass);
+    if (loadedProfile.isTeacher) {
+      final preferences = await SharedPreferences.getInstance();
+      final teacherProgramme = preferences.getString('$_teacherProgrammeKeyPrefix${loadedProfile.id}');
+      if (teacherProgramme != null) {
+        loadedProfile = loadedProfile.copyWith(
+          programmeId: teacherProgramme,
+          classLevel: int.tryParse(teacherProgramme.split('-').last),
+        );
+      }
+    }
+    profile = loadedProfile;
     isOffline = false;
     error = null;
     await _cacheProfile(profile!);

@@ -245,8 +245,12 @@ class AppController extends ChangeNotifier {
     try {
       if (_profile!.isAdmin) {
         final remoteResources = await repository.fetchResources();
+        final remoteIds = remoteResources.map((resource) => resource.id).toSet();
         final resourceMap = {for (final resource in resources) resource.id: resource, for (final resource in remoteResources) resource.id: resource};
         resources = resourceMap.values.toList();
+        for (final resource in resources) {
+          if (!remoteIds.contains(resource.id)) await repository.upsertResource(resource);
+        }
         await _persistLocal();
         notifyListeners();
         return;

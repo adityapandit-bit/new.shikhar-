@@ -58,12 +58,12 @@ class _AuthGateState extends State<AuthGate> {
     }
 
     final profile = session.profile!;
-    if (profile.isAdmin) return const AdminShell();
-
     if (_syncedUserId != profile.id) {
       _syncedUserId = profile.id;
       WidgetsBinding.instance.addPostFrameCallback((_) => _synchronize(profile));
     }
+
+    if (profile.isAdmin) return const AdminShell();
 
     if (profile.isTeacher) {
       if (profile.programmeId == null) return const OnboardingScreen();

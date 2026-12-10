@@ -35,6 +35,23 @@ void main() {
     expect(restored.programmeId, 'cbse-9');
   });
 
+  test('students cannot self-select a programme during onboarding', () async {
+    final session = SessionController();
+    session.profile = const UserProfile(
+      id: 'approved',
+      fullName: 'Approved',
+      email: 'approved@example.com',
+      role: UserRole.student,
+      approvalStatus: ApprovalStatus.approved,
+      isActive: true,
+      assignedClassId: 'class-9',
+      programmeId: 'cbse-9',
+    );
+    await session.completeOnboarding(programmeId: 'cbse-10', classLevel: 10);
+    expect(session.profile?.programmeId, 'cbse-9');
+    expect(session.profile?.assignedClassId, 'class-9');
+  });
+
   test('attempts and chapter completion persist locally', () async {
     final app = AppController();
     await app.init();
