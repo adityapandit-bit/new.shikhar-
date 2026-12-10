@@ -319,11 +319,13 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> _clearRemoteProgress() async {
-    if (!_canUseRemote || _profile!.isAdmin) return;
+    final profile = _profile;
+    final repository = _supabaseRepository;
+    if (repository == null || profile == null || profile.isAdmin || !profile.canAccessClass) return;
     try {
-      await _supabaseRepository.deleteAllAttempts(_profile!.id);
-      await _supabaseRepository.deleteAllChapterProgress(_profile!.id);
-      await _supabaseRepository.deleteAllFocusSessions(_profile!.id);
+      await repository.deleteAllAttempts(profile.id);
+      await repository.deleteAllChapterProgress(profile.id);
+      await repository.deleteAllFocusSessions(profile.id);
     } catch (_) {}
   }
 
