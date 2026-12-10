@@ -7,6 +7,7 @@ import '../../core/data/app_controller.dart';
 import '../../core/theme/theme_controller.dart';
 import '../auth/session_controller.dart';
 import '../shared/brand_mark.dart';
+import '../shared/chat_list_screen.dart';
 import '../shared/global_search_screen.dart';
 import '../shared/settings_screen.dart';
 import 'dashboard_screen.dart';
@@ -66,6 +67,7 @@ class _StudentShellState extends State<StudentShell> {
       LibraryScreen(programme: widget.programme, initialSubjectId: _librarySubjectId),
       TestsScreen(programme: widget.programme),
       const ProgressScreen(),
+      const ChatListScreen(),
     ];
     final wide = MediaQuery.sizeOf(context).width >= 900;
     final content = Align(
@@ -144,6 +146,7 @@ class _StudentShellState extends State<StudentShell> {
           NavigationRailDestination(icon: Icon(Icons.local_library_outlined), selectedIcon: Icon(Icons.local_library), label: Text('Library')),
           NavigationRailDestination(icon: Icon(Icons.quiz_outlined), selectedIcon: Icon(Icons.quiz), label: Text('Practice')),
           NavigationRailDestination(icon: Icon(Icons.insights_outlined), selectedIcon: Icon(Icons.insights), label: Text('Progress')),
+          NavigationRailDestination(icon: Icon(Icons.chat_bubble_outline), selectedIcon: Icon(Icons.chat_bubble), label: Text('Messages')),
         ],
       );
 
@@ -155,6 +158,7 @@ class _StudentShellState extends State<StudentShell> {
           NavigationDestination(icon: Icon(Icons.local_library_outlined), selectedIcon: Icon(Icons.local_library), label: 'Library'),
           NavigationDestination(icon: Icon(Icons.quiz_outlined), selectedIcon: Icon(Icons.quiz), label: 'Practice'),
           NavigationDestination(icon: Icon(Icons.insights_outlined), selectedIcon: Icon(Icons.insights), label: 'Progress'),
+          NavigationDestination(icon: Icon(Icons.chat_bubble_outline), selectedIcon: Icon(Icons.chat_bubble), label: 'Messages'),
         ],
       );
 

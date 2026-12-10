@@ -24,6 +24,7 @@ SHIKHAR is a Flutter app for Android and web with Supabase-backed accounts, admi
 - **Teacher tools:** freehand whiteboard and programme library for provisioned teacher accounts
 - **Authentication:** email verification, admin approval, forgot-password recovery, local cache reset and in-app APK updates
 - **Password recovery:** the deployed web URL is `https://adityapandit-bit.github.io/new.shikhar-/`; Supabase must use this as Site URL and allow `https://adityapandit-bit.github.io/new.shikhar-/**` plus `shikhar://reset-password`. Android recovery links open the installed app; browser links open the deployed web app.
+- **Personal chat:** approved students can privately message the admin from Messages; admins can start a conversation from Messages or any approved student's approval card. RPC-validated conversations, participant-only reads, immutable sends and read receipts are enforced by Supabase.
 - **Design:** SHIKHAR Design System 2.0, Manrope, Devanagari fallback, light/dark themes and responsive layouts
 
 ## Supabase project
@@ -59,6 +60,7 @@ Migrations live in `supabase/migrations/` and have been applied to the project:
 4. `20261209_shikhar_require_verified_email.sql` — blocks approval until Supabase email confirmation and exposes verification status to admins.
 5. `20261209_shikhar_secure_practice_tests.sql` — removes student access to answer-key columns, grades online tests in a security-definer RPC, and makes legacy attempt/AI history tables read-only for students.
 6. `20261209_shikhar_allow_attempt_reset.sql` — lets students delete only their own server-graded attempt history.
+7. `20261210_shikhar_personal_chat.sql` — creates private admin/student conversations, messages, participant RLS and validated chat RPCs.
 7. `20261209_shikhar_harden_grants.sql` — removes anonymous table access and non-RLS privileges such as `TRUNCATE` from authenticated clients.
 
 For a new project, apply them in order with the Supabase CLI:

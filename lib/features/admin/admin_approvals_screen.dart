@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/supabase/supabase_repository.dart';
+import '../shared/chat_screen.dart';
 
 class AdminApprovalsScreen extends StatefulWidget {
   const AdminApprovalsScreen({super.key});
@@ -84,10 +85,25 @@ class _AdminApprovalsScreenState extends State<AdminApprovalsScreen> {
                   student: student,
                   classes: _classes,
                   onReview: () => _openReview(student),
+                  onChat: student['approval_status'] == 'approved' ? () => _openChat(student) : null,
                 )),
         ],
       ),
     );
+  }
+
+  Future<void> _openChat(Map<String, dynamic> student) async {
+    try {
+      final id = await _repository.startChatConversation(studentId: student['id'] as String);
+      final conversations = await _repository.listChatConversations();
+      if (!mounted) return;
+      final conversation = conversations.firstWhere((item) => item['id'] == id);
+      await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => ChatScreen(conversation: conversation)));
+      if (mounted) await _load();
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not open this chat.')));
+    }
   }
 
   Future<void> _openReview(Map<String, dynamic> student) async {
@@ -175,11 +191,12 @@ class _AdminApprovalsScreenState extends State<AdminApprovalsScreen> {
 }
 
 class _StudentCard extends StatelessWidget {
-  const _StudentCard({required this.student, required this.classes, required this.onReview});
+  const _StudentCard({required this.student, required this.classes, required this.onReview, this.onChat});
 
   final Map<String, dynamic> student;
   final List<LearningClass> classes;
   final VoidCallback onReview;
+  final VoidCallback? onChat;
 
   @override
   Widget build(BuildContext context) {
@@ -228,7 +245,14 @@ class _StudentCard extends StatelessWidget {
             Text(student['approval_note'] as String, style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12, height: 1.4)),
           ],
           const SizedBox(height: 10),
-          Align(alignment: Alignment.centerRight, child: FilledButton.tonal(onPressed: onReview, child: const Text('Review access'))),
+          Wrap(
+            alignment: WrapAlignment.end,
+            spacing: 8,
+            children: [
+              if (onChat != null) OutlinedButton.icon(onPressed: onChat, icon: const Icon(Icons.chat_outlined), label: const Text('Message')),
+              FilledButton.tonal(onPressed: onReview, child: const Text('Review access')),
+            ],
+          ),
         ],
       ),
     );

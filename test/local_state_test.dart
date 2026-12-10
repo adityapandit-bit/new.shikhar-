@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shikhar/core/curriculum/curriculum_models.dart';
 import 'package:shikhar/core/data/app_controller.dart';
 import 'package:shikhar/core/theme/theme_controller.dart';
+import 'package:shikhar/core/supabase/supabase_repository.dart';
 import 'package:shikhar/features/auth/login_screen.dart';
 import 'package:shikhar/features/auth/session_controller.dart';
 
@@ -52,6 +53,19 @@ void main() {
     await session.completeOnboarding(programmeId: 'cbse-10', classLevel: 10);
     expect(session.profile?.programmeId, 'cbse-9');
     expect(session.profile?.assignedClassId, 'class-9');
+  });
+
+  test('chat messages decode server timestamps', () {
+    final message = ChatMessage.fromRow({
+      'id': 'message-1',
+      'conversation_id': 'conversation-1',
+      'sender_id': 'student-1',
+      'body': 'Sir, I have a doubt.',
+      'created_at': '2026-12-10T18:30:00Z',
+    });
+    expect(message.body, 'Sir, I have a doubt.');
+    expect(message.conversationId, 'conversation-1');
+    expect(message.createdAt.isUtc, isFalse);
   });
 
   testWidgets('login offers password recovery without exposing an account', (tester) async {

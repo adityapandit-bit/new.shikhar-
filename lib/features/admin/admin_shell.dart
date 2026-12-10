@@ -6,6 +6,7 @@ import '../../core/data/app_controller.dart';
 import '../../core/theme/theme_controller.dart';
 import '../ai/ai_assistant_screen.dart';
 import '../auth/session_controller.dart';
+import '../shared/chat_list_screen.dart';
 import '../shared/settings_screen.dart';
 import 'admin_approvals_screen.dart';
 import 'admin_content_screen.dart';
@@ -27,7 +28,7 @@ class _AdminShellState extends State<AdminShell> {
     final session = context.watch<SessionController>();
     return Scaffold(
       appBar: AppBar(
-        title: Text(['Admin overview', 'Approvals', 'Chapter CMS', 'Resources', 'Reports'][_index]),
+        title: Text(['Admin overview', 'Approvals', 'Chapter CMS', 'Resources', 'Reports', 'Messages'][_index]),
         actions: [
           IconButton(
             tooltip: 'AI admin copilot',
@@ -72,6 +73,7 @@ class _AdminShellState extends State<AdminShell> {
             AdminContentScreen(),
             ResourceManagementScreen(),
             AdminReportsScreen(),
+            const ChatListScreen(),
           ],
         ),
       ),
@@ -84,6 +86,7 @@ class _AdminShellState extends State<AdminShell> {
           NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'Content'),
           NavigationDestination(icon: Icon(Icons.link_outlined), selectedIcon: Icon(Icons.link), label: 'Resources'),
           NavigationDestination(icon: Icon(Icons.analytics_outlined), selectedIcon: Icon(Icons.analytics), label: 'Reports'),
+          NavigationDestination(icon: Icon(Icons.chat_bubble_outline), selectedIcon: Icon(Icons.chat_bubble), label: 'Messages'),
         ],
       ),
     );

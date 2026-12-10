@@ -7,6 +7,24 @@ import '../data/app_controller.dart' show FocusSession;
 import '../curriculum/curriculum_models.dart';
 import '../curriculum/curriculum_repository.dart';
 
+class ChatMessage {
+  const ChatMessage({required this.id, required this.conversationId, required this.senderId, required this.body, required this.createdAt});
+
+  factory ChatMessage.fromRow(Map<String, dynamic> row) => ChatMessage(
+        id: row['id'] as String,
+        conversationId: row['conversation_id'] as String,
+        senderId: row['sender_id'] as String,
+        body: row['body'] as String,
+        createdAt: DateTime.parse(row['created_at'] as String).toLocal(),
+      );
+
+  final String id;
+  final String conversationId;
+  final String senderId;
+  final String body;
+  final DateTime createdAt;
+}
+
 class LearningClass {
   const LearningClass({required this.id, required this.name, this.programmeId, required this.isActive, this.sortOrder = 0});
 
@@ -200,8 +218,31 @@ class SupabaseRepository {
   }
 
   Future<List<Map<String, dynamic>>> listStudents() async {
-    final rows = await client.rpc('admin_list_students');
-    return rows.map((row) => Map<String, dynamic>.from(row as Map)).toList();
+    final dynamic rows = await client.rpc<dynamic>('admin_list_students');
+    return (rows as List<dynamic>).map((row) => Map<String, dynamic>.from(row as Map)).toList();
+  }
+
+  Future<List<Map<String, dynamic>>> listChatConversations() async {
+    final dynamic rows = await client.rpc<dynamic>('list_chat_conversations');
+    return (rows as List<dynamic>).map((row) => Map<String, dynamic>.from(row as Map)).toList();
+  }
+
+  Future<String> startChatConversation({String? studentId}) async {
+    final dynamic result = await client.rpc<dynamic>('start_chat_conversation', params: {'p_student_id': studentId});
+    return result as String;
+  }
+
+  Future<List<ChatMessage>> listChatMessages(String conversationId) async {
+    final dynamic rows = await client.rpc<dynamic>('list_chat_messages', params: {'p_conversation_id': conversationId});
+    return (rows as List<dynamic>).map((row) => ChatMessage.fromRow(Map<String, dynamic>.from(row as Map))).toList();
+  }
+
+  Future<void> sendChatMessage({required String conversationId, required String body}) async {
+    await client.rpc<dynamic>('send_chat_message', params: {'p_conversation_id': conversationId, 'p_body': body});
+  }
+
+  Future<void> markChatRead(String conversationId) async {
+    await client.rpc<dynamic>('mark_chat_read', params: {'p_conversation_id': conversationId});
   }
 
   Future<void> reviewStudent({required String userId, required String status, String? classId, String? note}) async {
