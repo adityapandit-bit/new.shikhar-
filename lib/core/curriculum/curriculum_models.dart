@@ -286,6 +286,7 @@ class PracticeTest {
     required this.programmeId,
     required this.durationMinutes,
     required this.questions,
+    this.isRemote = false,
   });
 
   final String id;
@@ -295,6 +296,7 @@ class PracticeTest {
   final String programmeId;
   final int durationMinutes;
   final List<Question> questions;
+  final bool isRemote;
 
   int get totalQuestions => questions.length;
 
@@ -306,6 +308,7 @@ class PracticeTest {
       subjectName: json['subjectName'] as String,
       programmeId: json['programmeId'] as String,
       durationMinutes: (json['durationMinutes'] as num?)?.toInt() ?? 10,
+      isRemote: json['isRemote'] as bool? ?? false,
       questions: (json['questions'] as List<dynamic>? ?? const [])
           .map((item) => Question.fromJson(item as Map<String, dynamic>))
           .toList(growable: false),
@@ -319,6 +322,7 @@ class PracticeTest {
         'subjectName': subjectName,
         'programmeId': programmeId,
         'durationMinutes': durationMinutes,
+        'isRemote': isRemote,
         'questions': questions.map((question) => question.toJson()).toList(),
       };
 }

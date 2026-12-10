@@ -22,6 +22,7 @@ class _PracticeTestRunnerScreenState extends State<PracticeTestRunnerScreen> {
   int _currentIndex = 0;
   final Map<int, int> _answers = {};
   bool _submitted = false;
+  bool _submitting = false;
 
   @override
   void initState() {
@@ -63,26 +64,46 @@ class _PracticeTestRunnerScreenState extends State<PracticeTestRunnerScreen> {
   }
 
   Future<void> _submit({bool autoSubmitted = false}) async {
-    if (_submitted) return;
-    _submitted = true;
-    _timer?.cancel();
-    var score = 0;
-    for (var index = 0; index < widget.test.questions.length; index++) {
-      if (_answers[index] == widget.test.questions[index].correctIndex) score++;
-    }
+    if (_submitted || _submitting) return;
+    _submitting = true;
     final duration = widget.test.durationMinutes * 60 - _remainingSeconds.clamp(0, widget.test.durationMinutes * 60).toInt();
-    final attempt = Attempt(
-      id: '${DateTime.now().microsecondsSinceEpoch}-${widget.test.id}',
-      testId: widget.test.id,
-      testTitle: widget.test.title,
-      subjectId: widget.test.subjectId,
-      subjectName: widget.test.subjectName,
-      programmeId: widget.test.programmeId,
-      score: score,
-      total: widget.test.totalQuestions,
-      durationSeconds: duration,
-      completedAt: DateTime.now(),
-    );
+    final answers = Map<int, int>.from(_answers);
+    PracticeTest resultTest = widget.test;
+    Attempt attempt;
+    try {
+      if (widget.test.isRemote) {
+        final result = await context.read<AppController>().submitRemoteTest(test: widget.test, answers: answers, durationSeconds: duration);
+        attempt = result.attempt;
+        resultTest = result.test;
+      } else {
+        var score = 0;
+        for (var index = 0; index < widget.test.questions.length; index++) {
+          if (answers[index] == widget.test.questions[index].correctIndex) score++;
+        }
+        attempt = Attempt(
+          id: '${DateTime.now().microsecondsSinceEpoch}-${widget.test.id}',
+          testId: widget.test.id,
+          testTitle: widget.test.title,
+          subjectId: widget.test.subjectId,
+          subjectName: widget.test.subjectName,
+          programmeId: widget.test.programmeId,
+          score: score,
+          total: widget.test.totalQuestions,
+          durationSeconds: duration,
+          completedAt: DateTime.now(),
+        );
+      }
+    } catch (_) {
+      _submitting = false;
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('This online test could not be submitted. Check your connection and try again; your answers are still here.')),
+      );
+      return;
+    }
+    _submitted = true;
+    _submitting = false;
+    _timer?.cancel();
     await context.read<AppController>().recordAttempt(attempt);
     if (!mounted) return;
     if (autoSubmitted) {
@@ -90,7 +111,7 @@ class _PracticeTestRunnerScreenState extends State<PracticeTestRunnerScreen> {
     }
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
-        builder: (_) => TestResultScreen(test: widget.test, attempt: attempt, answers: Map<int, int>.from(_answers)),
+        builder: (_) => TestResultScreen(test: resultTest, attempt: attempt, answers: answers),
       ),
     );
   }

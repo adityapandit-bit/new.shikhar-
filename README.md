@@ -56,6 +56,9 @@ Migrations live in `supabase/migrations/` and have been applied to the project:
 2. `20261209_shikhar_enable_rls.sql` — explicitly enables RLS on every app table.
 3. `20261209_shikhar_resource_class_isolation.sql` — ties shared resources to a specific class.
 4. `20261209_shikhar_require_verified_email.sql` — blocks approval until Supabase email confirmation and exposes verification status to admins.
+5. `20261209_shikhar_secure_practice_tests.sql` — removes student access to answer-key columns, grades online tests in a security-definer RPC, and makes legacy attempt/AI history tables read-only for students.
+6. `20261209_shikhar_allow_attempt_reset.sql` — lets students delete only their own server-graded attempt history.
+7. `20261209_shikhar_harden_grants.sql` — removes anonymous table access and non-RLS privileges such as `TRUNCATE` from authenticated clients.
 
 For a new project, apply them in order with the Supabase CLI:
 
@@ -109,10 +112,12 @@ The server rejects non-admin imports. Draft chapters and topics remain invisible
 
 Supabase is the source of truth for identity, approval, class assignment, published curriculum, attempts, chapter completion, focus sessions, preferences, resources and AI conversations.
 
+Online practice tests are graded by Supabase after submission; students never receive answer-key columns while taking them. They require a connection to submit. Bundled curriculum tests remain available offline and are scored on-device.
+
 The app keeps a local cache for resilience:
 
 - Profile cache: `shikhar_supabase_profile_cache`
-- Programme cache: `shikhar_curriculum_cache_<user-id>_<class-id>`
+- Programme cache: `shikhar_curriculum_cache_v2_<user-id>_<class-id>` (sanitized online tests; answer keys are never cached)
 - Attempts: `shikhar_attempts_<user-id>`
 - Completed chapters: `shikhar_chapters_<user-id>`
 - Focus sessions: `shikhar_focus_sessions_<user-id>`

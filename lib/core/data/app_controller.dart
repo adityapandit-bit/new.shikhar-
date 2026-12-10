@@ -51,7 +51,16 @@ class AppController extends ChangeNotifier {
     attempts = [attempt, ...attempts.where((item) => item.id != attempt.id)];
     await _persistLocal();
     notifyListeners();
-    await _pushAttempt(attempt);
+  }
+
+  Future<({Attempt attempt, PracticeTest test})> submitRemoteTest({
+    required PracticeTest test,
+    required Map<int, int> answers,
+    required int durationSeconds,
+  }) async {
+    final repository = _supabaseRepository;
+    if (repository == null) throw StateError('Online test submission is not configured.');
+    return repository.submitPracticeTest(test: test, answers: answers, durationSeconds: durationSeconds);
   }
 
   Future<void> setChapterCompleted(String chapterId, bool completed) async {
@@ -256,9 +265,6 @@ class AppController extends ChangeNotifier {
       final resourceMap = {for (final resource in resources) resource.id: resource, for (final resource in remoteResources) resource.id: resource};
       resources = resourceMap.values.toList();
       await _persistLocal();
-      for (final attempt in attempts) {
-        await repository.upsertAttempt(userId, attempt);
-      }
       for (final entry in completedChapters.entries) {
         await repository.upsertChapterProgress(userId, entry.key, entry.value);
       }
@@ -269,13 +275,6 @@ class AppController extends ChangeNotifier {
     } catch (_) {
       // Local state remains authoritative while offline. The next sync retries.
     }
-  }
-
-  Future<void> _pushAttempt(Attempt attempt) async {
-    if (!_canUseRemote || _profile!.isAdmin) return;
-    try {
-      await _supabaseRepository!.upsertAttempt(_profile!.id, attempt);
-    } catch (_) {}
   }
 
   Future<void> _pushChapterProgress(String chapterId, bool completed) async {

@@ -251,7 +251,7 @@ class SupabaseRepository {
       final testIds = testRows.map((row) => (row as Map)['id'] as String).toList();
       final questionRows = testIds.isEmpty
           ? <dynamic>[]
-          : await client.from('test_questions').select().inFilter('test_id', testIds).order('question_order');
+          : await client.from('test_questions').select('id,test_id,question_type,question_text,option_a,option_b,option_c,option_d,question_order').inFilter('test_id', testIds).order('question_order');
       final questionsByTest = <String, List<Map<String, dynamic>>>{};
       for (final rawQuestion in questionRows) {
         final question = Map<String, dynamic>.from(rawQuestion as Map);
@@ -270,6 +270,7 @@ class SupabaseRepository {
           programmeId: programmeId,
           durationMinutes: questions.length > 20 ? 30 : 10,
           questions: questions,
+          isRemote: true,
         ));
       }
 
@@ -324,10 +325,6 @@ class SupabaseRepository {
   Future<List<Attempt>> fetchAttempts(String userId) async {
     final rows = await client.from('student_test_attempts').select().eq('user_id', userId).order('completed_at', ascending: false);
     return rows.map((row) => Attempt.fromJson(Map<String, dynamic>.from(row as Map))).toList();
-  }
-
-  Future<void> upsertAttempt(String userId, Attempt attempt) async {
-    await client.from('student_test_attempts').upsert({...attempt.toJson(), 'user_id': userId}, onConflict: 'id');
   }
 
   Future<void> deleteAllAttempts(String userId) => client.from('student_test_attempts').delete().eq('user_id', userId);
@@ -403,6 +400,45 @@ class SupabaseRepository {
     return rows.map((row) => Map<String, dynamic>.from(row as Map)).toList();
   }
 
+  Future<({Attempt attempt, PracticeTest test})> submitPracticeTest({
+    required PracticeTest test,
+    required Map<int, int> answers,
+    required int durationSeconds,
+  }) async {
+    final response = await client.rpc('submit_practice_test', params: {
+      'p_test_id': test.id,
+      'p_answers': {for (final entry in answers.entries) '${entry.key}': entry.value},
+      'p_duration_seconds': durationSeconds,
+    });
+    final result = Map<String, dynamic>.from(response as Map);
+    final attempt = Attempt.fromJson(Map<String, dynamic>.from(result['attempt'] as Map));
+    final questions = (result['questions'] as List<dynamic>).map((item) {
+      final row = Map<String, dynamic>.from(item as Map);
+      return Question(
+        id: row['id'] as String,
+        chapterId: row['chapter_id'] as String? ?? '',
+        prompt: row['prompt'] as String,
+        options: (row['options'] as List<dynamic>).map((option) => option as String).toList(growable: false),
+        correctIndex: (row['correct_index'] as num).toInt(),
+        explanation: row['explanation'] as String? ?? '',
+        difficulty: row['difficulty'] as String? ?? 'Medium',
+      );
+    }).toList(growable: false);
+    return (
+      attempt: attempt,
+      test: PracticeTest(
+        id: test.id,
+        title: test.title,
+        subjectId: test.subjectId,
+        subjectName: test.subjectName,
+        programmeId: test.programmeId,
+        durationMinutes: test.durationMinutes,
+        questions: questions,
+        isRemote: true,
+      ),
+    );
+  }
+
   Future<Map<String, dynamic>> askAi({required String message, String? conversationId}) async {
     final response = await client.functions.invoke(
       'shikhar-ai',
@@ -411,24 +447,21 @@ class SupabaseRepository {
     return Map<String, dynamic>.from(response.data as Map);
   }
 
-  String _cacheKey(String userId, String classId) => 'shikhar_curriculum_cache_${userId}_$classId';
+  String _cacheKey(String userId, String classId) => 'shikhar_curriculum_cache_v2_${userId}_$classId';
 
   List<Question> _questionsFromRows(List<Map<String, dynamic>> rows, {required String chapterId}) {
     final questions = <Question>[];
-    const optionIndexes = {'a': 0, 'b': 1, 'c': 2, 'd': 3};
     for (final row in rows) {
       if (row['question_type'] != 'mcq') continue;
       final options = [row['option_a'], row['option_b'], row['option_c'], row['option_d']];
       if (options.any((option) => option == null)) continue;
-      final correct = optionIndexes[row['correct_option'] as String?];
-      if (correct == null) continue;
       questions.add(Question(
         id: row['id'] as String,
         chapterId: chapterId,
         prompt: row['question_text'] as String,
         options: options.cast<String>(),
-        correctIndex: correct,
-        explanation: row['model_answer'] as String? ?? '',
+        correctIndex: -1,
+        explanation: '',
         difficulty: 'Medium',
       ));
     }

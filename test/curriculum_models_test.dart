@@ -155,6 +155,7 @@ void main() {
             programmeId: 'cbse-10',
             durationMinutes: 10,
             questions: [question],
+            isRemote: true,
           ),
         ],
       );
@@ -164,6 +165,7 @@ void main() {
       );
       final restored = CurriculumProgramme.fromJson(programme.toJson());
       expect(restored.subjects.single.tests.single.id, 'remote-test-1');
+      expect(restored.subjects.single.tests.single.isRemote, isTrue);
       expect(restored.subjects.single.tests.single.questions.single.correctIndex, 1);
     });
 
