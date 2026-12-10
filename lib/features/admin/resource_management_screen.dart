@@ -261,7 +261,7 @@ class _ResourceManagementScreenState extends State<ResourceManagementScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Delete resource?'),
-        content: Text('"${resource.title}" will be removed from this device.'),
+        content: Text('"${resource.title}" will be removed for this class.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
           FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Delete')),

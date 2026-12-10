@@ -260,13 +260,14 @@ class AppController extends ChangeNotifier {
       final remoteFocus = await repository.fetchFocusSessions(userId);
       final remoteGoal = await repository.fetchDailyGoal(userId);
       final remoteResources = await repository.fetchResources();
+      final localResources = resources.where((resource) => resource.classId == profile.assignedClassId).toList();
       final attemptMap = {for (final attempt in attempts) attempt.id: attempt, for (final attempt in remoteAttempts) attempt.id: attempt};
       attempts = attemptMap.values.toList()..sort((a, b) => b.completedAt.compareTo(a.completedAt));
       completedChapters = {...remoteProgress, ...completedChapters};
       final focusMap = {for (final session in focusSessions) session.id: session, for (final session in remoteFocus) session.id: session};
       focusSessions = focusMap.values.toList()..sort((a, b) => b.completedAt.compareTo(a.completedAt));
       if (remoteGoal != null) dailyGoalMinutes = remoteGoal;
-      final resourceMap = {for (final resource in resources) resource.id: resource, for (final resource in remoteResources) resource.id: resource};
+      final resourceMap = {for (final resource in localResources) resource.id: resource, for (final resource in remoteResources) resource.id: resource};
       resources = resourceMap.values.toList();
       await _persistLocal();
       for (final entry in completedChapters.entries) {

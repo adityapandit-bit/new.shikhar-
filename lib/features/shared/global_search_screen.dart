@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/curriculum/curriculum_models.dart';
 import '../../core/data/app_controller.dart';
+import '../auth/session_controller.dart';
 import '../students/note_reader_screen.dart';
 import '../students/practice_test_runner_screen.dart';
 import 'subject_icon.dart';
@@ -30,8 +31,9 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
   @override
   Widget build(BuildContext context) {
     final app = context.watch<AppController>();
+    final assignedClassId = context.watch<SessionController>().profile?.assignedClassId;
     final query = _query.trim().toLowerCase();
-    final entries = _entries(app.resources);
+    final entries = _entries(app.resources, assignedClassId: assignedClassId);
     final results = query.isEmpty
         ? entries.take(6).toList()
         : entries.where((entry) => '${entry.title} ${entry.subtitle} ${entry.type}'.toLowerCase().contains(query)).take(40).toList();
@@ -98,7 +100,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
     );
   }
 
-  List<_SearchEntry> _entries(List<ResourceItem> resources) {
+  List<_SearchEntry> _entries(List<ResourceItem> resources, {required String? assignedClassId}) {
     final entries = <_SearchEntry>[];
     for (final subject in widget.programme.subjects) {
       final color = parseColor(subject.color);
@@ -123,7 +125,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
         ));
       }
     }
-    for (final resource in resources.where((item) => item.programmeId == widget.programme.id)) {
+    for (final resource in resources.where((item) => item.programmeId == widget.programme.id && item.classId != null && item.classId == assignedClassId)) {
       entries.add(_SearchEntry(
         title: resource.title,
         subtitle: resource.description.isEmpty ? 'Shared resource' : resource.description,

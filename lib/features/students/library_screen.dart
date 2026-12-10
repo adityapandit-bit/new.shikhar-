@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/curriculum/curriculum_models.dart';
 import '../../core/data/app_controller.dart';
+import '../auth/session_controller.dart';
 import '../shared/subject_icon.dart';
 import 'note_reader_screen.dart';
 
@@ -38,6 +39,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   @override
   Widget build(BuildContext context) {
     final app = context.watch<AppController>();
+    final assignedClassId = context.watch<SessionController>().profile?.assignedClassId;
     final query = _query.trim().toLowerCase();
     final selectedSubjects = _subjectId == null ? widget.programme.subjects : widget.programme.subjects.where((subject) => subject.id == _subjectId).toList();
     final subjects = selectedSubjects.where((subject) {
@@ -47,6 +49,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
     }).toList();
     final resources = app.resources
         .where((resource) => resource.programmeId == widget.programme.id)
+        .where((resource) => resource.classId != null && resource.classId == assignedClassId)
         .where((resource) => query.isEmpty || '${resource.title} ${resource.description}'.toLowerCase().contains(query))
         .toList();
     return ListView(
