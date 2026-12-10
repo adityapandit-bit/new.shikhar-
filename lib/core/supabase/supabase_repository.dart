@@ -227,7 +227,7 @@ class SupabaseRepository {
       final chapterIds = chapterRows.map((row) => (row as Map)['id'] as String).toList();
       final topicRows = chapterIds.isEmpty
           ? <dynamic>[]
-          : await client.from('learning_topics').select().in_('chapter_id', chapterIds).eq('is_published', true).order('topic_order');
+          : await client.from('learning_topics').select().inFilter('chapter_id', chapterIds).eq('is_published', true).order('topic_order');
       final topicsByChapter = <String, List<Map<String, dynamic>>>{};
       for (final rawTopic in topicRows) {
         final topic = Map<String, dynamic>.from(rawTopic as Map);
