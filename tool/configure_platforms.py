@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Apply SHIKHAR branding to Flutter-generated Android and web host files."""
+"""Apply SHIKHAR branding and recovery links to generated platform hosts."""
 from __future__ import annotations
 
 import json
+import plistlib
 import re
 from pathlib import Path
 
@@ -16,6 +17,28 @@ def configure_android() -> None:
     text = manifest.read_text(encoding="utf-8")
     text = re.sub(r'android:label="[^"]*"', 'android:label="SHIKHAR"', text, count=1)
     manifest.write_text(text, encoding="utf-8")
+
+
+def configure_ios() -> None:
+    plist = ROOT / "ios" / "Runner" / "Info.plist"
+    if plist.exists():
+        data = plistlib.loads(plist.read_bytes())
+        data["CFBundleDisplayName"] = "SHIKHAR"
+        data["CFBundleName"] = "shikhar"
+        data["CFBundleURLTypes"] = [
+            {
+                "CFBundleTypeRole": "Editor",
+                "CFBundleURLName": "com.shikhar.auth",
+                "CFBundleURLSchemes": ["shikhar"],
+            }
+        ]
+        plist.write_bytes(plistlib.dumps(data, sort_keys=False))
+
+    podfile = ROOT / "ios" / "Podfile"
+    if podfile.exists():
+        text = podfile.read_text(encoding="utf-8")
+        text = re.sub(r"platform :ios, '[^']+'", "platform :ios, '13.0'", text, count=1)
+        podfile.write_text(text, encoding="utf-8")
 
 
 def configure_web() -> None:
@@ -83,6 +106,7 @@ def configure_web() -> None:
 
 def main() -> None:
     configure_android()
+    configure_ios()
     configure_web()
     print("Applied SHIKHAR platform branding.")
 

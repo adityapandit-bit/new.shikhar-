@@ -25,6 +25,7 @@ SHIKHAR is a Flutter app for Android and web with Supabase-backed accounts, admi
 - **Authentication:** email verification, admin approval, forgot-password recovery, local cache reset and in-app APK updates
 - **Password recovery:** the deployed web URL is `https://adityapandit-bit.github.io/new.shikhar-/`; Supabase must use this as Site URL and allow `https://adityapandit-bit.github.io/new.shikhar-/**` plus `shikhar://reset-password`. Android recovery links open the installed app; browser links open the deployed web app.
 - **Personal chat:** approved students can privately message the admin from Messages; admins can start a conversation from Messages or any approved student's approval card. RPC-validated conversations, participant-only reads, immutable sends and read receipts are enforced by Supabase.
+- **iOS:** a macOS CI job generates the iOS host, installs branded icons, configures the `shikhar://reset-password` recovery scheme and verifies a release build without code signing. iOS updates are distributed through App Store/TestFlight rather than the Android APK updater.
 - **Design:** SHIKHAR Design System 2.0, Manrope, Devanagari fallback, light/dark themes and responsive layouts
 
 ## Supabase project
@@ -159,7 +160,7 @@ tool/               curriculum generator and platform branding
 Flutter 3.27 or newer is required.
 
 ```bash
-flutter create --project-name shikhar --org com.shikhar --platforms=android,web --no-pub .
+flutter create --project-name shikhar --org com.shikhar --platforms=android,web,ios --no-pub .
 flutter pub get
 dart run flutter_launcher_icons
 python3 tool/configure_platforms.py
@@ -201,3 +202,20 @@ Tests enforce 30 packs, 20 MCQs per pack, four options, valid answers, programme
 Android releases retain the in-app updater. On launch and resume it checks the public GitHub latest-release redirect, with the GitHub API as a fallback, then downloads and opens Android's package installer. On-device pop-up/installer behavior still requires device verification.
 
 The web deployment workflow publishes a PWA with offline reuse and a one-tap install sheet where the browser supports `beforeinstallprompt`.
+
+### iOS build and distribution
+
+The `verify-ios` CI job runs on macOS and produces `SHIKHAR-ios-unsigned.zip`, an unsigned `Runner.app` used to validate compilation. It is **not installable on an iPhone**. To create a distributable build on a Mac with Xcode:
+
+```bash
+flutter create --project-name shikhar --org com.shikhar --platforms=ios --no-pub .
+flutter pub get
+dart run flutter_launcher_icons
+python3 tool/configure_platforms.py
+cd ios
+pod install
+cd ..
+open ios/Runner.xcworkspace
+```
+
+Select the `shikhar` bundle identifier, choose a Development Team, and use a unique bundle ID if `com.shikhar` is already registered. Password recovery opens `shikhar://reset-password`, already allowed in Supabase. Device installation requires Apple signing; TestFlight and App Store releases require an Apple Developer Program membership. No Apple private keys or certificates are stored in this repository.

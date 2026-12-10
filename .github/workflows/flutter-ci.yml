@@ -216,3 +216,49 @@ jobs:
           else
             gh release create "$tag" build/app/outputs/flutter-apk/app-release.apk build/SHIKHAR-web.zip --title "SHIKHAR $tag" --notes "$notes"
           fi
+
+  verify-ios:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate iOS host
+        run: flutter create --project-name shikhar --org com.shikhar --platforms=ios --no-pub .
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Generate branded launcher icons
+        run: dart run flutter_launcher_icons
+
+      - name: Apply SHIKHAR iOS branding and recovery links
+        run: python3 tool/configure_platforms.py
+
+      - name: Verify recovery URL scheme
+        run: |
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleURLTypes:0:CFBundleURLSchemes:0' ios/Runner/Info.plist | grep -x shikhar
+
+      - name: Build unsigned iOS app
+        run: |
+          set -o pipefail
+          flutter build ios --release --no-codesign 2>&1 | tee ios-build.log
+
+      - name: Package unsigned app for validation
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent build/ios/iphoneos/Runner.app build/SHIKHAR-iOS-unsigned.zip
+
+      - name: Upload unsigned iOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SHIKHAR-ios-unsigned
+          path: build/SHIKHAR-iOS-unsigned.zip
+          retention-days: 14
+          if-no-files-found: error
