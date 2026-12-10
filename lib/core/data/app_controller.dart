@@ -321,9 +321,9 @@ class AppController extends ChangeNotifier {
   Future<void> _clearRemoteProgress() async {
     if (!_canUseRemote || _profile!.isAdmin) return;
     try {
-      await _supabaseRepository!.deleteAllAttempts(_profile.id);
-      await _supabaseRepository!.deleteAllChapterProgress(_profile.id);
-      await _supabaseRepository!.deleteAllFocusSessions(_profile.id);
+      await _supabaseRepository.deleteAllAttempts(_profile!.id);
+      await _supabaseRepository.deleteAllChapterProgress(_profile!.id);
+      await _supabaseRepository.deleteAllFocusSessions(_profile!.id);
     } catch (_) {}
   }
 
