@@ -50,8 +50,14 @@ jobs:
             /tmp/shikhar-keystore-password
           key: shikhar-signing-key-v1
 
+      - name: Require existing signing key for release updates
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_release && steps.signing-cache.outputs.cache-hit != 'true'
+        run: |
+          echo "Existing signing key was not restored; refusing to publish an incompatible update."
+          exit 1
+
       - name: Create SHIKHAR signing key
-        if: steps.signing-cache.outputs.cache-hit != 'true'
+        if: steps.signing-cache.outputs.cache-hit != 'true' && !(github.event_name == 'workflow_dispatch' && inputs.publish_release)
         run: |
           umask 077
           openssl rand -base64 32 > /tmp/shikhar-keystore-password
@@ -210,11 +216,11 @@ jobs:
         run: |
           version="$(sed -n 's/^version: \([0-9]*\.[0-9]*\.[0-9]*\).*/\1/p' pubspec.yaml | head -1)"
           tag="v${version}"
-          notes="SHIKHAR with Supabase authentication, admin approval and class assignment, chapter CMS and JSON import, synced progress, OpenAI study helper, offline resilience and automatic in-app APK updates."
+          notes="SHIKHAR update: improved chapter practice navigation, Windows PDF export, and Class 10 revision-note sync. Notes are revision aids; most chapter tests and practical work are still in preparation. Requires internet for initial sync and online tests."
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" build/app/outputs/flutter-apk/app-release.apk build/SHIKHAR-web.zip --clobber
           else
-            gh release create "$tag" build/app/outputs/flutter-apk/app-release.apk build/SHIKHAR-web.zip --title "SHIKHAR $tag" --notes "$notes"
+            gh release create "$tag" build/app/outputs/flutter-apk/app-release.apk build/SHIKHAR-web.zip --target "$GITHUB_SHA" --title "SHIKHAR $tag" --notes "$notes"
           fi
 
   verify-ios:
