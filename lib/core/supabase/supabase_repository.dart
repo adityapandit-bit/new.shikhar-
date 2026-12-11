@@ -8,7 +8,7 @@ import '../curriculum/curriculum_models.dart';
 import '../curriculum/curriculum_repository.dart';
 
 class ChatMessage {
-  const ChatMessage({required this.id, required this.conversationId, required this.senderId, required this.body, required this.createdAt});
+  const ChatMessage({required this.id, required this.conversationId, required this.senderId, required this.body, required this.createdAt, this.readAt});
 
   factory ChatMessage.fromRow(Map<String, dynamic> row) => ChatMessage(
         id: row['id'] as String,
@@ -16,6 +16,7 @@ class ChatMessage {
         senderId: row['sender_id'] as String,
         body: row['body'] as String,
         createdAt: DateTime.parse(row['created_at'] as String).toLocal(),
+        readAt: row['read_at'] == null ? null : DateTime.parse(row['read_at'] as String).toLocal(),
       );
 
   final String id;
@@ -23,6 +24,7 @@ class ChatMessage {
   final String senderId;
   final String body;
   final DateTime createdAt;
+  final DateTime? readAt;
 }
 
 class LearningClass {
@@ -233,7 +235,7 @@ class SupabaseRepository {
   }
 
   Future<List<ChatMessage>> listChatMessages(String conversationId) async {
-    final dynamic rows = await client.rpc<dynamic>('list_chat_messages', params: {'p_conversation_id': conversationId});
+    final dynamic rows = await client.rpc<dynamic>('list_chat_messages_with_receipts', params: {'p_conversation_id': conversationId});
     return (rows as List<dynamic>).map((row) => ChatMessage.fromRow(Map<String, dynamic>.from(row as Map))).toList();
   }
 
@@ -241,8 +243,9 @@ class SupabaseRepository {
     await client.rpc<dynamic>('send_chat_message', params: {'p_conversation_id': conversationId, 'p_body': body});
   }
 
-  Future<void> markChatRead(String conversationId) async {
-    await client.rpc<dynamic>('mark_chat_read', params: {'p_conversation_id': conversationId});
+  Future<void> markChatRead(String conversationId, List<String> messageIds) async {
+    if (messageIds.isEmpty) return;
+    await client.rpc<dynamic>('mark_chat_messages_read', params: {'p_conversation_id': conversationId, 'p_message_ids': messageIds});
   }
 
   Future<void> reviewStudent({required String userId, required String status, String? classId, String? note}) async {

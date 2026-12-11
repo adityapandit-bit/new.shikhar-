@@ -16,7 +16,7 @@ class ChatScreen extends StatefulWidget {
   State<ChatScreen> createState() => _ChatScreenState();
 }
 
-class _ChatScreenState extends State<ChatScreen> {
+class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   final _repository = SupabaseRepository();
   final _controller = TextEditingController();
   final _scrollController = ScrollController();
@@ -31,17 +31,32 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _load();
     _refreshTimer = Timer.periodic(const Duration(seconds: 4), (_) {
-      if (!_sending) _load(showLoading: false);
+      if (!_sending && _visible) _load(showLoading: false);
     });
+  }
+
+  bool get _visible => mounted &&
+      WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed &&
+      (ModalRoute.of(context)?.isCurrent ?? false);
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && _visible) _load(showLoading: false);
   }
 
   Future<void> _load({bool showLoading = true}) async {
     if (showLoading) setState(() => _loading = true);
     try {
       final messages = await _repository.listChatMessages(_conversationId);
-      await _repository.markChatRead(_conversationId);
+      if (!mounted) return;
+      if (_visible) {
+        final ownId = context.read<SessionController>().profile?.id;
+        final unreadIds = messages.where((m) => m.senderId != ownId && m.readAt == null).map((m) => m.id).toList();
+        await _repository.markChatRead(_conversationId, unreadIds);
+      }
       if (!mounted) return;
       setState(() {
         _messages = messages;
@@ -80,6 +95,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _refreshTimer?.cancel();
     _controller.dispose();
     _scrollController.dispose();
@@ -125,7 +141,10 @@ class _ChatScreenState extends State<ChatScreen> {
                                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                   Text(message.body, style: TextStyle(color: mine ? scheme.onPrimary : scheme.onSurface, height: 1.4)),
                                   const SizedBox(height: 4),
-                                  Text(DateFormat('d MMM, h:mm a').format(message.createdAt), style: TextStyle(fontSize: 9, color: mine ? scheme.onPrimary.withValues(alpha: 0.75) : scheme.onSurfaceVariant)),
+                                  Text(
+                                    '${DateFormat('d MMM, h:mm a').format(message.createdAt)}${mine ? (message.readAt == null ? ' · Sent' : ' · Seen') : ''}',
+                                    style: TextStyle(fontSize: 9, color: mine ? scheme.onPrimary.withValues(alpha: 0.75) : scheme.onSurfaceVariant),
+                                  ),
                                 ]),
                               ),
                             );

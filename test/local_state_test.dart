@@ -62,10 +62,16 @@ void main() {
       'sender_id': 'student-1',
       'body': 'Sir, I have a doubt.',
       'created_at': '2026-12-10T18:30:00Z',
+      'read_at': '2026-12-10T18:31:00Z',
     });
     expect(message.body, 'Sir, I have a doubt.');
     expect(message.conversationId, 'conversation-1');
     expect(message.createdAt.isUtc, isFalse);
+    expect(message.readAt?.toUtc(), DateTime.utc(2026, 12, 10, 18, 31));
+    expect(ChatMessage.fromRow({
+      'id': 'm', 'conversation_id': 'c', 'sender_id': 's',
+      'body': 'hello', 'created_at': '2026-12-10T18:30:00Z',
+    }).readAt, isNull);
   });
 
   testWidgets('login offers password recovery without exposing an account', (tester) async {
