@@ -12,6 +12,19 @@ class PdfExporter {
     required CurriculumSubject subject,
     required CurriculumChapter chapter,
   }) async {
+    final bytes = await buildChapter(subject: subject, chapter: chapter);
+    await downloadFile(
+      'SHIKHAR-${_safeName(subject.name)}-${_safeName(chapter.title)}.pdf',
+      'application/pdf',
+      bytes,
+    );
+  }
+
+  /// Build the same chapter PDF that is exported, without platform file I/O.
+  static Future<Uint8List> buildChapter({
+    required CurriculumSubject subject,
+    required CurriculumChapter chapter,
+  }) async {
     final font = await _loadFont();
     final document = pw.Document();
     document.addPage(
@@ -63,11 +76,7 @@ class PdfExporter {
         ],
       ),
     );
-    await downloadFile(
-      'SHIKHAR-${_safeName(subject.name)}-${_safeName(chapter.title)}.pdf',
-      'application/pdf',
-      await document.save(),
-    );
+    return document.save();
   }
 
   static Future<void> shareProgressReport({

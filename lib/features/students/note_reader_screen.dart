@@ -192,6 +192,9 @@ class _NoteReaderScreenState extends State<NoteReaderScreen> {
   Future<void> _exportPdf(BuildContext context) async {
     try {
       await PdfExporter.shareChapter(subject: widget.subject, chapter: widget.chapter);
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('PDF exported. Check your downloads.')));
+      }
     } catch (exception) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not create the PDF on this device.')));
