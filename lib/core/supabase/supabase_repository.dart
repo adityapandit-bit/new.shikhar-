@@ -19,6 +19,33 @@ List<CurriculumChapter> mergeCurriculumChapters(List<CurriculumChapter> remote, 
   return chapters.values.toList();
 }
 
+/// Hindi has historically been named both Hindi and हिन्दी in the two sources.
+String curriculumSubjectKey(String name) {
+  final key = name.trim().toLowerCase();
+  return key == 'हिन्दी' || key == 'हिंदी' ? 'hindi' : key;
+}
+
+/// Preserve the original test ID and answers while mapping exact chapter matches
+/// to the authoritative remote ID. Mixed tests remain mixed and are not relabelled.
+PracticeTest remapTestChapters(PracticeTest test, List<CurriculumChapter> local, List<CurriculumChapter> remote) {
+  final remoteIds = {for (final chapter in remote) chapter.title.trim().toLowerCase(): chapter.id};
+  final mapping = <String, String>{};
+  for (final chapter in local) {
+    final remoteId = remoteIds[chapter.title.trim().toLowerCase()];
+    if (remoteId != null) mapping[chapter.id] = remoteId;
+  }
+  return PracticeTest(
+    id: test.id, title: test.title, subjectId: test.subjectId,
+    subjectName: test.subjectName, programmeId: test.programmeId,
+    durationMinutes: test.durationMinutes, isRemote: test.isRemote,
+    questions: test.questions.map((q) => Question(
+      id: q.id, chapterId: mapping[q.chapterId] ?? q.chapterId,
+      prompt: q.prompt, options: q.options, correctIndex: q.correctIndex,
+      explanation: q.explanation, difficulty: q.difficulty,
+    )).toList(growable: false),
+  );
+}
+
 class ChatMessage {
   const ChatMessage({required this.id, required this.conversationId, required this.senderId, required this.body, required this.createdAt, this.readAt});
 
@@ -503,7 +530,7 @@ class SupabaseRepository {
     return Map<String, dynamic>.from(response.data as Map);
   }
 
-  String _cacheKey(String userId, String classId) => 'shikhar_curriculum_cache_v3_${userId}_$classId';
+  String _cacheKey(String userId, String classId) => 'shikhar_curriculum_cache_v4_${userId}_$classId';
 
   List<Question> _questionsFromRows(List<Map<String, dynamic>> rows, {required String chapterId}) {
     final questions = <Question>[];
@@ -525,8 +552,8 @@ class SupabaseRepository {
   }
 
   List<CurriculumSubject> _mergeSubjects(List<CurriculumSubject> remote, List<CurriculumSubject> local) {
-    final remoteByName = {for (final subject in remote) subject.name.toLowerCase(): subject};
-    final localByName = {for (final subject in local) subject.name.toLowerCase(): subject};
+    final remoteByName = {for (final subject in remote) curriculumSubjectKey(subject.name): subject};
+    final localByName = {for (final subject in local) curriculumSubjectKey(subject.name): subject};
     final names = <String>{...remoteByName.keys, ...localByName.keys};
     final merged = <CurriculumSubject>[];
     for (final name in names) {
@@ -550,7 +577,10 @@ class SupabaseRepository {
         chapters: mergeCurriculumChapters(remoteSubject.chapters, localSubject.chapters),
         questions: localSubject.questions,
         isMock: localSubject.isMock,
-        practiceTests: [...localSubject.tests, ...remoteSubject.practiceTests],
+        practiceTests: [
+          ...localSubject.tests.map((test) => remapTestChapters(test, localSubject.chapters, remoteSubject.chapters)),
+          ...remoteSubject.practiceTests,
+        ],
       ));
     }
     return merged;

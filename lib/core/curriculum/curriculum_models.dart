@@ -152,6 +152,12 @@ class CurriculumSubject {
         'tests': practiceTests.map((test) => test.toJson()).toList(),
       };
 
+  /// Only a test whose every question belongs to this chapter is shown here.
+  List<PracticeTest> testsForChapter(String chapterId) => tests
+      .where((test) => test.questions.isNotEmpty &&
+          test.questions.every((question) => question.chapterId == chapterId))
+      .toList(growable: false);
+
   List<PracticeTest> get tests {
     if (practiceTests.isNotEmpty) return practiceTests;
     if (questions.isEmpty) return const [];

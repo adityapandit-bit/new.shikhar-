@@ -15,6 +15,30 @@ void main() {
     expect(merged.map((chapter) => chapter.id), ['remote-a', 'remote-b', 'local-c']);
   });
 
+  test('Hindi subject names merge and matching chapter tests use published IDs', () {
+    expect(curriculumSubjectKey('हिन्दी'), curriculumSubjectKey('Hindi'));
+    final subject = CurriculumSubject.fromJson(
+      jsonDecode(File('assets/curriculum/packs/cbse-10-mathematics.json').readAsStringSync()) as Map<String, dynamic>,
+    );
+    const remote = CurriculumChapter(id: 'server-real', title: 'Real Numbers', summary: '', sections: []);
+    final mapped = remapTestChapters(subject.tests.first, subject.chapters, [remote]);
+    expect(mapped.questions.every((q) => q.chapterId == 'server-real'), isTrue);
+    expect(mapped.id, subject.tests.first.id);
+    final other = remapTestChapters(subject.tests[1], subject.chapters, [remote]);
+    expect(other.questions.every((q) => q.chapterId != 'server-real'), isTrue);
+  });
+
+  test('chapter practice excludes mixed and unrelated questions', () {
+    final subject = CurriculumSubject.fromJson(
+      jsonDecode(File('assets/curriculum/packs/cbse-10-science.json').readAsStringSync()) as Map<String, dynamic>,
+    );
+    expect(subject.testsForChapter(subject.chapters.first.id), isEmpty);
+    final math = CurriculumSubject.fromJson(
+      jsonDecode(File('assets/curriculum/packs/cbse-10-mathematics.json').readAsStringSync()) as Map<String, dynamic>,
+    );
+    expect(math.testsForChapter(math.chapters.first.id).single.title, 'Real Numbers');
+  });
+
   group('Bundled curriculum', () {
     test('contains exactly 30 plain-JSON packs with 20 valid MCQs each', () {
       final files = Directory('assets/curriculum/packs')

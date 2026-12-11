@@ -5,6 +5,7 @@ import '../../core/curriculum/curriculum_models.dart';
 import '../../core/data/app_controller.dart';
 import '../../core/utils/pdf_exporter.dart';
 import '../shared/subject_icon.dart';
+import 'practice_test_runner_screen.dart';
 
 class NoteReaderScreen extends StatefulWidget {
   const NoteReaderScreen({super.key, required this.subject, required this.chapter});
@@ -48,6 +49,7 @@ class _NoteReaderScreenState extends State<NoteReaderScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) => app.rememberChapter(widget.chapter.id));
     final color = parseColor(widget.subject.color);
     final scheme = Theme.of(context).colorScheme;
+    final chapterTests = widget.subject.testsForChapter(widget.chapter.id);
     final chapterIndex = widget.subject.chapters.indexWhere((item) => item.id == widget.chapter.id);
     final nextChapter = chapterIndex >= 0 && chapterIndex < widget.subject.chapters.length - 1 ? widget.subject.chapters[chapterIndex + 1] : null;
     return Scaffold(
@@ -65,7 +67,7 @@ class _NoteReaderScreenState extends State<NoteReaderScreen> {
           ),
           IconButton(
             tooltip: 'Export PDF',
-            onPressed: () => _exportPdf(context),
+            onPressed: widget.chapter.sections.isEmpty ? null : () => _exportPdf(context),
             icon: const Icon(Icons.picture_as_pdf_outlined),
           ),
         ],
@@ -113,6 +115,11 @@ class _NoteReaderScreenState extends State<NoteReaderScreen> {
           const SizedBox(height: 18),
           Text(widget.chapter.summary, style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: scheme.onSurfaceVariant, fontSize: 15 * _textScale, height: 1.6)),
           const SizedBox(height: 24),
+          if (widget.chapter.sections.isEmpty)
+            const Padding(
+              padding: EdgeInsets.only(bottom: 20),
+              child: Text('Notes are not published for this chapter yet.'),
+            ),
           ...widget.chapter.sections.asMap().entries.map((entry) {
             final index = entry.key;
             final section = entry.value;
@@ -141,6 +148,19 @@ class _NoteReaderScreenState extends State<NoteReaderScreen> {
               ),
             );
           }),
+          if (chapterTests.isNotEmpty) ...[
+            Text('Chapter practice', style: Theme.of(context).textTheme.titleMedium),
+            for (final test in chapterTests)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(test.title),
+                subtitle: Text('${test.totalQuestions} questions · ${test.isRemote ? 'Online' : 'Offline practice'}'),
+                trailing: const Icon(Icons.play_circle_outline),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => PracticeTestRunnerScreen(test: test)),
+                ),
+              ),
+          ],
           const SizedBox(height: 8),
           Container(
             padding: const EdgeInsets.all(16),
@@ -167,7 +187,7 @@ class _NoteReaderScreenState extends State<NoteReaderScreen> {
                   style: completed
                       ? FilledButton.styleFrom(backgroundColor: scheme.secondaryContainer, foregroundColor: scheme.onSecondaryContainer)
                       : null,
-                  onPressed: () => app.setChapterCompleted(widget.chapter.id, !completed),
+                  onPressed: widget.chapter.sections.isEmpty ? null : () => app.setChapterCompleted(widget.chapter.id, !completed),
                   icon: Icon(completed ? Icons.check_circle : Icons.circle_outlined, size: 19),
                   label: Text(completed ? 'Chapter completed' : 'Mark as completed'),
                 ),

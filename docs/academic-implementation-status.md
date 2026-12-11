@@ -61,3 +61,11 @@ In a rolled-back transaction only, an authenticated Class 10 student could read 
 ## Windows PDF export repair
 
 The Windows build generates a default runner, which did not implement the Android-only `shikhar/file_export` method channel. The native Dart exporter now writes to the Windows Downloads directory with non-overwriting filenames; Android retains its existing channel and web retains its existing download implementation. Added tests for collision-safe file writing and chapter PDF generation. CI and actual Windows/Android device verification are required before considering this verified; PDF generation exports the current visible notes, not a separately curated textbook PDF.
+
+## Class 10 chapter navigation and practice audit
+
+A later live inventory found that all 17 Hindi, 20 English and 22 Social Science chapter rows were marked published even though none had a published topic; the AI unit rows were marked published but the AI subject remains inactive and its topics are drafts. These rows are not complete lessons. The library no longer labels all chapters offline, labels empty notes as not yet published, and the reader does not export an empty chapter PDF or offer completion for it. Existing database publication flags were not changed or deleted in this batch.
+
+The reader now shows only tests whose questions all reference the current chapter. Exact title matches remap bundled chapter-question IDs to the published chapter ID; Hindi/हिन्दी subject aliases merge. Unreviewed mixed practice remains labelled mixed and is not presented as a chapter test. This does not solve the known offline answer-key exposure or certify the bundled mixed banks; notably the old Hindi mixed bank contains incorrect answers and requires replacement.
+
+Five original five-question drafts were inserted in private database tests, correctly scoped to Class 10: बड़े भाई साहब, Subject–Verb Concord, Federalism, Electricity and Probability (25 questions total). They are unpublished and are not PYQs. The three language/social chapters still lack notes, and none of these five short sets constitutes the requested comprehensive chapter assessment. The keys are retained server-side, not added to bundled app assets. Review, complete notes, verified PDF and publication remain pending. The existing bundled tests must not be represented as secure exams.

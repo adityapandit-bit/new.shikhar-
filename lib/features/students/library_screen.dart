@@ -195,7 +195,7 @@ class _SubjectNotesCard extends StatelessWidget {
           child: Icon(subjectIcon(subject.icon), color: color),
         ),
         title: Text(subject.name, style: const TextStyle(fontWeight: FontWeight.w800)),
-        subtitle: Text('${chapters.length} chapters · offline', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 11)),
+        subtitle: Text('${chapters.length} chapters', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 11)),
         childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
         children: chapters
             .map(
@@ -206,7 +206,7 @@ class _SubjectNotesCard extends StatelessWidget {
                   color: isCompleted(chapter.id) ? scheme.primary : scheme.outlineVariant,
                 ),
                 title: Text(chapter.title, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
-                subtitle: Text('${chapter.sections.length} note sections', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 11)),
+                subtitle: Text(chapter.sections.isEmpty ? 'Notes not published yet' : '${chapter.sections.length} note sections', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 11)),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(builder: (_) => NoteReaderScreen(subject: subject, chapter: chapter)),
