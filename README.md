@@ -116,12 +116,12 @@ The server rejects non-admin imports. Draft chapters and topics remain invisible
 
 Supabase is the source of truth for identity, approval, class assignment, published curriculum, attempts, chapter completion, focus sessions, preferences, resources and AI conversations.
 
-Online practice tests are graded by Supabase after submission; students never receive answer-key columns while taking them. They require a connection to submit. Bundled curriculum tests remain available offline and are scored on-device.
+Online practice tests are graded by Supabase after submission; students never receive answer-key columns while taking them. They require a connection to submit. Bundled curriculum tests remain available offline and are scored on-device. Reviewed Class 10 Mathematics chapter sets are chapter-specific; unreviewed CBSE banks are labelled mixed practice rather than chapter tests.
 
 The app keeps a local cache for resilience:
 
 - Profile cache: `shikhar_supabase_profile_cache`
-- Programme cache: `shikhar_curriculum_cache_v2_<user-id>_<class-id>` (sanitized online tests; answer keys are never cached)
+- Programme cache: `shikhar_curriculum_cache_v3_<user-id>_<class-id>` (sanitized online tests; answer keys are never cached)
 - Attempts: `shikhar_attempts_<user-id>`
 - Completed chapters: `shikhar_chapters_<user-id>`
 - Focus sessions: `shikhar_focus_sessions_<user-id>`

@@ -39,7 +39,7 @@ class _TestsScreenState extends State<TestsScreen> {
         Text(
           widget.programme.isNda
               ? 'Five 20-question sets. Simulate exam pace and review every explanation.'
-              : 'Chapter-wise MCQ sets with instant scoring and detailed explanations.',
+              : 'Chapter tests and clearly labelled mixed practice with explanations.',
           style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.45),
         ),
         const SizedBox(height: 18),

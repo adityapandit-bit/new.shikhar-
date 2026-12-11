@@ -356,12 +356,38 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+# Individually reviewed and grouped by chapter; never split a mixed bank by index.
+CLASS_10_MATH_CHAPTER_QUESTIONS = [
+    q("What is the HCF of 96 and 404?", ["2", "4", "8", "12"], 1, "96 = 2⁵ × 3 and 404 = 2² × 101, so the HCF is 2² = 4."),
+    q("What is the prime factorisation of 72?", ["2³ × 3²", "2² × 3³", "2 × 3²", "2³ × 3"], 0, "72 = 8 × 9 = 2³ × 3²."),
+    q("If the HCF of 12 and 18 is 6, what is their LCM?", ["24", "36", "72", "108"], 1, "For positive integers, HCF × LCM = product: LCM = 12 × 18 / 6 = 36."),
+    q("Which number is irrational?", ["0.25", "√2", "7/3", "−4"], 1, "√2 cannot be expressed as a ratio of integers; the others can."),
+    q("Which decimal expansion represents a rational number?", ["A non-terminating non-repeating decimal", "A non-terminating repeating decimal", "A decimal with no pattern", "None of these"], 1, "A repeating decimal is rational; for example 0.333… = 1/3."),
+    q("What are the zeroes of x² − 5x + 6?", ["2 and 3", "−2 and −3", "1 and 6", "−1 and −6"], 0, "x² − 5x + 6 = (x − 2)(x − 3)."),
+    q("For 2x² − 7x + 3, what is the sum of zeroes?", ["−7/2", "7/2", "3/2", "−3/2"], 1, "The sum is −b/a = −(−7)/2 = 7/2."),
+    q("For x² + 4x − 5, what is the product of zeroes?", ["4", "−4", "5", "−5"], 3, "The product is c/a = −5/1 = −5."),
+    q("Which polynomial has zeroes 1 and −2?", ["x² + x − 2", "x² − x − 2", "x² + 3x + 2", "x² − 3x + 2"], 0, "(x − 1)(x + 2) = x² + x − 2."),
+    q("A polynomial p(x) has a zero at x = 4. What is p(4)?", ["4", "1", "0", "−4"], 2, "By definition, a zero makes the polynomial equal zero."),
+    q("Solve x + y = 5 and x − y = 1. What is x?", ["2", "3", "4", "5"], 1, "Adding gives 2x = 6, so x = 3."),
+    q("Solve 2x + y = 7 and x + y = 4. What is y?", ["1", "2", "3", "4"], 0, "Subtracting gives x = 3; substituting gives y = 1."),
+    q("Two distinct parallel lines represent how many solutions?", ["None", "One", "Two", "Infinitely many"], 0, "Distinct parallel lines do not intersect, so no solution exists."),
+    q("If two equations represent the same line, how many solutions are there?", ["None", "One", "Two", "Infinitely many"], 3, "Every point on the common line satisfies both equations."),
+    q("Solve x + y = 6 and x − y = 2. What is y?", ["1", "2", "3", "4"], 1, "Adding gives x = 4, and 4 + y = 6 gives y = 2."),
+    q("What are the roots of x² − 5x + 6 = 0?", ["2 and 3", "−2 and −3", "1 and 6", "−1 and −6"], 0, "Factorise: (x − 2)(x − 3) = 0."),
+    q("What is the discriminant of x² − 4x + 4 = 0?", ["−4", "0", "4", "16"], 1, "D = b² − 4ac = 16 − 16 = 0."),
+    q("If a quadratic equation has discriminant less than zero, how many real roots does it have?", ["None", "One", "Two", "Infinitely many"], 0, "A negative discriminant has no real square root, so there are no real roots."),
+    q("Solve x² − 9 = 0.", ["x = 3 only", "x = −3 only", "x = 3 or −3", "x = 9 or −9"], 2, "x² − 9 = (x − 3)(x + 3), so x = ±3."),
+    q("What is the sum of roots of 2x² − 6x + 4 = 0?", ["−3", "3", "2", "−2"], 1, "The sum of roots is −b/a = 6/2 = 3."),
+]
+
+
 def make_cbse_pack(class_level, subject_key):
     subject_name, icon, color, description = SUBJECTS[subject_key]
     programme_id = f"cbse-{class_level}"
     pack_id = f"{programme_id}-{subject_key}"
     chapters = CHAPTERS[class_level][subject_key]
-    questions = MATH[class_level] if subject_key == "mathematics" else BANKS[subject_key]
+    verified = class_level == 10 and subject_key == "mathematics"
+    questions = CLASS_10_MATH_CHAPTER_QUESTIONS if verified else (MATH[class_level] if subject_key == "mathematics" else BANKS[subject_key])
     chapter_json = []
     question_json = []
     for index, chapter in enumerate(chapters):
@@ -388,6 +414,7 @@ def make_cbse_pack(class_level, subject_key):
         "color": color,
         "chapters": chapter_json,
         "questions": question_json,
+        "chapterTestsVerified": verified,
     }
     path = PACK_DIR / f"{pack_id}.json"
     write_json(path, data)

@@ -53,6 +53,32 @@ void main() {
       expect(subject.tests.every((test) => test.durationMinutes == 10), isTrue);
     });
 
+    test('Real Numbers test contains only reviewed Real Numbers questions', () {
+      final subject = CurriculumSubject.fromJson(
+        jsonDecode(File('assets/curriculum/packs/cbse-10-mathematics.json').readAsStringSync()) as Map<String, dynamic>,
+      );
+      final realNumbers = subject.tests.singleWhere((test) => test.title == 'Real Numbers');
+      expect(realNumbers.questions.map((question) => question.prompt), [
+        'What is the HCF of 96 and 404?',
+        'What is the prime factorisation of 72?',
+        'If the HCF of 12 and 18 is 6, what is their LCM?',
+        'Which number is irrational?',
+        'Which decimal expansion represents a rational number?',
+      ]);
+      expect(realNumbers.questions.every((question) => question.chapterId == subject.chapters.first.id), isTrue);
+      expect(CurriculumSubject.fromJson(subject.toJson()).chapterTestsVerified, isTrue);
+    });
+
+    test('unreviewed CBSE banks are labelled mixed rather than chapter tests', () {
+      final subject = CurriculumSubject.fromJson(
+        jsonDecode(File('assets/curriculum/packs/cbse-10-science.json').readAsStringSync()) as Map<String, dynamic>,
+      );
+      expect(subject.chapterTestsVerified, isFalse);
+      expect(subject.tests, hasLength(1));
+      expect(subject.tests.single.title, 'Science — Mixed Practice');
+      expect(subject.tests.single.totalQuestions, 20);
+    });
+
     test('chapter notes include substantive worked examples', () {
       final files = Directory('assets/curriculum/packs')
           .listSync()

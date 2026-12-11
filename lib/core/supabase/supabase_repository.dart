@@ -491,7 +491,7 @@ class SupabaseRepository {
     return Map<String, dynamic>.from(response.data as Map);
   }
 
-  String _cacheKey(String userId, String classId) => 'shikhar_curriculum_cache_v2_${userId}_$classId';
+  String _cacheKey(String userId, String classId) => 'shikhar_curriculum_cache_v3_${userId}_$classId';
 
   List<Question> _questionsFromRows(List<Map<String, dynamic>> rows, {required String chapterId}) {
     final questions = <Question>[];

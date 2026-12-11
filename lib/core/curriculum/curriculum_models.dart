@@ -100,6 +100,7 @@ class CurriculumSubject {
     required this.chapters,
     required this.questions,
     this.isMock = false,
+    this.chapterTestsVerified = false,
     this.practiceTests = const [],
   });
 
@@ -112,6 +113,7 @@ class CurriculumSubject {
   final List<CurriculumChapter> chapters;
   final List<Question> questions;
   final bool isMock;
+  final bool chapterTestsVerified;
   final List<PracticeTest> practiceTests;
 
   factory CurriculumSubject.fromJson(Map<String, dynamic> json) {
@@ -129,6 +131,7 @@ class CurriculumSubject {
           .map((item) => Question.fromJson(item as Map<String, dynamic>))
           .toList(growable: false),
       isMock: json['isMock'] as bool? ?? false,
+      chapterTestsVerified: json['chapterTestsVerified'] as bool? ?? false,
       practiceTests: (json['tests'] as List<dynamic>? ?? const [])
           .map((item) => PracticeTest.fromJson(item as Map<String, dynamic>))
           .toList(growable: false),
@@ -145,16 +148,18 @@ class CurriculumSubject {
         'chapters': chapters.map((chapter) => chapter.toJson()).toList(),
         'questions': questions.map((question) => question.toJson()).toList(),
         'isMock': isMock,
+        'chapterTestsVerified': chapterTestsVerified,
         'tests': practiceTests.map((test) => test.toJson()).toList(),
       };
 
   List<PracticeTest> get tests {
     if (practiceTests.isNotEmpty) return practiceTests;
-    if (isMock || programmeId == 'nda') {
+    if (questions.isEmpty) return const [];
+    if (isMock || programmeId == 'nda' || !chapterTestsVerified) {
       return [
         PracticeTest(
           id: '$id-test',
-          title: isMock ? name : '$name — Full Practice',
+          title: isMock ? name : programmeId == 'nda' ? '$name — Full Practice' : '$name — Mixed Practice',
           subjectId: id,
           subjectName: name,
           programmeId: programmeId,
