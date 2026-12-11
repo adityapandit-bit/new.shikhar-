@@ -1,0 +1,46 @@
+name: Build SHIKHAR for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/4f8c1e06-new-shikhar
+    paths:
+      - '.github/workflows/build-windows.yml'
+      - 'lib/**'
+      - 'assets/**'
+      - 'pubspec.yaml'
+      - 'tool/**'
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Generate Windows runner
+        run: flutter create --project-name shikhar --org com.shikhar --platforms=windows --no-pub .
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Build Windows application
+        run: flutter build windows --release
+      - name: Package portable application
+        shell: pwsh
+        run: |
+          $release = 'build/windows/x64/runner/Release'
+          if (!(Test-Path "$release/shikhar.exe")) { throw 'Windows executable was not generated' }
+          Compress-Archive -Path "$release/*" -DestinationPath 'build/SHIKHAR-Windows.zip'
+      - name: Upload Windows package
+        uses: actions/upload-artifact@v4
+        with:
+          name: SHIKHAR-Windows
+          path: build/SHIKHAR-Windows.zip
+          retention-days: 14
+          if-no-files-found: error
