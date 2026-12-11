@@ -3,8 +3,18 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shikhar/core/curriculum/curriculum_models.dart';
+import 'package:shikhar/core/supabase/supabase_repository.dart';
 
 void main() {
+  test('published chapters keep their order and replace duplicate bundled notes', () {
+    const remoteA = CurriculumChapter(id: 'remote-a', title: ' A ', summary: 'published', sections: []);
+    const remoteB = CurriculumChapter(id: 'remote-b', title: 'B', summary: 'published', sections: []);
+    const localB = CurriculumChapter(id: 'local-b', title: 'b', summary: 'bundled', sections: []);
+    const localC = CurriculumChapter(id: 'local-c', title: 'C', summary: 'bundled', sections: []);
+    final merged = mergeCurriculumChapters([remoteA, remoteB], [localB, localC]);
+    expect(merged.map((chapter) => chapter.id), ['remote-a', 'remote-b', 'local-c']);
+  });
+
   group('Bundled curriculum', () {
     test('contains exactly 30 plain-JSON packs with 20 valid MCQs each', () {
       final files = Directory('assets/curriculum/packs')

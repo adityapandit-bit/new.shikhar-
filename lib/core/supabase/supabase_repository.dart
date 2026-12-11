@@ -7,6 +7,18 @@ import '../data/app_controller.dart' show FocusSession;
 import '../curriculum/curriculum_models.dart';
 import '../curriculum/curriculum_repository.dart';
 
+/// Keep published chapter order authoritative while retaining distinct bundled chapters.
+List<CurriculumChapter> mergeCurriculumChapters(List<CurriculumChapter> remote, List<CurriculumChapter> local) {
+  final chapters = <String, CurriculumChapter>{};
+  for (final chapter in remote) {
+    chapters[chapter.title.trim().toLowerCase()] = chapter;
+  }
+  for (final chapter in local) {
+    chapters.putIfAbsent(chapter.title.trim().toLowerCase(), () => chapter);
+  }
+  return chapters.values.toList();
+}
+
 class ChatMessage {
   const ChatMessage({required this.id, required this.conversationId, required this.senderId, required this.body, required this.createdAt, this.readAt});
 
@@ -528,13 +540,6 @@ class SupabaseRepository {
         merged.add(remoteSubject);
         continue;
       }
-      final chapters = <String, CurriculumChapter>{};
-      for (final chapter in localSubject.chapters) {
-        chapters[chapter.title.toLowerCase()] = chapter;
-      }
-      for (final chapter in remoteSubject.chapters) {
-        chapters[chapter.title.toLowerCase()] = chapter;
-      }
       merged.add(CurriculumSubject(
         id: remoteSubject.id,
         programmeId: remoteSubject.programmeId,
@@ -542,7 +547,7 @@ class SupabaseRepository {
         description: remoteSubject.description.isNotEmpty ? remoteSubject.description : localSubject.description,
         icon: localSubject.icon,
         color: localSubject.color,
-        chapters: chapters.values.toList(),
+        chapters: mergeCurriculumChapters(remoteSubject.chapters, localSubject.chapters),
         questions: localSubject.questions,
         isMock: localSubject.isMock,
         practiceTests: [...localSubject.tests, ...remoteSubject.practiceTests],
